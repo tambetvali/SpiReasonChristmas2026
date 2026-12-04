@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Laegna × SpiReason Symbolics Gallery</title>
+  <style>
+    :root {
+      --bg: #050810;
+      --fg: #f5f5f5;
+      --accent: #3fbf9f;
+      --accent2: #f7b347;
+      --border: #333a4a;
+      --card-bg: #0c111c;
+      --overlay-bg: rgba(0, 0, 0, 0.85);
+      --link: #6fd0ff;
+      --link-hover: #b0e7ff;
+      --shadow: 0 0 24px rgba(0, 0, 0, 0.7);
+      --radius: 10px;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: radial-gradient(circle at top, #151b2f 0%, #050810 55%, #000000 100%);
+      color: var(--fg);
+    }
+
+    header {
+      text-align: center;
+      padding: 24px 16px 8px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    header p {
+      max-width: 720px;
+      margin: 8px auto 0;
+      font-size: 0.95rem;
+      color: #cbd3e8;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 8px 16px 32px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--accent2);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .image-wrapper {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid #222a3a;
+      background: #02040a;
+      cursor: pointer;
+    }
+
+    .image-wrapper img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .image-caption {
+      padding: 8px 10px 4px;
+      font-size: 0.85rem;
+      color: #d0d7ee;
+    }
+
+    .ship-image {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .gallery-box {
+      background: #070b14;
+      border-radius: var(--radius);
+      border: 1px solid #252c3c;
+      padding: 16px;
+      margin: 16px 0;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .gallery-item {
+      background: #0a0f1c;
+      border-radius: var(--radius);
+      border: 1px solid #252c3c;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.6);
+      border-color: var(--accent);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .gallery-meta {
+      padding: 6px 8px 8px;
+      font-size: 0.8rem;
+      color: #cbd3e8;
+    }
+
+    .gallery-meta strong {
+      display: block;
+      color: var(--accent2);
+      margin-bottom: 2px;
+    }
+
+    /* FIXED MODAL */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--overlay-bg);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .overlay.active {
+      display: flex;
+    }
+
+    .overlay-content {
+      max-width: 90vw;
+      max-height: 90vh;
+      background: #050814;
+      border-radius: var(--radius);
+      border: 1px solid #3a4358;
+      box-shadow: var(--shadow);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .overlay-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #d0d7ee;
+      flex-shrink: 0;
+    }
+
+    .overlay-header strong {
+      color: var(--accent2);
+    }
+
+    .overlay-header button {
+      background: none;
+      border: none;
+      color: #f0f4ff;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .overlay-body {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .overlay-body img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .overlay-footer {
+      flex-shrink: 0;
+      font-size: 0.8rem;
+      color: #9aa3c0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #8f97b3;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Laegna × SpiReason Symbolics</h1>
+    <p>
+      The journey of the <em>Private Miracle Ship</em> through Laegnatic space — from arrival to departure — frames the open‑source logos of <strong>Laegna</strong> and <strong>SpiReason</strong>.
+    </p>
+  </header>
+
+  <main>
+
+    <!-- Cover image -->
+    <section class="card">
+      <h2>Cover — Green Dragon Natural Flow</h2>
+      <div class="image-wrapper ship-image"
+           data-image="A7_GreenDragon_NaturalFlow.jpg"
+           data-title="A7_GreenDragon_NaturalFlow.jpg — Cover"
+           data-desc="Green dragon resting by a forest stream; natural, leafy scales and mossy stone hint at SpiBody’s elemental embodiment.">
+        <img src="A7_GreenDragon_NaturalFlow.jpg" alt="Green Dragon Natural Flow cover image" />
+      </div>
+      <div class="image-caption">
+        A7_GreenDragon_NaturalFlow.jpg — cover image for the Laegnatic Symbolics gallery.
+      </div>
+    </section>
+
+    <!-- Ship Arrives -->
+    <section class="card">
+      <h2 class="section-title">Sequence Start — Ship Arrives</h2>
+      <div class="image-wrapper ship-image"
+           data-image="ShipArrives.png"
+           data-title="ShipArrives.png — Laegna Ship Arrives"
+           data-desc="Private Miracle Ship arriving; cats, cosmic diagrams and Laegna–SpiReason ambient geometry announce the start of the symbolic journey.">
+        <img src="ShipArrives.png" alt="Laegna Ship Arrives" />
+      </div>
+      <div class="image-caption">
+        ShipArrives.png — Laegna Ship Arrives to begin the sequence of eight logo symbolics.
+      </div>
+
+      <!-- Inner gallery box -->
+      <div class="gallery-box">
+        <h3 class="section-title">Open‑Source Symbolics Gallery</h3>
+
+        <div class="gallery-grid">
+
+          <div class="gallery-item" data-image="LaegnaDao.png" data-title="LaegnaDao.png — Laegna–SpiReason Dao" data-desc="Four‑letter Dao symbol encoding Laegna’s four truth values (I, O, A, E).">
+            <img src="LaegnaDao.png" alt="Laegna-SpiReason Dao symbol" />
+            <div class="gallery-meta"><strong>LaegnaDao.png</strong><span>Four truth values in balanced geometry.</span></div>
+          </div>
+
+          <div class="gallery-item" data-image="LaegnaLogo.png" data-title="LaegnaLogo.png — Laegna Logo" data-desc="Golden, spired Laegna logo; cosmic palace of truth architecture.">
+            <img src="LaegnaLogo.png" alt="Laegna Logo" />
+            <div class="gallery-meta"><strong>LaegnaLogo.png</strong><span>Golden spires, cosmic background.</span></div>
+          </div>
+
+          <div class="gallery-item" data-image="SpiReasonsLogoClean.png" data-title="SpiReasonsLogoClean.png — SpiReason Logo" data-desc="Blue fractal typography with crystalline and branching structures.">
+            <img src="SpiReasonsLogoClean.png" alt="SpiReason Logo clean" />
+            <div class="gallery-meta"><strong>SpiReasonsLogoClean.png</strong><span>Fractal reasoning engine.</span></div>
+          </div>
+
+          <div class="gallery-item" data-image="LaegnaSpiReason.png" data-title="LaegnaSpiReason.png — Unified Emblem" data-desc="First unified emblem: Laegna crown, SpiReason engine, and Dao symbol merged.">
+            <img src="LaegnaSpiReason.png" alt="LaegnaSpiReason unified emblem" />
+            <div class="gallery-meta"><strong>LaegnaSpiReason.png</strong><span>Unified emblem — fire and ice harmony.</span></div>
+          </div>
+
+          <div class="gallery-item" data-image="LaegnaSpiReason2.png" data-title="LaegnaSpiReason2.png — Unified Emblem Variant" data-desc="Second variant of the unified emblem; refined cosmic textures.">
+            <img src="LaegnaSpiReason2.png" alt="LaegnaSpiReason second unified emblem" />
+            <div class="gallery-meta"><strong>LaegnaSpiReason2.png</strong><span>Enhanced cosmic textures.</span></div>
+          </div>
+
+          <div class="gallery-item" data-image="LaegnaSpiReason3CoPilot.png" data-title="LaegnaSpiReason3CoPilot.png — CoPilot Unified Emblem" data-desc="Third unified emblem synthesized with AI.">
+            <img src="LaegnaSpiReason3CoPilot.png" alt="LaegnaSpiReason third unified emblem" />
+            <div class="gallery-meta"><strong>LaegnaSpiReason3CoPilot.png</strong><span>Highly detailed cosmology.</span></div>
+          </div>
+
+          <div class="gallery-item" data-image="SpiBodySymbol.png" data-title="SpiBodySymbol.png — SpiBody Symbol" data-desc="SpiBody symbol; reptilian/dragon scales and lightning ambient.">
+            <img src="SpiBodySymbol.png" alt="SpiBody symbol" />
+            <div class="gallery-meta"><strong>SpiBodySymbol.png</strong><span>Embodied reasoning.</span></div>
+          </div>
+
+          <div class="gallery-item" data-image="SpiBody 2.png" data-title="SpiBody 2.png — SpiBody Trivia Symbol" data-desc="Elemental typography with circuit geometry.">
+            <img src="SpiBody 2.png" alt="SpiBody 2 symbol" />
+            <div class="gallery-meta"><strong>SpiBody 2.png</strong><span>Elemental trivia symbol.</span></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Ship Leaves -->
+    <section class="card">
+      <h2 class="section-title">Sequence End — Ship Leaves</h2>
+      <div class="image-wrapper ship-image"
+           data-image="ShipLeaves.png"
+           data-title="ShipLeaves.png — Laegna Ship Leaves"
+           data-desc="Ship turning toward the horizon; realm‑frequency shift where geometry becomes the carrier of motion.">
+        <img src="ShipLeaves.png" alt="Laegna Ship Leaves" />
+      </div>
+      <div class="image-caption">
+        ShipLeaves.png — symbolic departure into mathematical space.
+      </div>
+    </section>
+
+    <!-- Ship Will Be Remembered -->
+    <section class="card">
+      <h2 class="section-title">Epilogue — Ship Will Be Remembered</h2>
+      <div class="image-wrapper ship-image"
+           data-image="ShipWillBeRemembered.png"
+           data-title="ShipWillBeRemembered.png — Epilogue"
+           data-desc="The ship remembered in Laegnatic cosmology; a memorial of its journey through symbolic space.">
+        <img src="ShipWillBeRemembered.png" alt="Ship Will Be Remembered" />
+      </div>
+      <div class="image-caption">
+        ShipWillBeRemembered.png — epilogue image for the Laegnatic journey.
+      </div>
+    </section>
+
+    <footer>
+      Laegna × SpiReason Symbolics — open‑source mythic logic aesthetic.<br />
+      More context: <a href="https://spireason.neocities.org/" target="_blank" rel="noopener">https://spireason.neocities.org/</a>
+    </footer>
+
+  </main>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay">
+    <div class="overlay-content">
+      <div class="overlay-header">
+        <strong id="overlay-title"></strong>
+        <button type="button" id="overlay-close">&times;</button>
+      </div>
+      <div class="overlay-body">
+        <img id="overlay-image" src="" alt="" />
+      </div>
+      <div class="overlay-footer">
+        <span id="overlay-desc"></span>
+        <a id="overlay-open-link" href="#" target="_blank" rel="noopener">Open image file</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const overlay = document.getElementById('overlay');
+      const overlayImage = document.getElementById('overlay-image');
+      const overlayTitle = document.getElementById('overlay-title');
+      const overlayDesc = document.getElementById('overlay-desc');
+      const overlayOpenLink = document.getElementById('overlay-open-link');
+      const overlayClose = document.getElementById('overlay-close');
+
+      function openOverlay(image, title, desc) {
+        overlayImage.src = image;
+        overlayImage.alt = title || '';
+        overlayTitle.textContent = title || image;
+        overlayDesc.textContent = desc || '';
+        overlayOpenLink.href = image;
+
+        document.querySelector('.overlay-body').scrollTop = 0;
+
+        overlay.classList.add('active');
+      }
+
+      function closeOverlay() {
+        overlay.classList.remove('active');
+      }
+
+      overlayClose.addEventListener('click', closeOverlay);
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeOverlay();
+      });
+
+      function attach(selector) {
+        document.querySelectorAll(selector).forEach(el => {
+          el.addEventListener('click', () => {
+            openOverlay(
+              el.getAttribute('data-image'),
+              el.getAttribute('data-title'),
+              el.getAttribute('data-desc')
+            );
+          });
+        });
+      }
+
+      attach('.image-wrapper');
+      attach('.gallery-item');
+    })();
+  </script>
+
+</body>
+</html>

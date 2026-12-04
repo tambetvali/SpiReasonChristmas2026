@@ -1,0 +1,1240 @@
+{
+  "schema": {
+    "version": "1.0",
+    "description": "Laegna Acoustics and Musical Number Systems",
+    "author": "Tambet Väli / Laegna & Spireason",
+    "domain": "Music, Acoustics, Mathematics, Symbolic Systems",
+    "base-system": "IOAE",
+    "notes": [
+      "Maps musical durations, octaves, frequencies and values into Laegna number systems.",
+      "Combines standard music theory with Laegna symbolic counting methods.",
+      "Frequency, octave and value are distinct but mutually transformable representations."
+    ]
+  },
+
+  "laegnaAcoustics": {
+    "id": "LACUSTICS",
+    "name": "Laegna Acoustics",
+    "digits": ["I", "O", "A", "E"],
+    "scdigits": ["i", "o", "a", "e"],
+
+    "utf8-digits": [
+      "🟨",
+      "🟥",
+      "🟩",
+      "🟦"
+    ],
+
+    "duration-axis": [
+      "1/16",
+      "1/8",
+      "1/4",
+      "1/2",
+      "1"
+    ],
+
+    "description": "Musical interpretation of Laegna counting systems."
+  },
+
+  "laegnaHexadecimalMusic": {
+    "horizontal": [
+      "KJIL",
+      "QPOR",
+      "CBAD",
+      "GFEH"
+    ],
+
+    "horizontal-values": [
+      [1,2,3,4],
+      [5,6,7,8],
+      [9,10,11,12],
+      [13,14,15,16]
+    ],
+
+    "diagonal": [
+      "HGFE",
+      "CDAB",
+      "ROPQ",
+      "ILKJ"
+    ],
+
+    "description": "Horizontal system counts balanced squares, diagonal system counts outside-in."
+  },
+
+  "laegnaParadigms": [
+    {
+      "symbol": "E",
+      "name": "Top-down",
+      "direction": "Top-down"
+    },
+    {
+      "symbol": "A",
+      "name": "Outside-in",
+      "direction": "External-in"
+    },
+    {
+      "symbol": "U",
+      "name": "Dao",
+      "direction": "Balanced"
+    },
+    {
+      "symbol": "O",
+      "name": "Inside-out",
+      "direction": "Middle-out"
+    },
+    {
+      "symbol": "I",
+      "name": "Bottom-up",
+      "direction": "Bottom-up"
+    },
+    {
+      "symbol": "∩",
+      "name": "Tao",
+      "direction": "Balanced vertical"
+    },
+    {
+      "symbol": "◉",
+      "name": "Universal Flow",
+      "direction": "Any"
+    }
+  ],
+
+  "laegnaRests": [
+    {
+      "id": 1,
+      "name": "Whole Rest",
+      "duration": "1",
+      "fraction": "4/4",
+
+      "latin-rank": 5,
+
+      "laegna-b4-topdown": "E",
+      "laegna-b4-bottomup": "EE",
+
+      "laegna-b5": [
+        "E+",
+        "5"
+      ],
+
+      "zxy": "Y",
+      "laegna-sign": "E+",
+      "frequency-rank": 0,
+
+      "description": "Full measure in 4/4."
+    },
+
+    {
+      "id": 2,
+      "name": "Half Rest",
+      "duration": "1/2",
+
+      "latin-rank": 4,
+
+      "laegna-b4-topdown": "A",
+      "laegna-b4-bottomup": "E",
+
+      "laegna-b5": [
+        "E-",
+        "A+",
+        "4"
+      ],
+
+      "zxy": "A",
+      "laegna-sign": "A+",
+
+      "description": "Half measure."
+    },
+
+    {
+      "id": 3,
+      "name": "Quarter Rest",
+      "duration": "1/4",
+
+      "latin-rank": 3,
+
+      "laegna-b4-topdown": "O",
+      "laegna-b4-bottomup": "A",
+
+      "laegna-b5": [
+        "A-",
+        "O+",
+        "3"
+      ],
+
+      "zxy": "X",
+      "laegna-sign": "O+",
+
+      "description": "Quarter measure."
+    },
+
+    {
+      "id": 4,
+      "name": "Eighth Rest",
+      "duration": "1/8",
+
+      "latin-rank": 2,
+
+      "laegna-b4-topdown": "I",
+      "laegna-b4-bottomup": "O",
+
+      "laegna-b5": [
+        "O-",
+        "I+",
+        "2"
+      ],
+
+      "zxy": "O",
+      "laegna-sign": "I+",
+
+      "description": "Eighth measure."
+    },
+
+    {
+      "id": 5,
+      "name": "Sixteenth Rest",
+      "duration": "1/16",
+
+      "latin-rank": 1,
+
+      "laegna-b4-topdown": "II",
+      "laegna-b4-bottomup": "I",
+
+      "laegna-b5": [
+        "I-",
+        "0"
+      ],
+
+      "zxy": "Z",
+      "laegna-sign": "I-",
+
+      "description": "Sixteenth measure."
+    }
+  ],
+
+  "laegnaDurationScales": {
+    "basin0.5": [
+      {
+        "symbol": "Z",
+        "formula": "Value^0",
+        "meaning": "Value"
+      },
+      {
+        "symbol": "X",
+        "formula": "Value^1",
+        "meaning": "Frequency"
+      },
+      {
+        "symbol": "Y",
+        "formula": "Value^2",
+        "meaning": "Octave"
+      }
+    ],
+
+    "lengths": [
+      {
+        "duration": "1/16",
+        "laegna": "I-",
+        "scope": "Z",
+        "octave": -4
+      },
+      {
+        "duration": "1/8",
+        "laegna": "O-",
+        "scope": "O",
+        "octave": -3
+      },
+      {
+        "duration": "1/4",
+        "laegna": "A-",
+        "scope": "X",
+        "octave": -2
+      },
+      {
+        "duration": "1/2",
+        "laegna": "E-",
+        "scope": "A",
+        "octave": -1
+      },
+      {
+        "duration": "1",
+        "laegna": "E+",
+        "scope": "Y",
+        "octave": 0
+      }
+    ]
+  },
+
+  "laegnaNotes": {
+    "western": {
+      "system": "12-TET",
+      "formula": "frequency = reference * 2^(n/12)",
+      "half-octave": "sqrt(2)"
+    },
+
+    "laegna-zxy": [
+      {
+        "symbol": "Z",
+        "meaning": "Value"
+      },
+      {
+        "symbol": "X",
+        "meaning": "Frequency"
+      },
+      {
+        "symbol": "Y",
+        "meaning": "Octave"
+      }
+    ]
+  },
+
+  "laegna440": {
+    "reference-frequency": 440,
+
+    "binary": {
+      "A": "440 exists",
+      "O": "440 absent"
+    },
+
+    "vertical": {
+      "E": 440,
+      "A": 400,
+      "O": 40,
+      "I": 0
+    },
+
+    "horizontal": {
+      "E": 440,
+      "A": 110,
+      "O": 88,
+      "I": 8
+    }
+  },
+
+  "laegnaScoreSystems": {
+    "zxy-order": [
+      "zI",
+      "zO",
+      "zA",
+      "zE",
+      "xI",
+      "xO",
+      "xA",
+      "xE",
+      "yI",
+      "yO",
+      "yA",
+      "yE"
+    ],
+
+    "ioae-order": [
+      "Iz",
+      "Ix",
+      "Iy",
+      "Oz",
+      "Ox",
+      "Oy",
+      "Az",
+      "Ax",
+      "Ay",
+      "Ez",
+      "Ex",
+      "Ey"
+    ],
+
+    "linearized-octave-order": [
+      "II",
+      "IO",
+      "IA",
+      "IE",
+      "OI",
+      "OO",
+      "OA",
+      "OE",
+      "AI",
+      "AO",
+      "AA",
+      "AE",
+      "EI",
+      "EO",
+      "EA",
+      "EE"
+    ]
+  },
+
+  "laegnaNotes12": [
+
+    {
+      "id": 1,
+      "classic-note": "C",
+      "hex": "R",
+
+      "linearized": "OI",
+      "ioae-zxy": "Iz",
+      "zxy-ioae": "zI",
+
+      "group": "O",
+      "fraction": 0.000000,
+
+      "name": "Emergence",
+      "alt-name": "Opening Unit",
+
+      "description": "First manifested note after the reflection octave. Beginning of the O-domain."
+    },
+
+    {
+      "id": 2,
+      "classic-note": "C♯ / D♭",
+      "hex": "O",
+
+      "linearized": "OO",
+      "ioae-zxy": "Ix",
+      "zxy-ioae": "zO",
+
+      "group": "O",
+      "fraction": 0.083333,
+
+      "name": "Localization",
+      "alt-name": "Inner Position",
+
+      "description": "Local resonance and stabilization of the first emergence."
+    },
+
+    {
+      "id": 3,
+      "classic-note": "D",
+      "hex": "P",
+
+      "linearized": "OA",
+      "ioae-zxy": "Iy",
+      "zxy-ioae": "zA",
+
+      "group": "O",
+      "fraction": 0.166667,
+
+      "name": "Activation",
+      "alt-name": "Directed Motion",
+
+      "description": "The first active movement inside the O-domain."
+    },
+
+    {
+      "id": 4,
+      "classic-note": "D♯ / E♭",
+      "hex": "Q",
+
+      "linearized": "OE",
+      "ioae-zxy": "Oz",
+      "zxy-ioae": "zE",
+
+      "group": "O",
+      "fraction": 0.250000,
+
+      "name": "Potential Gate",
+      "alt-name": "Transfer Point",
+
+      "description": "Boundary between O-domain and A-domain."
+    },
+
+
+
+    {
+      "id": 5,
+      "classic-note": "E",
+      "hex": "D",
+
+      "linearized": "AI",
+      "ioae-zxy": "Ox",
+      "zxy-ioae": "xI",
+
+      "group": "A",
+      "fraction": 0.333333,
+
+      "name": "Process Origin",
+      "alt-name": "Temporal Birth",
+
+      "description": "Entry into the A-domain. Beginning of process and flow."
+    },
+
+    {
+      "id": 6,
+      "classic-note": "F",
+      "hex": "A",
+
+      "linearized": "AO",
+      "ioae-zxy": "Oy",
+      "zxy-ioae": "xO",
+
+      "group": "A",
+      "fraction": 0.416667,
+
+      "name": "Flow",
+      "alt-name": "Movement",
+
+      "description": "Stable continuity and musical movement."
+    },
+
+    {
+      "id": 7,
+      "classic-note": "F♯ / G♭",
+      "hex": "B",
+
+      "linearized": "AA",
+      "ioae-zxy": "Az",
+      "zxy-ioae": "xA",
+
+      "group": "A",
+      "fraction": 0.500000,
+
+      "name": "Balance",
+      "alt-name": "Middle Tone",
+
+      "description": "Exact midpoint of the octave cycle."
+    },
+
+    {
+      "id": 8,
+      "classic-note": "G",
+      "hex": "C",
+
+      "linearized": "AE",
+      "ioae-zxy": "Ax",
+      "zxy-ioae": "xE",
+
+      "group": "A",
+      "fraction": 0.583333,
+
+      "name": "Expansion",
+      "alt-name": "Acceleration",
+
+      "description": "Growth and expansion toward the harmonic region."
+    },
+
+
+
+    {
+      "id": 9,
+      "classic-note": "G♯ / A♭",
+      "hex": "H",
+
+      "linearized": "EI",
+      "ioae-zxy": "Ay",
+      "zxy-ioae": "yI",
+
+      "group": "E",
+      "fraction": 0.666667,
+
+      "name": "Elevation",
+      "alt-name": "Upper Initiation",
+
+      "description": "Entry into the E-domain and higher harmonic structures."
+    },
+
+    {
+      "id": 10,
+      "classic-note": "A",
+      "hex": "E",
+
+      "linearized": "EO",
+      "ioae-zxy": "Ez",
+      "zxy-ioae": "yO",
+
+      "group": "E",
+      "fraction": 0.750000,
+
+      "name": "Resonance",
+      "alt-name": "Harmonic Reinforcement",
+
+      "description": "Strong resonance and octave attraction."
+    },
+
+    {
+      "id": 11,
+      "classic-note": "A♯ / B♭",
+      "hex": "F",
+
+      "linearized": "EA",
+      "ioae-zxy": "Ex",
+      "zxy-ioae": "yA",
+
+      "group": "E",
+      "fraction": 0.833333,
+
+      "name": "Harmonic Completion",
+      "alt-name": "Approaching Closure",
+
+      "description": "Last stable harmonic stage before octave completion."
+    },
+
+    {
+      "id": 12,
+      "classic-note": "B",
+      "hex": "G",
+
+      "linearized": "EE",
+      "ioae-zxy": "Ey",
+      "zxy-ioae": "yE",
+
+      "group": "E",
+      "fraction": 1.000000,
+
+      "name": "Octave Completion",
+      "alt-name": "Harmonic Closure",
+
+      "description": "Completion of the octave and source of the next octave."
+    }
+  ],
+
+  "laegnaNotes12-orderings": {
+
+    "classic-order": [
+      "C",
+      "C♯/D♭",
+      "D",
+      "D♯/E♭",
+      "E",
+      "F",
+      "F♯/G♭",
+      "G",
+      "G♯/A♭",
+      "A",
+      "A♯/B♭",
+      "B"
+    ],
+
+    "linearized-order": [
+      "OI",
+      "OO",
+      "OA",
+      "OE",
+      "AI",
+      "AO",
+      "AA",
+      "AE",
+      "EI",
+      "EO",
+      "EA",
+      "EE"
+    ],
+
+    "ioae-zxy-order": [
+      "Iz",
+      "Ix",
+      "Iy",
+      "Oz",
+      "Ox",
+      "Oy",
+      "Az",
+      "Ax",
+      "Ay",
+      "Ez",
+      "Ex",
+      "Ey"
+    ],
+
+    "zxy-ioae-order": [
+      "zI",
+      "zO",
+      "zA",
+      "zE",
+      "xI",
+      "xO",
+      "xA",
+      "xE",
+      "yI",
+      "yO",
+      "yA",
+      "yE"
+    ],
+
+    "hex-order": [
+      "R",
+      "O",
+      "P",
+      "Q",
+      "D",
+      "A",
+      "B",
+      "C",
+      "H",
+      "E",
+      "F",
+      "G"
+    ]
+  },
+
+  "laegnaNotesSub4": [
+
+    {
+      "id": -4,
+      "hex": "L",
+
+      "linearized": "II",
+
+      "reference-note": "OI",
+      "classic-reference": "C",
+
+      "fraction": -0.250000,
+      "octave": -1,
+
+      "group": "Reflection",
+
+      "name": "Absolute Reflection",
+      "alt-name": "Subzero Origin",
+
+      "description":
+        "Complete compression of the previous octave. Represents the hidden octave root before OI emerges."
+    },
+
+    {
+      "id": -3,
+      "hex": "I",
+
+      "linearized": "IO",
+
+      "reference-note": "OO",
+      "classic-reference": "C♯ / D♭",
+
+      "fraction": -0.187500,
+      "octave": -1,
+
+      "group": "Reflection",
+
+      "name": "First Reflection",
+      "alt-name": "Hidden Localization",
+
+      "description":
+        "Reflection corresponding to OO in the octave above. The positional aspect exists before becoming audible."
+    },
+
+    {
+      "id": -2,
+      "hex": "J",
+
+      "linearized": "IA",
+
+      "reference-note": "OA",
+      "classic-reference": "D",
+
+      "fraction": -0.125000,
+      "octave": -1,
+
+      "group": "Reflection",
+
+      "name": "Middle Reflection",
+      "alt-name": "Hidden Activation",
+
+      "description":
+        "Reflection corresponding to OA. Direction exists in potential form before manifestation."
+    },
+
+    {
+      "id": -1,
+      "hex": "K",
+
+      "linearized": "IE",
+
+      "reference-note": "OE",
+      "classic-reference": "D♯ / E♭",
+
+      "fraction": -0.062500,
+      "octave": -1,
+
+      "group": "Reflection",
+
+      "name": "Last Reflection",
+      "alt-name": "Hidden Threshold",
+
+      "description":
+        "Final reflected state before the octave becomes explicit at OI."
+    }
+  ],
+
+
+
+  "laegnaNotesSub4-orderings": {
+
+    "linearized-order": [
+      "II",
+      "IO",
+      "IA",
+      "IE"
+    ],
+
+    "hex-order": [
+      "L",
+      "I",
+      "J",
+      "K"
+    ],
+
+    "reference-order": [
+      "OI",
+      "OO",
+      "OA",
+      "OE"
+    ],
+
+    "classic-reference-order": [
+      "C",
+      "C♯/D♭",
+      "D",
+      "D♯/E♭"
+    ]
+  },
+
+
+
+  "laegnaNotesSub4-map": {
+
+    "II": {
+      "hex": "L",
+      "references": "OI",
+      "classic": "C"
+    },
+
+    "IO": {
+      "hex": "I",
+      "references": "OO",
+      "classic": "C♯/D♭"
+    },
+
+    "IA": {
+      "hex": "J",
+      "references": "OA",
+      "classic": "D"
+    },
+
+    "IE": {
+      "hex": "K",
+      "references": "OE",
+      "classic": "D♯/E♭"
+    }
+  },
+
+  "laegnaNotesComplete16-order": {
+
+    "hexadecimal": [
+      "L",
+      "I",
+      "J",
+      "K",
+
+      "R",
+      "O",
+      "P",
+      "Q",
+
+      "D",
+      "A",
+      "B",
+      "C",
+
+      "H",
+      "E",
+      "F",
+      "G"
+    ],
+
+    "linearized": [
+      "II",
+      "IO",
+      "IA",
+      "IE",
+
+      "OI",
+      "OO",
+      "OA",
+      "OE",
+
+      "AI",
+      "AO",
+      "AA",
+      "AE",
+
+      "EI",
+      "EO",
+      "EA",
+      "EE"
+    ]
+  },
+
+  "laegnaNotesComplete16-groups": {
+
+    "reflection": [
+      "II",
+      "IO",
+      "IA",
+      "IE"
+    ],
+
+    "o-domain": [
+      "OI",
+      "OO",
+      "OA",
+      "OE"
+    ],
+
+    "a-domain": [
+      "AI",
+      "AO",
+      "AA",
+      "AE"
+    ],
+
+    "e-domain": [
+      "EI",
+      "EO",
+      "EA",
+      "EE"
+    ]
+  },
+
+  "laegnaNotesSub4-theory": {
+
+    "purpose":
+      "These four notes are not additional audible notes. They are the reflected representation of the previous octave, allowing octave transitions to be represented continuously.",
+
+    "relationship":
+      "II→IE behaves to OI→OE similarly as logarithmic reflection behaves to explicit manifestation.",
+
+    "hexadecimal-role":
+      "Together with the 12 primary musical notes they complete the full Laegna hexadecimal 16-state musical space.",
+
+    "hologram-role":
+      "The reflected band provides continuity below octave origin and allows traversal through octave zero in linearized musical coordinates."
+  },
+
+  "laegnaNoteMap": {
+
+    "OI": 1,
+    "OO": 2,
+    "OA": 3,
+    "OE": 4,
+
+    "AI": 5,
+    "AO": 6,
+    "AA": 7,
+    "AE": 8,
+
+    "EI": 9,
+    "EO": 10,
+    "EA": 11,
+    "EE": 12,
+
+    "Iz": 1,
+    "Ix": 2,
+    "Iy": 3,
+    "Oz": 4,
+
+    "Ox": 5,
+    "Oy": 6,
+    "Az": 7,
+    "Ax": 8,
+
+    "Ay": 9,
+    "Ez": 10,
+    "Ex": 11,
+    "Ey": 12,
+
+    "zI": 1,
+    "zO": 2,
+    "zA": 3,
+    "zE": 4,
+
+    "xI": 5,
+    "xO": 6,
+    "xA": 7,
+    "xE": 8,
+
+    "yI": 9,
+    "yO": 10,
+    "yA": 11,
+    "yE": 12
+  },
+
+  "laegnaHexadecimalMusicMap": {
+
+    "L": "II",
+    "I": "IO",
+    "J": "IA",
+    "K": "IE",
+
+    "R": "OI",
+    "O": "OO",
+    "P": "OA",
+    "Q": "OE",
+
+    "D": "AI",
+    "A": "AO",
+    "B": "AA",
+    "C": "AE",
+
+    "H": "EI",
+    "E": "EO",
+    "F": "EA",
+    "G": "EE"
+  },
+
+  "laegnaOctaveFlow": {
+
+    "previous-octave": [
+      "II",
+      "IO",
+      "IA",
+      "IE"
+    ],
+
+    "current-octave": [
+      "OI",
+      "OO",
+      "OA",
+      "OE",
+      "AI",
+      "AO",
+      "AA",
+      "AE",
+      "EI",
+      "EO",
+      "EA",
+      "EE"
+    ],
+
+    "next-octave-root": "OI",
+
+    "flow": [
+      "II",
+      "IO",
+      "IA",
+      "IE",
+      "OI",
+      "OO",
+      "OA",
+      "OE",
+      "AI",
+      "AO",
+      "AA",
+      "AE",
+      "EI",
+      "EO",
+      "EA",
+      "EE",
+      "OI"
+    ]
+  },
+
+  "laegnaMusicalCoordinates": {
+
+    "II": { "domain": -1, "position": 0 },
+    "IO": { "domain": -1, "position": 1 },
+    "IA": { "domain": -1, "position": 2 },
+    "IE": { "domain": -1, "position": 3 },
+
+    "OI": { "domain": 0, "position": 0 },
+    "OO": { "domain": 0, "position": 1 },
+    "OA": { "domain": 0, "position": 2 },
+    "OE": { "domain": 0, "position": 3 },
+
+    "AI": { "domain": 1, "position": 0 },
+    "AO": { "domain": 1, "position": 1 },
+    "AA": { "domain": 1, "position": 2 },
+    "AE": { "domain": 1, "position": 3 },
+
+    "EI": { "domain": 2, "position": 0 },
+    "EO": { "domain": 2, "position": 1 },
+    "EA": { "domain": 2, "position": 2 },
+    "EE": { "domain": 2, "position": 3 }
+  },
+
+  "laegnaMusicalRelations": {
+
+    "II": {
+      "previous": "IE",
+      "next": "IO",
+      "reference": "OI",
+      "hex": "L"
+    },
+
+    "IO": {
+      "previous": "II",
+      "next": "IA",
+      "reference": "OO",
+      "hex": "I"
+    },
+
+    "IA": {
+      "previous": "IO",
+      "next": "IE",
+      "reference": "OA",
+      "hex": "J"
+    },
+
+    "IE": {
+      "previous": "IA",
+      "next": "OI",
+      "reference": "OE",
+      "hex": "K"
+    },
+
+    "OI": {
+      "previous": "IE",
+      "next": "OO",
+      "reflection": "II",
+      "hex": "R"
+    },
+
+    "OO": {
+      "previous": "OI",
+      "next": "OA",
+      "reflection": "IO",
+      "hex": "O"
+    },
+
+    "OA": {
+      "previous": "OO",
+      "next": "OE",
+      "reflection": "IA",
+      "hex": "P"
+    },
+
+    "OE": {
+      "previous": "OA",
+      "next": "AI",
+      "reflection": "IE",
+      "hex": "Q"
+    },
+
+    "AI": {
+      "previous": "OE",
+      "next": "AO",
+      "hex": "D"
+    },
+
+    "AO": {
+      "previous": "AI",
+      "next": "AA",
+      "hex": "A"
+    },
+
+    "AA": {
+      "previous": "AO",
+      "next": "AE",
+      "hex": "B"
+    },
+
+    "AE": {
+      "previous": "AA",
+      "next": "EI",
+      "hex": "C"
+    },
+
+    "EI": {
+      "previous": "AE",
+      "next": "EO",
+      "hex": "H"
+    },
+
+    "EO": {
+      "previous": "EI",
+      "next": "EA",
+      "hex": "E"
+    },
+
+    "EA": {
+      "previous": "EO",
+      "next": "EE",
+      "hex": "F"
+    },
+
+    "EE": {
+      "previous": "EA",
+      "next": "OI",
+      "hex": "G"
+    }
+  },
+
+  "laegnaMusicalMatrix": [
+    ["L", "I", "J", "K"],
+    ["R", "O", "P", "Q"],
+    ["D", "A", "B", "C"],
+    ["H", "E", "F", "G"]
+  ],
+
+  "laegnaMusicalMatrixLinearized": [
+    ["II", "IO", "IA", "IE"],
+    ["OI", "OO", "OA", "OE"],
+    ["AI", "AO", "AA", "AE"],
+    ["EI", "EO", "EA", "EE"]
+  ],
+
+  "laegnaMusicalMatrixIOAEZXY": [
+    ["Ii", "Io", "Ia", "Ie"],
+    ["Iz", "Ix", "Iy", "Oz"],
+    ["Ox", "Oy", "Az", "Ax"],
+    ["Ay", "Ez", "Ex", "Ey"]
+  ],
+
+  "laegnaMusicalMatrixZXYIOAE": [
+    ["iI", "iO", "iA", "iE"],
+    ["zI", "zO", "zA", "zE"],
+    ["xI", "xO", "xA", "xE"],
+    ["yI", "yO", "yA", "yE"]
+  ],
+
+  "laegnaMusicalDomains": {
+
+    "reflection": {
+      "symbol": "I",
+      "notes": ["II", "IO", "IA", "IE"],
+      "hex": ["L", "I", "J", "K"]
+    },
+
+    "o-domain": {
+      "symbol": "O",
+      "notes": ["OI", "OO", "OA", "OE"],
+      "hex": ["R", "O", "P", "Q"]
+    },
+
+    "a-domain": {
+      "symbol": "A",
+      "notes": ["AI", "AO", "AA", "AE"],
+      "hex": ["D", "A", "B", "C"]
+    },
+
+    "e-domain": {
+      "symbol": "E",
+      "notes": ["EI", "EO", "EA", "EE"],
+      "hex": ["H", "E", "F", "G"]
+    }
+  },
+
+  "laegnaMusicalForms": {
+
+    "linearized": [
+      "II","IO","IA","IE",
+      "OI","OO","OA","OE",
+      "AI","AO","AA","AE",
+      "EI","EO","EA","EE"
+    ],
+
+    "hexadecimal": [
+      "L","I","J","K",
+      "R","O","P","Q",
+      "D","A","B","C",
+      "H","E","F","G"
+    ],
+
+    "ioae-zxy": [
+      "Ii","Io","Ia","Ie",
+      "Iz","Ix","Iy","Oz",
+      "Ox","Oy","Az","Ax",
+      "Ay","Ez","Ex","Ey"
+    ],
+
+    "zxy-ioae": [
+      "iI","iO","iA","iE",
+      "zI","zO","zA","zE",
+      "xI","xO","xA","xE",
+      "yI","yO","yA","yE"
+    ]
+  }
+}

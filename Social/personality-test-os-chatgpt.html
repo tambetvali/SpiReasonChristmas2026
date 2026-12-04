@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personality Test OS</title>
+<style>
+:root{
+  --bg:#f4f5f8;--panel:#fff;--ink:#202533;--muted:#697386;--line:#e2e6ee;
+  --accent:#5756c8;--accent-soft:#eeeeff;--good:#16856b;--danger:#b54747;
+  --shadow:0 8px 28px rgba(31,41,55,.07);--radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:245px minmax(0,1fr)}
+.sidebar{background:#202437;color:#f4f5fb;padding:24px 16px;display:flex;flex-direction:column;gap:22px}
+.brand{font-weight:750;font-size:19px;letter-spacing:-.4px;padding:0 10px}
+.brand small{display:block;color:#aeb5cc;font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase}
+.subject{padding:0 10px}.subject label{display:block;color:#aeb5cc;font-size:12px;margin-bottom:6px}
+.subject select{width:100%;padding:9px;border-radius:8px;border:1px solid #444a62;background:#2c3148;color:white}
+.nav{display:grid;gap:5px}.nav button{border:0;text-align:left;background:transparent;color:#cbd0df;padding:11px 12px;border-radius:9px}
+.nav button.active,.nav button:hover{background:#373d59;color:white}
+.side-note{margin-top:auto;color:#aeb5cc;font-size:12px;padding:0 10px}
+main{min-width:0;padding:28px clamp(16px,4vw,48px) 60px;max-width:1250px;width:100%;margin:auto}
+.topline{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
+h1{font-size:clamp(25px,3vw,34px);line-height:1.15;margin:0 0 7px;letter-spacing:-.8px}
+h2{font-size:20px;margin:0 0 12px}
+h3{font-size:15px;margin:0 0 8px}
+p{margin:6px 0;color:var(--muted)}
+.sub{color:var(--muted);max-width:720px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 13px;border-radius:9px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:white}
+.btn.danger{color:var(--danger)}
+.btn:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #aaa8ff;outline-offset:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:17px}
+.screen-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:18px}
+.screen{background:white;border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;transition:border-color .15s,transform .15s}
+.screen:hover{border-color:#a6a4ef;transform:translateY(-1px)}
+.screen.selected{border:2px solid var(--accent);padding:13px;background:#fbfaff}
+.screen-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px}
+.screen-title{font-size:13px;font-weight:700}.screen-meta{font-size:11px;color:var(--muted)}
+.code{display:flex;gap:5px;flex-wrap:wrap}
+.letter{min-width:31px;height:37px;display:grid;place-items:center;border-radius:7px;font-size:17px;font-weight:750;color:#202533;border:1px solid rgba(0,0,0,.06)}
+.rank{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px}
+.rank b{width:25px}.bar{height:7px;background:#edf0f5;border-radius:10px;overflow:hidden;flex:1}
+.bar i{display:block;height:100%;border-radius:10px;background:var(--accent)}
+.progress{height:5px;background:#edf0f5;border-radius:10px;overflow:hidden;margin-top:8px}
+.progress i{display:block;height:100%;background:var(--good)}
+.question-list{display:grid;gap:12px}
+.question{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff}
+.question-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.qtext{font-weight:600;max-width:850px}
+.qmeta{font-size:11px;color:var(--muted);white-space:nowrap}
+.scale{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}
+.scale button{width:37px;height:37px;border:1px solid var(--line);background:#fafbfc;border-radius:8px;color:#42495a}
+.scale button:hover{border-color:var(--accent)}
+.scale button.chosen{background:var(--accent);border-color:var(--accent);color:white;font-weight:700}
+.scale .negative{color:#8e4a4a}.scale .positive{color:#356b59}
+.choice-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.choice-row button{border:1px solid var(--line);background:#fafbfc;padding:8px 13px;border-radius:8px}
+.choice-row button.chosen{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:650}
+.clear-answer{font-size:12px;color:var(--muted);background:none;border:0;text-decoration:underline;padding:7px 0 0}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.report-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.report-card{border:1px solid var(--line);border-radius:12px;padding:15px;background:white}
+.metric{font-size:28px;font-weight:750;letter-spacing:-1px}
+.pill{display:inline-block;font-size:11px;padding:3px 8px;border-radius:20px;background:#f0f1f5;color:#596174}
+.indicator-table{width:100%;border-collapse:collapse}
+.indicator-table th,.indicator-table td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}
+.indicator-table th{color:var(--muted);font-weight:600}
+.doc-list{padding-left:20px;color:var(--muted)}
+.toast{position:fixed;bottom:18px;right:18px;background:#24283a;color:white;padding:10px 14px;border-radius:9px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+.footer{font-size:11px;color:var(--muted);text-align:center;margin-top:28px}
+@media(max-width:760px){
+ .app{display:block}.sidebar{padding:13px 14px;gap:10px}.brand{font-size:16px}.brand small{display:inline;margin-left:7px}
+ .subject{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:8px 11px}
+ .side-note{display:none}main{padding:20px 13px 40px}.topline{display:block}.actions{margin-top:12px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">Personality Test OS <small>Configurable assessment</small></div>
+  <div class="subject"><label for="subject">Question perspective</label><select id="subject"><option value="me">Me</option><option value="he">He</option><option value="she">She</option></select></div>
+  <nav class="nav" aria-label="Main navigation">
+    <button data-view="test" class="active">Test</button>
+    <button data-view="reports">Reports</button>
+    <button data-view="indicators">Indicators</button>
+    <button data-view="docs">Documentation</button>
+  </nav>
+  <div class="side-note">Standalone · Offline · Local data<br>Demo configuration · v1.0</div>
+</aside>
+<main>
+  <div class="topline">
+    <div><h1 id="page-title">Personality Test</h1><p class="sub" id="page-subtitle">Answer what you can. Results update as evidence accumulates; unanswered questions remain unknown.</p></div>
+    <div class="actions"><button class="btn" id="export-btn">Export answers</button><button class="btn" id="import-btn">Import</button><button class="btn danger" id="reset-btn">Reset</button><input id="import-file" type="file" accept="application/json" hidden></div>
+  </div>
+  <section id="view-test">
+    <div id="screens" class="screen-grid"></div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+        <div><h2 style="margin-bottom:2px">Questions</h2><p id="question-summary">0 answered</p></div>
+        <button class="btn" id="clear-priorities">Clear screen priorities</button>
+      </div>
+    </div>
+    <div id="questions" class="question-list"></div>
+  </section>
+  <section id="view-reports" hidden>
+    <div id="reports" class="report-grid"></div>
+  </section>
+  <section id="view-indicators" hidden>
+    <div class="panel"><h2>Indicator values</h2><p>Values are normalized from 0 to 1. A value of 0.5 is neutral. Knownness measures the proportion of configured evidence answered, not statistical confidence.</p><div id="indicator-table"></div></div>
+  </section>
+  <section id="view-docs" hidden>
+    <div class="panel"><h2>How this application works</h2>
+      <p>This is a configurable personality-test engine with a demonstration question set. It is an experimental self-reflection tool, not a clinically or psychometrically validated assessment.</p>
+      <h3>Four layers</h3><ol class="doc-list"><li><b>Questions</b> collect answers using scales or explicit choices.</li><li><b>Indicators</b> combine weighted evidence into normalized values.</li><li><b>Screens</b> present indicators as compact codes or rankings.</li><li><b>Reports</b> explain the current results.</li></ol>
+      <h3>Scoring</h3><p>Scale answers are normalized to [0,1]. Negative weights reverse direction. Unknown answers do not contribute a value or knownness. Contradictory answers can average to neutral while still having full evidence coverage.</p>
+      <h3>Knownness colors</h3><p>Yellow: 0–25%; red: 25–50%; green: 50–75%; blue: 75–100%. The colors indicate coverage, not whether a result is psychologically correct.</p>
+      <h3>Persistence and privacy</h3><p>Answers are stored in this browser's LocalStorage. Export creates a JSON backup. Nothing is transmitted to a server. Clearing browser data may erase saved answers.</p>
+      <h3>Configuration</h3><p>The editable configuration is in the <code>TEST</code> object near the beginning of the JavaScript section. The engine is intentionally dependency-free and does not execute code from configuration.</p>
+    </div>
+  </section>
+  <div class="footer">Personality Test OS · Local-only demonstration · No data leaves this browser</div>
+</main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+
+/* =========================================================
+   TEST CONFIGURATION
+   Replace or extend this object to define another test.
+   Scale answers use -5..+5, excluding zero; values are
+   normalized to [0,1]. Indicator weights may be negative.
+   ========================================================= */
+const TEST = {
+  version: 1,
+  settings: { title: "Personality Test", scale: [-5,-4,-3,-2,-1,1,2,3,4,5], minKnownForLetter: 0.25, completionThreshold: 0.95 },
+  questions: {
+    q1:{type:"scale",label:{me:"I feel energized after spending time with other people.",he:"He feels energized after spending time with other people.",she:"She feels energized after spending time with other people."},affects:["ie"]},
+    q2:{type:"scale",label:{me:"I prefer thinking things through privately before discussing them.",he:"He prefers thinking things through privately before discussing them.",she:"She prefers thinking things through privately before discussing them."},affects:["ie"]},
+    q3:{type:"scale",label:{me:"I actively seek out new social experiences.",he:"He actively seeks out new social experiences.",she:"She actively seeks out new social experiences."},affects:["ie"]},
+    q4:{type:"scale",label:{me:"I notice concrete details and practical facts first.",he:"He notices concrete details and practical facts first.",she:"She notices concrete details and practical facts first."},affects:["ns","si","se"]},
+    q5:{type:"scale",label:{me:"I naturally look for patterns, possibilities, and hidden meanings.",he:"He naturally looks for patterns, possibilities, and hidden meanings.",she:"She naturally looks for patterns, possibilities, and hidden meanings."},affects:["ns","ne","ni"]},
+    q6:{type:"scale",label:{me:"I trust experience and methods that have worked before.",he:"He trusts experience and methods that have worked before.",she:"She trusts experience and methods that have worked before."},affects:["ns","si"]},
+    q7:{type:"scale",label:{me:"I prioritize logical consistency when making difficult decisions.",he:"He prioritizes logical consistency when making difficult decisions.",she:"She prioritizes logical consistency when making difficult decisions."},affects:["tf","ti","te"]},
+    q8:{type:"scale",label:{me:"I consider the emotional impact on people when making decisions.",he:"He considers the emotional impact on people when making decisions.",she:"She considers the emotional impact on people when making decisions."},affects:["tf","fi","fe"]},
+    q9:{type:"scale",label:{me:"I like to organize work and reach clear decisions early.",he:"He likes to organize work and reach clear decisions early.",she:"She likes to organize work and reach clear decisions early."},affects:["pj","te","si"]},
+    q10:{type:"scale",label:{me:"I prefer keeping options open and adapting as I go.",he:"He prefers keeping options open and adapting as he goes.",she:"She prefers keeping options open and adapting as she goes."},affects:["pj","ne","se"]},
+    q11:{type:"choice",label:{me:"When solving a problem, what do I most often rely on?",he:"When solving a problem, what does he most often rely on?",she:"When solving a problem, what does she most often rely on?"},options:[{label:"Internal logical analysis",value:1},{label:"External effectiveness",value:-1},{label:"It depends / unsure",value:null}],affects:["ti","te"]},
+    q12:{type:"choice",label:{me:"When interpreting a situation, what comes most naturally?",he:"When interpreting a situation, what comes most naturally to him?",she:"When interpreting a situation, what comes most naturally to her?"},options:[{label:"Generating possibilities",value:1},{label:"Synthesizing an underlying pattern",value:-1},{label:"It depends / unsure",value:null}],affects:["ne","ni"]}
+  },
+  indicators: {
+    ie:{title:"Introversion / Extraversion",positive:"I",negative:"E",inputs:[{question:"q1",weight:1},{question:"q2",weight:1},{question:"q3",weight:1}]},
+    ns:{title:"Intuition / Sensing",positive:"N",negative:"S",inputs:[{question:"q4",weight:-1},{question:"q5",weight:1}]},
+    tf:{title:"Thinking / Feeling",positive:"T",negative:"F",inputs:[{question:"q7",weight:1},{question:"q8",weight:-1}]},
+    pj:{title:"Perceiving / Judging",positive:"P",negative:"J",inputs:[{question:"q9",weight:-1},{question:"q10",weight:1}]},
+    ti:{title:"Introverted Thinking",inputs:[{question:"q7",weight:1},{question:"q11",weight:1}]},
+    ne:{title:"Extraverted Intuition",inputs:[{question:"q5",weight:1},{question:"q10",weight:1},{question:"q12",weight:1}]},
+    si:{title:"Introverted Sensing",inputs:[{question:"q4",weight:-1},{question:"q6",weight:1},{question:"q9",weight:-1}]},
+    fe:{title:"Extraverted Feeling",inputs:[{question:"q8",weight:-1},{question:"q1",weight:1}]},
+    te:{title:"Extraverted Thinking",inputs:[{question:"q7",weight:1},{question:"q9",weight:-1},{question:"q11",weight:-1}]},
+    ni:{title:"Introverted Intuition",inputs:[{question:"q5",weight:1},{question:"q6",weight:-1},{question:"q12",weight:-1}]},
+    se:{title:"Extraverted Sensing",inputs:[{question:"q4",weight:-1},{question:"q10",weight:1}]},
+    fi:{title:"Introverted Feeling",inputs:[{question:"q8",weight:1},{question:"q2",weight:1}]}
+  },
+  screens: {
+    mbti:{title:"Four-letter preference",type:"fixed6",indicators:["ie","ns","tf","pj"]},
+    jung:{title:"Eight Jungian functions",type:"rank8",indicators:["ti","ne","si","fe","te","ni","se","fi"]}
+  },
+  reports: {
+    overview:{title:"Current overview",body:"Your current four-axis pattern is {mbti}. The code is a compact summary of the present indicator scores, not a fixed identity or diagnosis."},
+    evidence:{title:"Evidence coverage",body:"You have answered {answered} of {total} questions ({percent}%). Indicator knownness shows how much of each configured evidence set has been answered. Low knownness means the current result is provisional."},
+    functions:{title:"Function profile",body:"The eight-function ranking is an experimental ordering of the configured indicators. It should not be interpreted as a validated Jungian function stack."}
+  }
+};
+
+/* State, storage, and pure calculation layer */
+const STORAGE_KEY = "personality-test-os-v1";
+const state = {answers:{},subject:"me",view:"test",priorities:[]};
+const $ = s => document.querySelector(s);
+const escapeHTML = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function notify(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.classList.remove("show"),2200);}
+function validateConfig(){
+  const errors=[];
+  for(const [id,q] of Object.entries(TEST.questions)){
+    if(!["scale","choice"].includes(q.type))errors.push(`Question ${id}: unsupported type`);
+    if(!q.label || !q.label.me)errors.push(`Question ${id}: missing label`);
+    if(!Array.isArray(q.affects))errors.push(`Question ${id}: affects must be an array`);
+    for(const iid of q.affects||[])if(!TEST.indicators[iid])errors.push(`Question ${id}: missing indicator ${iid}`);
+    if(q.type==="choice" && (!Array.isArray(q.options)||!q.options.length))errors.push(`Question ${id}: missing options`);
+  }
+  for(const [id,ind] of Object.entries(TEST.indicators)){
+    if(!Array.isArray(ind.inputs))errors.push(`Indicator ${id}: inputs must be an array`);
+    for(const input of ind.inputs||[]){
+      if(!TEST.questions[input.question])errors.push(`Indicator ${id}: missing question ${input.question}`);
+      if(!Number.isFinite(input.weight)||input.weight===0)errors.push(`Indicator ${id}: weights must be finite and non-zero`);
+    }
+  }
+  return errors;
+}
+function normalizeScale(answer){
+  const scale=TEST.settings.scale, min=Math.min(...scale), max=Math.max(...scale);
+  if(!scale.includes(answer))return null;
+  return (answer-min)/(max-min);
+}
+function getQuestionValue(qid){
+  if(!Object.prototype.hasOwnProperty.call(state.answers,qid))return {value:null,known:0};
+  const q=TEST.questions[qid], answer=state.answers[qid];
+  if(q.type==="scale")return {value:normalizeScale(answer),known:1};
+  const option=q.options.find(o=>o.label===answer);
+  if(!option || option.value===null)return {value:null,known:0};
+  // Choice values are explicit signed evidence: positive maps to 1, negative to 0.
+  return {value:option.value>0?1:option.value<0?0:0.5,known:1};
+}
+function evaluateIndicator(id,cache={},stack=[]){
+  if(cache[id])return cache[id];
+  const def=TEST.indicators[id];
+  if(!def)throw new Error(`Unknown indicator: ${id}`);
+  if(stack.includes(id))throw new Error(`Circular indicator dependency: ${[...stack,id].join(" → ")}`);
+  const usable=def.inputs.filter(x=>x.weight!==0);
+  let total=0,covered=0,weighted=0;
+  for(const input of usable){
+    const r=getQuestionValue(input.question);
+    const weight=Math.abs(input.weight);
+    total+=weight;
+    if(r.known>0 && r.value!==null){
+      const v=input.weight<0?1-r.value:r.value;
+      weighted+=v*weight;covered+=weight*r.known;
+    }
+  }
+  const result={value:covered?weighted/covered:null,known:total?covered/total:0};
+  cache[id]=result;return result;
+}
+function allResults(){const c={};for(const id of Object.keys(TEST.indicators))evaluateIndicator(id,c);return c;}
+function axisLetter(id,results){
+  const r=results[id],d=TEST.indicators[id];
+  if(r.value===null||r.known<TEST.settings.minKnownForLetter||Math.abs(r.value-.5)<1e-9)return "·";
+  return r.value>.5?d.positive:d.negative;
+}
+function mbtiCode(results){return ["ie","ns","tf","pj"].map(id=>axisLetter(id,results)).join("");}
+function knownColor(k){
+  if(k<.25)return "#f6e5a5";
+  if(k<.5)return "#e9b0b0";
+  if(k<.75)return "#a9d8bd";
+  return "#a9c8ef";
+}
+function averageKnown(ids,results){return ids.length?ids.reduce((s,id)=>s+results[id].known,0)/ids.length:0;}
+function answeredCount(){return Object.keys(state.answers).filter(id=>TEST.questions[id]).length;}
+
+/* Rendering layer */
+function renderScreens(results){
+  $("#screens").innerHTML=Object.entries(TEST.screens).map(([id,s])=>{
+    const selected=state.priorities.includes(id),k=averageKnown(s.indicators,results);
+    let content="";
+    if(s.type==="fixed6"){
+      const chars=mbtiCode(results).split("");
+      content=`<div class="code">${chars.map((ch,i)=>`<span class="letter" title="${escapeHTML(TEST.indicators[s.indicators[i]].title)} · ${Math.round(results[s.indicators[i]].known*100)}% known" style="background:${knownColor(results[s.indicators[i]].known)}">${escapeHTML(ch)}</span>`).join("")}</div>`;
+    }else{
+      const sorted=s.indicators.map(i=>({id:i,...results[i]})).sort((a,b)=>(b.value??-1)-(a.value??-1));
+      content=sorted.map(x=>`<div class="rank"><b>${escapeHTML(x.id.toUpperCase())}</b><div class="bar"><i style="width:${x.value===null?0:x.value*100}%"></i></div><span class="screen-meta">${x.value===null?"—":x.value.toFixed(2)}</span></div>`).join("");
+    }
+    return `<article class="screen ${selected?"selected":""}" data-screen="${escapeHTML(id)}" tabindex="0" role="button" aria-pressed="${selected}" title="Click to prioritize related questions"><div class="screen-head"><span class="screen-title">${escapeHTML(s.title)}</span><span class="screen-meta">${Math.round(k*100)}% known</span></div>${content}<div class="progress"><i style="width:${k*100}%"></i></div></article>`;
+  }).join("");
+  document.querySelectorAll("[data-screen]").forEach(el=>{
+    const activate=()=>{const id=el.dataset.screen;state.priorities=state.priorities.includes(id)?state.priorities.filter(x=>x!==id):[...state.priorities,id];render();};
+    el.addEventListener("click",activate);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate();}});
+  });
+}
+function questionOrder(){
+  const ids=Object.keys(TEST.questions),selectedIndicators=[...new Set(state.priorities.flatMap(id=>TEST.screens[id]?.indicators||[]))];
+  if(!selectedIndicators.length)return ids;
+  const score=id=>(TEST.questions[id].affects||[]).reduce((n,i)=>n+(selectedIndicators.includes(i)?1:0),0);
+  return ids.map((id,index)=>({id,index,score:score(id)})).sort((a,b)=>b.score-a.score||a.index-b.index).map(x=>x.id);
+}
+function questionLabel(q){return typeof q.label==="string"?q.label:(q.label[state.subject]||q.label.me||"");}
+function renderQuestions(){
+  const ids=questionOrder(),count=answeredCount();
+  $("#question-summary").textContent=`${count} of ${ids.length} answered · ${Math.round(count/ids.length*100)}%`;
+  $("#questions").innerHTML=ids.map((id,index)=>{
+    const q=TEST.questions[id],answer=state.answers[id],has=Object.prototype.hasOwnProperty.call(state.answers,id);
+    let controls="";
+    if(q.type==="scale"){
+      controls=`<div class="scale">${TEST.settings.scale.map(n=>`<button class="${answer===n?"chosen":n<0?"negative":"positive"}" data-q="${escapeHTML(id)}" data-answer="${n}" aria-pressed="${answer===n}" title="${n}">${n>0?"+":""}${n}</button>`).join("")}</div>`;
+    }else{
+      controls=`<div class="choice-row">${q.options.map(o=>`<button class="${answer===o.label?"chosen":""}" data-choice-q="${escapeHTML(id)}" data-answer="${escapeHTML(o.label)}" aria-pressed="${answer===o.label}">${escapeHTML(o.label)}</button>`).join("")}</div>`;
+    }
+    return `<article class="question"><div class="question-top"><div class="qtext">${index+1}. ${escapeHTML(questionLabel(q))}</div><span class="qmeta">${has?"Answered":"Unknown"}</span></div>${controls}${has?`<button class="clear-answer" data-clear="${escapeHTML(id)}">Clear answer</button>`:""}</article>`;
+  }).join("");
+  document.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>setAnswer(b.dataset.q,Number(b.dataset.answer))));
+  document.querySelectorAll("[data-choice-q]").forEach(b=>b.addEventListener("click",()=>setAnswer(b.dataset.choiceQ,b.dataset.answer)));
+  document.querySelectorAll("[data-clear]").forEach(b=>b.addEventListener("click",()=>{delete state.answers[b.dataset.clear];save();render();}));
+}
+function renderReports(results){
+  const answered=answeredCount(),total=Object.keys(TEST.questions).length,percent=Math.round(answered/total*100);
+  const values={mbti:mbtiCode(results),answered,total,percent};
+  $("#reports").innerHTML=Object.entries(TEST.reports).map(([id,r])=>{
+    const body=r.body.replace(/\{(mbti|answered|total|percent)\}/g,(_,k)=>values[k]);
+    return `<article class="report-card"><span class="pill">Report</span><h2 style="margin-top:10px">${escapeHTML(r.title)}</h2><p>${escapeHTML(body)}</p></article>`;
+  }).join("");
+  const ranked=Object.keys(TEST.indicators).filter(id=>["ti","ne","si","fe","te","ni","se","fi"].includes(id)).map(id=>({id,...results[id]})).sort((a,b)=>(b.value??-1)-(a.value??-1));
+  $("#reports").insertAdjacentHTML("beforeend",`<article class="report-card"><span class="pill">Live result</span><h2 style="margin-top:10px">Current code</h2><div class="metric">${escapeHTML(mbtiCode(results))}</div><p>Each letter is shown only when its axis has enough evidence and is not tied.</p></article>`);
+}
+function renderIndicators(results){
+  const rows=Object.entries(TEST.indicators).map(([id,d])=>`<tr><td><b>${escapeHTML(id.toUpperCase())}</b></td><td>${escapeHTML(d.title)}</td><td>${results[id].value===null?"Unknown":results[id].value.toFixed(3)}</td><td>${Math.round(results[id].known*100)}%</td><td><span class="letter" style="display:inline-grid;width:24px;height:24px;background:${knownColor(results[id].known)}"></span></td></tr>`).join("");
+  $("#indicator-table").innerHTML=`<table class="indicator-table"><thead><tr><th>ID</th><th>Indicator</th><th>Value</th><th>Known</th><th>Coverage</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function render(){
+  const results=allResults();
+  $("#page-title").textContent=TEST.settings.title;
+  const viewCopy={test:"Answer what you can. Results update as evidence accumulates; unanswered questions remain unknown.",reports:"A live interpretation of the current configured indicators.",indicators:"Inspect the numerical values and evidence coverage behind each result.",docs:"Technical notes, scoring semantics, and privacy information."};
+  $("#page-subtitle").textContent=viewCopy[state.view];
+  for(const v of ["test","reports","indicators","docs"])$("#view-"+v).hidden=state.view!==v;
+  document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===state.view));
+  if(state.view==="test"){renderScreens(results);renderQuestions();}
+  if(state.view==="reports")renderReports(results);
+  if(state.view==="indicators")renderIndicators(results);
+}
+function save(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({version:1,answers:state.answers,subject:state.subject,priorities:state.priorities}));}
+  catch(e){notify("Could not save locally: "+e.message);}
+}
+function setAnswer(id,value){
+  const q=TEST.questions[id];
+  if(!q)return;
+  if(q.type==="scale" && !TEST.settings.scale.includes(value))return;
+  if(q.type==="choice" && !q.options.some(o=>o.label===value))return;
+  state.answers[id]=value;save();render();
+}
+function load(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return;
+    const data=JSON.parse(raw);if(!data||data.version!==1)return;
+    if(data.answers&&typeof data.answers==="object"){
+      for(const [id,value] of Object.entries(data.answers)){
+        const q=TEST.questions[id];if(!q)continue;
+        if(q.type==="scale"&&TEST.settings.scale.includes(value))state.answers[id]=value;
+        if(q.type==="choice"&&q.options.some(o=>o.label===value))state.answers[id]=value;
+      }
+    }
+    if(["me","he","she"].includes(data.subject))state.subject=data.subject;
+    if(Array.isArray(data.priorities))state.priorities=data.priorities.filter(id=>TEST.screens[id]);
+  }catch(e){console.warn("Saved data could not be loaded",e);}
+}
+function exportData(){
+  const blob=new Blob([JSON.stringify({application:"Personality Test OS",version:1,answers:state.answers,subject:state.subject,priorities:state.priorities},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="personality-test-answers.json";a.click();URL.revokeObjectURL(url);
+}
+function importData(file){
+  const reader=new FileReader();reader.onload=()=>{try{
+    const d=JSON.parse(reader.result);if(!d||d.version!==1||typeof d.answers!=="object")throw new Error("Unsupported backup format");
+    state.answers={};
+    for(const [id,v] of Object.entries(d.answers)){const q=TEST.questions[id];if(!q)continue;if(q.type==="scale"&&TEST.settings.scale.includes(v))state.answers[id]=v;if(q.type==="choice"&&q.options.some(o=>o.label===v))state.answers[id]=v;}
+    state.subject=["me","he","she"].includes(d.subject)?d.subject:"me";state.priorities=Array.isArray(d.priorities)?d.priorities.filter(id=>TEST.screens[id]):[];
+    $("#subject").value=state.subject;save();render();notify("Answers imported.");
+  }catch(e){notify("Import failed: "+e.message);}};reader.readAsText(file);
+}
+
+/* Application startup and event wiring */
+const configErrors=validateConfig();
+if(configErrors.length){document.body.innerHTML="<pre>Configuration errors:\\n"+escapeHTML(configErrors.join("\\n"))+"</pre>";throw new Error(configErrors.join("; "));}
+load();
+$("#subject").value=state.subject;
+$("#subject").addEventListener("change",e=>{state.subject=e.target.value;save();render();});
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{state.view=b.dataset.view;render();}));
+$("#clear-priorities").addEventListener("click",()=>{state.priorities=[];render();});
+$("#reset-btn").addEventListener("click",()=>{if(confirm("Delete all locally saved answers and reset this test?")){state.answers={};state.priorities=[];state.subject="me";$("#subject").value="me";save();render();notify("Test reset.");}});
+$("#export-btn").addEventListener("click",exportData);
+$("#import-btn").addEventListener("click",()=>$("#import-file").click());
+$("#import-file").addEventListener("change",e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value="";});
+render();
+</script>
+</body>
+</html>

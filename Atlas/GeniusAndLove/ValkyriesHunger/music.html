@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Viking Music Selection · ValkyriesHunger</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --bg: #030407;
+      --bg-alt: #0b0f15;
+      --accent: #c27b3a;
+      --accent-soft: #f4cfa4;
+      --text: #f6f3ee;
+      --muted: #a4acb8;
+      --border: #343b48;
+      --shadow: 0 0 40px rgba(0,0,0,0.85);
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-title: "Cinzel", "Trajan Pro", serif;
+      --font-mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #202633 0, #030407 55%, #000000 100%);
+      color: var(--text);
+      font-family: var(--font-main);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .frame {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 30px 18px 40px;
+    }
+
+    header {
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-family: var(--font-title);
+      font-size: 1.3rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+      color: var(--accent-soft);
+    }
+
+    header .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    nav {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    nav a {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(3,4,7,0.9);
+      color: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      border-color: var(--accent);
+      background: rgba(194,123,58,0.18);
+    }
+
+    h2, h3 {
+      font-family: var(--font-title);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-soft);
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      margin: 0 0 10px;
+    }
+
+    h3 {
+      font-size: 0.95rem;
+      margin: 18px 0 8px;
+    }
+
+    p {
+      margin: 6px 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    ul {
+      margin: 6px 0 0 18px;
+      padding: 0;
+      font-size: 0.9rem;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    a {
+      color: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .song-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .song-card {
+      background: linear-gradient(160deg, rgba(194,123,58,0.18), rgba(3,4,7,0.96));
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .song-thumb {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .song-thumb img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      max-height: 200px;
+    }
+
+    .song-thumb .play-label {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      background: rgba(0,0,0,0.7);
+      color: var(--accent-soft);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .song-body {
+      padding: 12px 12px 14px;
+    }
+
+    .song-title {
+      font-family: var(--font-title);
+      font-size: 0.95rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      color: var(--accent-soft);
+    }
+
+    .song-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .song-body p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .song-body ul {
+      margin-top: 6px;
+    }
+
+    .block {
+      margin-bottom: 26px;
+      padding: 18px 16px 20px;
+      border-radius: 16px;
+      background: rgba(3,4,7,0.9);
+      border: 1px solid var(--border);
+      box-shadow: 0 0 26px rgba(0,0,0,0.7);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding: 14px 18px 18px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    footer span.mark {
+      font-family: var(--font-title);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+    }
+
+    @media (max-width: 640px) {
+      .frame {
+        padding: 22px 14px 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <header>
+      <h1>Epic Viking Gallery · Mythic, Musical & Cultural Cosmology</h1>
+      <div class="meta">
+        Featured Viking classic songs · ValkyriesHunger · Three-layer cosmology
+      </div>
+      <nav>
+        <a href="index.html">← ValkyriesHunger Index</a>
+        <a href="../index.html">GeniusAndLove Index</a>
+      </nav>
+    </header>
+
+    <section class="block">
+      <h2>Three-layer Cosmology</h2>
+      <p>
+        A curated gallery of <strong>featured Viking classic songs</strong>, each presented with
+        a thumbnail, context, mythological meaning, musical lineage, and ties to classic and modern Nordic traditions.
+      </p>
+      <p>
+        This page is structured as a <strong>three-layer cosmology</strong>:
+      </p>
+      <ul>
+        <li><strong>Mythic Layer</strong> — Valkyries, fate, storm-spirits, draugr, runic memory.</li>
+        <li><strong>Musical Layer</strong> — Nordic folk, Viking revival, epic choir, dark folk.</li>
+        <li><strong>Cultural Layer</strong> — historical sagas, Poetic Edda, modern Nordic schools.</li>
+      </ul>
+      <p>
+        Each song is a <strong>node</strong> in this fractal tradition.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Featured Viking Classic Songs</h2>
+
+      <div class="song-grid">
+        <article class="song-card">
+          <a class="song-thumb" href="https://www.youtube.com/watch?v=_3eaPANn6uo" target="_blank" rel="noopener">
+            <img src="https://img.youtube.com/vi/_3eaPANn6uo/0.jpg" alt="Fenja & Menja — Song of Endless Mill of Fate">
+            <span class="play-label">Play</span>
+          </a>
+          <div class="song-body">
+            <div class="song-title">Fenja &amp; Menja — Song of Endless Mill of Fate</div>
+            <div class="song-sub">Fate-mill · Giant maidens · Grottasöngr</div>
+            <p><strong>Context &amp; Meaning:</strong><br>
+              This song retells the myth of <strong>Fenja and Menja</strong>, giant maidens bound to the mill
+              <strong>Grotte</strong>, whose grinding determines the fate of kings, wars, and the sea itself.
+              Fate as labor, cosmos as mill, and the world turning through suffering and prophecy.
+            </p>
+            <p><strong>Musical Lineage:</strong></p>
+            <ul>
+              <li>Nordic epic folk</li>
+              <li>Slow-drum Valhalla style</li>
+              <li>Fate-chant tradition</li>
+              <li>Echoes of <em>Grottasöngr</em> (The Song of the Mill)</li>
+            </ul>
+            <p><strong>Cultural Ties:</strong><br>
+              Belongs to the <strong>Eddic poem family</strong>, connecting directly to the <strong>Poetic Edda</strong>.
+            </p>
+          </div>
+        </article>
+
+        <article class="song-card">
+          <a class="song-thumb" href="https://www.youtube.com/watch?v=-l0nd9D1bAI" target="_blank" rel="noopener">
+            <img src="https://img.youtube.com/vi/-l0nd9D1bAI/0.jpg" alt="Astrid Vorn — Fire in My Blood">
+            <span class="play-label">Play</span>
+          </a>
+          <div class="song-body">
+            <div class="song-title">Astrid Vorn — Fire in My Blood 🔥⚔️</div>
+            <div class="song-sub">Draugr ballad · Undead warrior’s lament</div>
+            <p><strong>Context &amp; Meaning:</strong><br>
+              A <strong>Draugr Ballad</strong> — the undead warrior’s lament.
+              Astrid Vorn sings from the perspective of a spirit who still feels fire,
+              still remembers battle, still hears the call of the horizon.
+            </p>
+            <p>
+              This is the <strong>Valkyrie’s opposite</strong>:
+              the one who cannot be chosen, yet still burns with the memory of life.
+            </p>
+            <p><strong>Musical Lineage:</strong></p>
+            <ul>
+              <li>Dark folk</li>
+              <li>Draugr-style chanting</li>
+              <li>Female epic vocal tradition</li>
+              <li>Hybrid of modern cinematic Viking music and ancient lament forms</li>
+            </ul>
+            <p><strong>Cultural Ties:</strong><br>
+              Connects to <strong>draugr myths</strong> in Icelandic sagas and revenant lore.
+            </p>
+          </div>
+        </article>
+
+        <article class="song-card">
+          <a class="song-thumb" href="https://www.youtube.com/watch?v=UZSmgUYr5EA" target="_blank" rel="noopener">
+            <img src="https://img.youtube.com/vi/UZSmgUYr5EA/0.jpg" alt="Valhalla Awaits — Raven Astrid">
+            <span class="play-label">Play</span>
+          </a>
+          <div class="song-body">
+            <div class="song-title">Valhalla Awaits — Raven Astrid</div>
+            <div class="song-sub">Valkyrie-call · Raven horizon</div>
+            <p><strong>Context &amp; Meaning:</strong><br>
+              A classic <strong>Valkyrie-call</strong> song.
+              The warrior hears the raven, the wind, the horn, and knows that Valhalla awaits —
+              not as death, but as completion of identity.
+            </p>
+            <p>
+              This is the <strong>positive collapse</strong> of the warrior’s horizon.
+            </p>
+            <p><strong>Musical Lineage:</strong></p>
+            <ul>
+              <li>Epic Viking choir</li>
+              <li>Raven-call tradition</li>
+              <li>Nordic cinematic folk</li>
+              <li>Strong ties to Swedish and Norwegian saga-song schools</li>
+            </ul>
+            <p><strong>Cultural Ties:</strong><br>
+              Echoes the <strong>Hrafnsmál</strong> tradition (Raven Poems) and the Valkyrie dialogues of the Eddas.
+            </p>
+          </div>
+        </article>
+
+        <article class="song-card">
+          <a class="song-thumb" href="https://www.youtube.com/watch?v=DlYX98nCmnU&t=905s" target="_blank" rel="noopener">
+            <img src="https://img.youtube.com/vi/DlYX98nCmnU/0.jpg" alt="Welcome to Valhalla — Axel Frosten ft. Freydisa">
+            <span class="play-label">Play</span>
+          </a>
+          <div class="song-body">
+            <div class="song-title">Axel Frosten ft. Freydisa — Welcome to Valhalla ⚔️</div>
+            <div class="song-sub">Modern Viking album · Valhalla-drums</div>
+            <p><strong>Context &amp; Meaning:</strong><br>
+              A full modern Viking album, blending:
+            </p>
+            <ul>
+              <li>Nordic folk</li>
+              <li>Epic choir</li>
+              <li>Dark cinematic percussion</li>
+              <li>Mythic storytelling</li>
+              <li>Modern Viking revival aesthetics</li>
+            </ul>
+            <p>
+              This is the <strong>modern school</strong> of Viking music:
+              a fusion of ancestral motifs with cinematic production.
+            </p>
+            <p><strong>Musical Lineage:</strong></p>
+            <ul>
+              <li>Modern Viking folk</li>
+              <li>Valhalla-drums tradition</li>
+              <li>Mixed male/female epic vocals</li>
+              <li>Album-length mythic narrative</li>
+            </ul>
+            <p><strong>Cultural Ties:</strong><br>
+              Connects modern Viking revival with Icelandic sagas, <strong>Fornaldarsögur</strong>,
+              and modern Nordic fantasy schools.
+            </p>
+          </div>
+        </article>
+
+        <article class="song-card">
+          <a class="song-thumb" href="https://www.youtube.com/watch?v=nNnfeDgeIss" target="_blank" rel="noopener">
+            <img src="https://img.youtube.com/vi/nNnfeDgeIss/0.jpg" alt="VALKYRJUSÖNGR — Song of the Valkyrie">
+            <span class="play-label">Play</span>
+          </a>
+          <div class="song-body">
+            <div class="song-title">VALKYRJUSÖNGR — Song of the Valkyrie</div>
+            <div class="song-sub">Old Norse chant · Mythic crown</div>
+            <p><strong>Context &amp; Meaning:</strong><br>
+              A pure <strong>Old Norse</strong> style composition.
+              The language, rhythm, and melodic structure evoke pre‑Christian Nordic chant —
+              the Valkyrie’s own song, sung from the perspective of the chooser of the slain.
+            </p>
+            <p>
+              It is the <strong>mythological crown</strong> of the entire gallery.
+            </p>
+            <p><strong>Musical Lineage:</strong></p>
+            <ul>
+              <li>Old Norse chant</li>
+              <li>Mythic harmonies</li>
+              <li>Pre-Christian vocal tradition</li>
+              <li>Runic phonetic rhythm</li>
+            </ul>
+            <p><strong>Cultural Ties:</strong><br>
+              Directly tied to Eddic poetry, Valkyrie lore, and the mythic harmonics of early Nordic ritual music.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Classic &amp; Modern Sources</h2>
+
+      <h3>Classic Sources (Mythic Foundations)</h3>
+      <ul>
+        <li><strong>Poetic Edda</strong> — primary source of Valkyries, fate, prophecy</li>
+        <li><strong>Prose Edda</strong> — Snorri’s systematization of myth</li>
+        <li><strong>Grottasöngr</strong> — Fenja &amp; Menja’s mill of fate</li>
+        <li><strong>Hrafnsmál</strong> — Raven poems, Valkyrie dialogues</li>
+        <li><strong>Fornaldarsögur</strong> — legendary sagas of heroes and revenants</li>
+        <li><strong>Íslendingasögur</strong> — Icelandic sagas, draugr lore</li>
+      </ul>
+
+      <h3>Modern Sources (Musical Schools)</h3>
+      <ul>
+        <li><strong>Nordic Folk Revival</strong> (Wardruna, Danheim, Gealdýr)</li>
+        <li><strong>Epic Viking Cinematic School</strong> (Valhalla Drums, Frosttide, Astrid Vorn)</li>
+        <li><strong>Mythic Harmonies School</strong> (Old Norse chant revival)</li>
+        <li><strong>Dark Folk / Draugr Ballad School</strong></li>
+        <li><strong>Hybrid Cinematic-Folk School</strong> (modern Viking albums)</li>
+      </ul>
+
+      <h3>Genre Families</h3>
+      <ul>
+        <li>Epic Viking Music</li>
+        <li>Nordic Folk</li>
+        <li>Old Norse Chant</li>
+        <li>Dark Folk / Draugr Ballads</li>
+        <li>Cinematic Viking Revival</li>
+        <li>Mythic Harmonies</li>
+        <li>Runic Vocal Tradition</li>
+      </ul>
+
+      <h3>Stylistic Elements</h3>
+      <ul>
+        <li>Storm-drums</li>
+        <li>Raven-calls</li>
+        <li>Valkyrie-choirs</li>
+        <li>Runic phonetics</li>
+        <li>Horizon-melodies</li>
+        <li>Fate-mill rhythms</li>
+        <li>Draugr laments</li>
+        <li>Saga-narrative vocals</li>
+        <li>Cosmic-Nordic hybrid instrumentation</li>
+      </ul>
+    </section>
+
+    <section class="block mono">
+      <h2>Closing Note</h2>
+      <p>
+        This gallery forms a <strong>mythic-musical cosmology</strong>,
+        where each song is a node in the fractal tradition of the North:
+        Valkyries, fate, storm, horizon, collapse, identity, and memory.
+      </p>
+      <p>
+        It is a <strong>living archive</strong> of the Viking spirit —
+        classic, modern, mythic, mathematical, and eternal.
+      </p>
+    </section>
+  </div>
+
+  <footer>
+    <span class="mark">VALKYRJUSÖNGR · LIVING ARCHIVE</span><br>
+    Atlas / GeniusAndLove / ValkyriesHunger / music.html
+  </footer>
+
+  <script>
+    document.querySelectorAll('a[href^="http"]').forEach(function (link) {
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener');
+    });
+  </script>
+</body>
+</html>
