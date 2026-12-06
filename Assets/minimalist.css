@@ -1,0 +1,280 @@
+:root {
+  color-scheme: light;
+  font-family: Verdana, Arial, sans-serif;
+  background: #f4f2ec;
+  color: #18272b;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --ink: #18272b;
+  --muted: #536368;
+  --paper: #fffefa;
+  --line: #d7ddd7;
+  --teal: #176b68;
+  --gold: #bd7d32;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  line-height: 1.65;
+}
+
+a {
+  color: #075b65;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: #883f14;
+}
+
+a:focus-visible {
+  border-radius: 0.15rem;
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.minimal-shell {
+  margin-inline: auto;
+  max-width: 76rem;
+  padding: 1rem clamp(1rem, 4vw, 3rem) 4rem;
+}
+
+.minimal-nav {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  justify-content: space-between;
+  padding-block: 0.6rem 1.2rem;
+}
+
+.minimal-brand {
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.minimal-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.minimal-nav-links a {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.minimal-hero {
+  background:
+    radial-gradient(ellipse at 92% 10%, rgb(189 125 50 / 14%), transparent 34%),
+    linear-gradient(135deg, #fffefa, #e8f0eb);
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  padding: clamp(2rem, 7vw, 5rem);
+  position: relative;
+}
+
+.minimal-kicker,
+.section-kicker {
+  color: var(--teal);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  margin: 0 0 0.8rem;
+  text-transform: uppercase;
+}
+
+.minimal-hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.6rem, 8vw, 6rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+  margin: 0;
+  max-width: 12ch;
+}
+
+.minimal-hero h1 span {
+  color: var(--teal);
+}
+
+.minimal-lede {
+  color: #35474a;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  margin: 1.5rem 0 0;
+  max-width: 58ch;
+}
+
+.minimal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.7rem;
+}
+
+.minimal-button {
+  background: var(--teal);
+  border: 1px solid var(--teal);
+  border-radius: 999px;
+  color: white;
+  display: inline-block;
+  font-weight: 700;
+  padding: 0.75rem 1.15rem;
+  text-decoration: none;
+}
+
+.minimal-button:hover {
+  background: #104c4a;
+  color: white;
+}
+
+.minimal-button.secondary {
+  background: transparent;
+  color: var(--ink);
+}
+
+.minimal-section {
+  margin-top: clamp(3rem, 8vw, 6rem);
+  scroll-margin-top: 1.5rem;
+}
+
+.minimal-section h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  margin: 0 0 0.8rem;
+}
+
+.minimal-section > p {
+  color: var(--muted);
+  max-width: 68ch;
+}
+
+.minimal-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  margin-top: 1.5rem;
+}
+
+.minimal-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1.35rem;
+}
+
+.minimal-card h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  margin: 0 0 0.35rem;
+}
+
+.minimal-card p {
+  color: var(--muted);
+  margin: 0.35rem 0 0.8rem;
+}
+
+.minimal-card > a {
+  font-weight: 700;
+}
+
+.minimal-table-wrap {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  overflow-x: auto;
+}
+
+.minimal-table {
+  border-collapse: collapse;
+  min-width: 35rem;
+  width: 100%;
+}
+
+.minimal-table caption {
+  color: var(--muted);
+  padding: 1rem;
+  text-align: left;
+}
+
+.minimal-table th,
+.minimal-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.8rem 1rem;
+  text-align: left;
+}
+
+.minimal-table thead th {
+  background: #e5eeea;
+}
+
+.minimal-table tbody tr:last-child th,
+.minimal-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.minimal-table tbody th {
+  color: var(--teal);
+  font-size: 1.1rem;
+}
+
+.minimal-note {
+  background: #edf2eb;
+  border-left: 4px solid var(--gold);
+  border-radius: 0 0.7rem 0.7rem 0;
+  margin-top: 1.25rem;
+  padding: 1rem 1.2rem;
+}
+
+.minimal-note p {
+  margin: 0;
+}
+
+.minimal-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  margin-top: 4rem;
+  padding-top: 1.25rem;
+}
+
+.minimal-footer p {
+  margin: 0.35rem 0;
+}
+
+@media (max-width: 38rem) {
+  .minimal-nav {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .minimal-hero {
+    border-radius: 1rem;
+  }
+
+  .minimal-table th,
+  .minimal-table td {
+    padding: 0.65rem 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

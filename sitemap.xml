@@ -13,6 +13,31 @@
   <priority>1.00</priority>
 </url>
 <url>
+  <loc>https://spireason.neocities.org/minimalist.html</loc>
+  <lastmod>2026-12-06</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://spireason.neocities.org/Creative/index.html</loc>
+  <lastmod>2026-12-06</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://spireason.neocities.org/Creative/foundations.html</loc>
+  <lastmod>2026-12-06</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://spireason.neocities.org/Creative/maps.html</loc>
+  <lastmod>2026-12-06</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://spireason.neocities.org/Creative/explore.html</loc>
+  <lastmod>2026-12-06</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
   <loc>https://spireason.neocities.org/repos</loc>
   <lastmod>2026-02-16T15:50:08+00:00</lastmod>
   <priority>0.80</priority>
