@@ -55,7 +55,39 @@
 
 
 
-<script src="Assets/scripts/site-script-02.js"></script>
+<script>
+document.querySelectorAll('.thumb-btn').forEach(btn => {
+  const img = btn.dataset.img;
+
+  /* Set thumbnail image */
+  btn.style.setProperty('--thumb-img', `url(${img})`);
+  btn.addEventListener('mouseenter', () => {
+    btn.style.setProperty('--thumb-img', `url(${img})`);
+    btn.style.backgroundImage = 'none';
+  });
+
+  /* Inject image into CSS pseudo-element */
+  btn.addEventListener('mouseover', () => {
+    btn.style.setProperty('--thumb-img', `url(${img})`);
+    btn.style.setProperty('--thumb-img', `url(${img})`);
+    btn.style.setProperty('--thumb-img', `url(${img})`);
+  });
+
+  /* Clicking opens the image */
+  btn.addEventListener('click', () => {
+    window.open(img, '_blank');
+  });
+});
+
+/* Apply CSS variable to pseudo-element */
+const style = document.createElement('style');
+style.innerHTML = `
+.thumb-btn::after {
+  background-image: var(--thumb-img);
+}
+`;
+document.head.appendChild(style);
+</script>
 
     
   
@@ -83,7 +115,36 @@ document.addEventListener('DOMContentLoaded', () => {
   
   
   
-  <script src="Assets/scripts/site-script-04.js"></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const summaryBox = document.createElement("div");
+    summaryBox.id = "hover-summary-box";
+    document.querySelector(".chatbot-container, .hover-summary").after(summaryBox);
+
+    const introBlock = document.querySelector(
+      'div[style*="Laegna is an architecture"]'
+    );
+
+    document.querySelectorAll(".chatbot-link, .hover-summary").forEach(btn => {
+      btn.addEventListener("mouseenter", () => {
+        const text = btn.dataset.summary || "";
+        const icon = btn.dataset.icon || "";
+        const color = btn.dataset.color || "#333";
+
+        summaryBox.style.display = "block";
+        summaryBox.style.color = color;
+        summaryBox.innerHTML = `${icon} ${text}`;
+
+        if (introBlock) introBlock.classList.add("intro-hidden");
+      });
+
+      btn.addEventListener("mouseleave", () => {
+        summaryBox.style.display = "none";
+        if (introBlock) introBlock.classList.remove("intro-hidden");
+      });
+    });
+  });
+  </script>
   
   <div class="chatbot-container">
     <a href="repos.html" class="chatbot-link contribute" data-summary="Navigate the resources, which help to build up theories of Laegna and Spireason. Textual materials, organized into repositories, in human and AI comparible form (md folders)." data-icon="🛠️" data-color="#aa7700">
@@ -188,7 +249,176 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-<script src="Assets/scripts/site-script-05.js"></script>
+<script>
+const mythosColumns = [
+  {
+    column: 0,
+    text: "🐱 Daisy & Elise play with forces, melting dark and loving light.",
+    images: [
+      "Atlas/LaegnaMythos/DaisyEliseRulingTheCosmos.jpg",
+      "Atlas/LaegnaMythos/DaisyEliseRulingTheCosmosB.jpg"
+    ]
+  },
+  {
+    column: 1,
+    text: "🌳 Each cell is half self, half all, Daisy–Elise roots in one fractal tree.",
+    images: [
+      "Atlas/LaegnaMythos/FractalFerrieInHologramRootWithIndividualCellsElisesAndDaysies.jpg",
+      "Atlas/LaegnaMythos/FractalFerrieInHologramRootWithIndividualCellsElisesAndDaysiesB.jpg"
+    ]
+  },
+  {
+    column: 2,
+    text: "🌀 Freya’s hologram head holds tiny people, tesimals of cosmic growth.",
+    images: [
+      "Atlas/LaegnaMythos/FractalHeadOfFreyaCosmosDaysiesAndElises.jpg",
+      "Atlas/LaegnaMythos/FractalHeadOfFreyaCosmosDaysiesAndElisesB.jpg"
+    ]
+  },
+  {
+    column: 3,
+    text: "🌍 Dark-walker Daisy and light-walker Elise guard Freya’s path.",
+    images: [
+      "Atlas/LaegnaMythos/FreyaDaisyAndElise.jpg",
+      "Atlas/LaegnaMythos/FreyaDaisyAndEliseB.jpg"
+    ]
+  },
+  {
+    column: 4,
+    text: "🐉 Cats and dragons forge IOAE, Tao of four letters and colors.",
+    images: [
+      "Atlas/LaegnaMythos/LaegnaLettersInLaeTaoSymbolCatsAndDragonsIOAE.jpg",
+      "Atlas/LaegnaMythos/LaegnaLettersInLaeTaoSymbolCatsAndDragonsIOAEB.jpg"
+    ]
+  },
+  {
+    column: 5,
+    text: "🚢 Mathematical cats shape the Ferry and carry Freya into new skies.",
+    images: [
+      "Atlas/LaegnaMythos/LaegnaShipDaisyEliseMathCatsWithFreyaGoddess.jpg",
+      "Atlas/LaegnaMythos/LaegnaShipDaisyEliseMathCatsWithFreyaGoddessB.jpg"
+    ]
+  }
+];
+
+(function(){
+  const widget = document.querySelector('.lx-widget');
+  const grid   = document.querySelector('.lx-grid');
+  const cells  = Array.from(document.querySelectorAll('.lx-cell'));
+  const mathText = document.querySelector('.lx-math-text');
+
+  const popup = document.getElementById('lx-popup');
+  const popupImg = document.getElementById('lx-popup-img');
+  const popupText = document.getElementById('lx-popup-text');
+
+  let currentColumn = null;
+  let currentVariant = 0;
+
+  function clearHighlights() {
+    cells.forEach(c => {
+      c.dataset.active = "0";
+      c.dataset.rowActive = "0";
+    });
+  }
+
+  function update(e){
+    const rect = grid.getBoundingClientRect();
+    const x = e.clientX;
+    const y = e.clientY;
+
+    if (x < rect.left || x > rect.right || y < rect.top || y > rect.bottom) {
+      widget.classList.remove('lx-active');
+      widget.style.setProperty('--lx-phase', '0');
+      widget.style.setProperty('--lx-tilt', '0');
+      clearHighlights();
+      return;
+    }
+
+    widget.classList.add('lx-active');
+
+    const nx = (x - rect.left) / rect.width;
+    const ny = (y - rect.top) / rect.height;
+    const phase = (nx * 180) - 90;
+    const tilt  = (ny * 40) - 20;
+    widget.style.setProperty('--lx-phase', phase.toFixed(1));
+    widget.style.setProperty('--lx-tilt', tilt.toFixed(1));
+
+    clearHighlights();
+
+    const el = document.elementFromPoint(x, y);
+    const cell = el && el.closest('.lx-cell');
+
+    if (!cell) return;
+
+    const col = Number(cell.getAttribute('data-col'));
+    const row = cell.getAttribute('data-row');
+
+    currentColumn = col;
+
+    mathText.textContent = mythosColumns[col].text;
+
+    cells.forEach(c => {
+      if (c.getAttribute('data-row') === row) {
+        c.dataset.rowActive = "1";
+      }
+    });
+
+    cell.dataset.active = "1";
+
+    const img = document.createElement('img');
+    img.src = mythosColumns[col].images[row === "0" ? 0 : 1];
+
+    cell.innerHTML = "";
+    cell.appendChild(img);
+  }
+
+  grid.addEventListener('mousemove', update);
+  grid.addEventListener('mouseenter', () => widget.classList.add('lx-active'));
+  grid.addEventListener('mouseleave', () => {
+    widget.classList.remove('lx-active');
+    widget.style.setProperty('--lx-phase', '0');
+    widget.style.setProperty('--lx-tilt', '0');
+    clearHighlights();
+    cells.forEach(c => c.innerHTML = "");
+  });
+
+cells.forEach(cell => {
+  cell.addEventListener('click', () => {
+    const col = Number(cell.getAttribute('data-col'));
+    const row = Number(cell.getAttribute('data-row'));
+
+    currentColumn = col;
+    currentVariant = row;
+
+    popupImg.src = mythosColumns[col].images[row];
+    popupText.textContent = mythosColumns[col].text;
+
+    popup.style.display = "flex";
+
+    // ⭐ HIDE SCROLL BUTTON WRAPPER WHEN POPUP OPENS
+    document.getElementById('scrollButtonWrapper').style.display = 'none';
+  });
+});
+
+popup.addEventListener('click', (e) => {
+  const rect = popupImg.getBoundingClientRect();
+  const x = e.clientX;
+
+  if (x < rect.left || x > rect.right) {
+    popup.style.display = "none";
+
+    // ⭐ SHOW SCROLL BUTTON WRAPPER WHEN POPUP CLOSES
+    document.getElementById('scrollButtonWrapper').style.display = '';
+
+    return;
+  }
+
+  currentVariant = 1 - currentVariant;
+  popupImg.src = mythosColumns[currentColumn].images[currentVariant];
+});
+
+})();
+</script>
 
 
 
@@ -263,7 +493,41 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-<script src="Assets/scripts/site-script-06.js"></script>
+<script>
+function showInfo(el) {
+  const box = document.getElementById('info-box');
+  const title = document.getElementById('info-title');
+  const bulletsWrap = document.getElementById('info-bullets');
+  const list = document.getElementById('info-list');
+
+  const icon = el.dataset.icon || '';
+  const textTitle = el.dataset.title || '';
+  const bullets = (el.dataset.bullets || '').trim();
+
+  title.innerHTML = icon + ' ' + textTitle;
+  list.innerHTML = '';
+
+  if (bullets.length > 0) {
+    bulletsWrap.style.display = 'block';
+    box.classList.remove('rounded-bottom');
+    bullets.split(',').forEach(item => {
+      const li = document.createElement('li');
+      li.textContent = item.trim();
+      list.appendChild(li);
+    });
+  } else {
+    bulletsWrap.style.display = 'none';
+    box.classList.add('rounded-bottom');
+  }
+
+  // Show directly, no fade-out
+  box.style.display = 'block';
+}
+
+function hideInfo() {
+  document.getElementById('info-box').style.display = 'none';
+}
+</script>
 
   
   
@@ -499,7 +763,49 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       
         <!-- Script -->
-        <script src="Assets/scripts/site-script-08.js"></script>
+        <script>
+          const line = document.getElementById('neonline');
+          const cap = document.getElementById('captionbox');
+          let anim;
+
+          function showNeon(btn) {
+            clearInterval(anim);
+            line.style.opacity = '1';
+            cap.style.opacity = '1';
+
+            let gradient, text;
+            if (btn === 0) {
+              gradient = 'linear-gradient(90deg, darkblue, black, darkviolet, darkblue)';
+              text = '🌌 Summary of All';
+            } else if (btn === 1) {
+              gradient = 'linear-gradient(90deg, red, orange, red)';
+              text = '☯ Mind & Body';
+            } else if (btn === 2) {
+              gradient = 'linear-gradient(90deg, cyan, magenta, cyan)';
+              text = '🤖 Robot & AI';
+            } else if (btn === 3) {
+              gradient = 'linear-gradient(90deg, indigo, violet, indigo)';
+              text = '∞ Infinity & Zero';
+            }
+
+            line.style.background = gradient;
+            cap.innerHTML = text;
+
+            let i = 0;
+            anim = setInterval(() => {
+              i += 5;
+              line.style.backgroundPosition = i + 'px 0';
+              line.style.filter = 'brightness(' + (1.3 + 0.2*Math.sin(i/15)) + ')';
+            }, 50);
+          }
+
+          function hideNeon() {
+            line.style.opacity = '0';
+            cap.style.opacity = '0';
+            clearInterval(anim);
+            line.style.filter = 'none';
+          }
+        </script>
       </div>
       </div>
       
@@ -524,7 +830,17 @@ document.addEventListener('DOMContentLoaded', () => {
   </script>
 
   <!-- Trigger Script -->
-  <script src="Assets/scripts/site-script-10.js"></script>
+  <script>
+    function triggerLaegnaSymbol() {
+      const trigger = document.getElementById('laegnaTrigger');
+      const symbol = document.getElementById('laegnaSymbol');
+      const rect = trigger.getBoundingClientRect();
+      symbol.style.top = (rect.top + window.scrollY) + 'px';
+      symbol.style.animation = 'none';
+      void symbol.offsetWidth; // force reflow
+      symbol.style.animation = 'flashGrowFade 3.5s ease-in-out forwards';
+    }
+  </script>
       
     <div class="local-buttons">
       <a href="https://v0-yin-yang-mapping.vercel.app/" class="triangle-btn cold-triangle-btn" title="Material Aspect 🤖" data-icon="🤖" data-title="Yin" data-bullets="star: witch-way reversed star,robot-mind behaviour,routine work and tradition,commonly known and logical - no eternal ethics" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()"><span>🤖</span></a>
@@ -832,7 +1148,67 @@ window.addEventListener('scroll', () => {
 
 
 
-<script src="Assets/scripts/site-script-13.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const infoBox = document.createElement("div");
+    infoBox.id = "infoBox";
+    document.body.appendChild(infoBox);
+});
+
+function showPDFInfo(el, evt) {
+    const infoBox = document.getElementById("infoBox");
+    if (!infoBox) return;
+
+    const icon = el.dataset.icon || "";
+    const title = el.dataset.title || "";
+    const intro = el.dataset.intro || "";
+    const bullets = (el.dataset.bullets || "").split(",");
+
+    infoBox.innerHTML = `
+        <div class="icon">${icon}</div>
+        <div class="title">${title}</div>
+        <div class="intro">${intro}</div>
+        <ul>${bullets.filter(b => b.trim()).map(b => `<li>${b.trim()}</li>`).join("")}</ul>
+    `;
+
+    // Make visible first so height is measurable
+    infoBox.style.opacity = "1";
+    infoBox.style.transform = "translateY(0) scale(1)";
+
+    const rect = el.getBoundingClientRect();
+    const windowHeight = window.innerHeight;
+
+    const eventY = evt && typeof evt.clientY === "number"
+        ? evt.clientY
+        : (rect.top + rect.bottom) / 2;
+
+    let top;
+
+    if (eventY < windowHeight / 2) {
+        // Cursor in upper half → show below
+        top = rect.bottom + 12;
+    } else {
+        // Cursor in lower half → show above
+        const boxHeight = infoBox.offsetHeight || 80;
+        top = rect.top - boxHeight - 12;
+    }
+
+    // Keep inside viewport
+    const minTop = windowHeight * 0.05;
+    const maxTop = windowHeight * 0.95 - infoBox.offsetHeight;
+    top = Math.max(minTop, Math.min(maxTop, top));
+
+    infoBox.style.top = `${top}px`;
+}
+
+function hidePDFInfo() {
+    const infoBox = document.getElementById("infoBox");
+    if (!infoBox) return;
+
+    infoBox.style.opacity = "0";
+    infoBox.style.transform = "translateY(10px) scale(0.96)";
+}
+</script>
 
     <blockquote style="border:3px solid #6a1b9a; border-radius:12px; background:linear-gradient(135deg,#fdfbfb,#ebedee); padding:14px; margin:20px 0; text-align:center; box-shadow:0 3px 8px rgba(0,0,0,0.2);">
       <span class="legacy-large">
@@ -1485,7 +1861,28 @@ For example, in logic you can create claim "G", which is true if God exists: you
     </p>
   </div>
 
-  <script src="Assets/scripts/site-script-14.js"></script>
+  <script>
+    (function () {
+      const panel = document.querySelector(".hologram-panel");
+      const fractal = document.querySelector(".hologram-fractal-layer");
+      if (!panel || !fractal) return;
+
+      panel.addEventListener("pointermove", function (e) {
+        const rect = panel.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        const rotateX = y * -6;
+        const rotateY = x * 6;
+        fractal.style.transform =
+          "translate3d(" + x * 18 + "px," + y * 18 + "px,0) rotateX(" +
+          rotateX + "deg) rotateY(" + rotateY + "deg)";
+      });
+
+      panel.addEventListener("pointerleave", function () {
+        fractal.style.transform = "translate3d(0,0,0) rotateX(0deg) rotateY(0deg)";
+      });
+    })();
+  </script>
 </section>
 
 
@@ -1561,7 +1958,40 @@ For example, in logic you can create claim "G", which is true if God exists: you
     </section>
 </article>
 
-<script src="Assets/scripts/site-script-15.js"></script>
+<script>
+// FRACTAL HOLOGRAM ANIMATION
+const canvas = document.getElementById("fractalCanvas");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+let t = 0;
+function drawFractal() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const w = canvas.width;
+    const h = canvas.height;
+
+    for (let i = 0; i < 120; i++) {
+        const x = w/2 + Math.sin(i*0.15 + t*0.01) * (i*3);
+        const y = h/2 + Math.cos(i*0.12 + t*0.013) * (i*3);
+
+        ctx.beginPath();
+        ctx.arc(x, y, 6 + Math.sin(t*0.02 + i)*3, 0, Math.PI*2);
+        ctx.fillStyle = `hsla(${(i*6 + t)%360}, 70%, 65%, 0.25)`;
+        ctx.fill();
+    }
+
+    t += 1.5;
+    requestAnimationFrame(drawFractal);
+}
+drawFractal();
+</script>
 
 
 
@@ -1887,7 +2317,62 @@ For example, in logic you can create claim "G", which is true if God exists: you
     </div>
   </article>
 
-  <script src="Assets/scripts/site-script-16.js"></script>
+  <script>
+    // Subtle parallax / “living” motion on hover & pointer move
+    (function () {
+      const section = document.getElementById("bulk-load-botd3");
+      if (!section) return;
+
+      const parts = Array.from(section.querySelectorAll(".grim-part"));
+      const fractal = section.querySelector(".grim-fractal");
+
+      let pointerX = 0.5;
+      let pointerY = 0.5;
+
+      function updateTransforms() {
+        const centerX = pointerX - 0.5;
+        const centerY = pointerY - 0.5;
+
+        parts.forEach((card, index) => {
+          const depth = 6 + index * 2;
+          const rotateX = centerY * -depth;
+          const rotateY = centerX * depth;
+          const translate = centerY * -4;
+
+          card.style.transform =
+            "translateY(" + translate + "px) translateZ(12px) rotateX(" + rotateX + "deg) rotateY(" + rotateY + "deg)";
+        });
+
+        if (fractal) {
+          const fx = centerX * 10;
+          const fy = centerY * 10;
+          fractal.style.transform =
+            "translate3d(" + fx + "px," + fy + "px,0) scale(1.03)";
+        }
+      }
+
+      function handleMove(e) {
+        const rect = section.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        pointerX = Math.max(0, Math.min(1, x));
+        pointerY = Math.max(0, Math.min(1, y));
+        window.requestAnimationFrame(updateTransforms);
+      }
+
+      function resetTransforms() {
+        parts.forEach((card) => {
+          card.style.transform = "";
+        });
+        if (fractal) {
+          fractal.style.transform = "";
+        }
+      }
+
+      section.addEventListener("pointermove", handleMove);
+      section.addEventListener("pointerleave", resetTransforms);
+    })();
+  </script>
 </section>
 
 
@@ -3070,7 +3555,152 @@ Z = 1
 
   <svg class="spireason-cube-svg" id="spireasonCube"></svg>
 
-  <script src="Assets/scripts/site-script-17.js"></script>
+  <script>
+    (function() {
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.getElementById("spireasonCube");
+
+      const svgWidth = svg.clientWidth;
+      const svgHeight = svg.clientHeight;
+
+      svg.setAttribute("viewBox", `0 0 ${svgWidth} ${svgHeight}`);
+
+      const cubeSize = Math.min(svgWidth, svgHeight) * 0.4;
+      const origin = {
+        x: svgWidth / 2 - cubeSize / 2 - 40,  // shift left
+        y: svgHeight / 2 + cubeSize / 2 + 25
+      };
+      const axes = {
+        X: {x: cubeSize, y: 0},
+        Y: {x: 0, y: -cubeSize},
+        Z: {x: cubeSize/2, y: -cubeSize/2}
+      };
+
+      const vertices = [
+        "OOO","OOA","OAO","OAA","AOO","AOA","AAO","AAA"
+      ];
+
+      function getVertexPos(coord) {
+        let x = origin.x;
+        let y = origin.y;
+        if(coord[1]==='A') x += axes.X.x;
+        if(coord[2]==='A') y += axes.Y.y;
+        if(coord[0]==='A') { x += axes.Z.x; y += axes.Z.y; }
+        return {x,y};
+      }
+
+      function hammingEdges(vs){
+        const edges = [];
+        for(let i=0;i<vs.length;i++){
+          for(let j=i+1;j<vs.length;j++){
+            let diff=0;
+            for(let k=0;k<3;k++){ if(vs[i][k]!==vs[j][k]) diff++; }
+            if(diff===1) edges.push([i,j]);
+          }
+        }
+        return edges;
+      }
+
+      const edges = hammingEdges(vertices);
+      edges.forEach(([i,j])=>{
+        const v1 = getVertexPos(vertices[i]);
+        const v2 = getVertexPos(vertices[j]);
+        const line = document.createElementNS(svgNS,"line");
+        line.setAttribute("x1",v1.x);
+        line.setAttribute("y1",v1.y);
+        line.setAttribute("x2",v2.x);
+        line.setAttribute("y2",v2.y);
+        line.setAttribute("class","spireason-edge");
+        svg.appendChild(line);
+      });
+
+      vertices.forEach(coord=>{
+        const pos = getVertexPos(coord);
+        const g = document.createElementNS(svgNS,"g");
+        g.setAttribute("class","spireason-vertex");
+
+        // Original circle colors
+        let circleColor;
+        if(coord[0]==='A') circleColor="#3cb371"; // Z=Science
+        else if(coord[1]==='A') circleColor="#a67c52"; // X=Mundane
+        else if(coord[2]==='A') circleColor="#ffd700"; // Y=Paradise
+        else circleColor="#6e5849"; // OOO
+
+        const circle = document.createElementNS(svgNS,"circle");
+        circle.setAttribute("cx", pos.x);
+        circle.setAttribute("cy", pos.y);
+        circle.setAttribute("r", 10);
+        circle.setAttribute("fill", circleColor);
+        g.appendChild(circle);
+
+        // Letters with background boxes
+        coord.split("").forEach((letter,i)=>{
+          const spacing = 15; // more space between letters
+          const x = pos.x + (i-1)*spacing;
+          const y = pos.y + 15; // below circle
+
+          // background rectangle
+          const rect = document.createElementNS(svgNS,"rect");
+          rect.setAttribute("x", x - 7); // padding
+          rect.setAttribute("y", y - 1);
+          rect.setAttribute("width", 14);
+          rect.setAttribute("height", 18);
+          rect.setAttribute("fill", letter==='A' ? "#0000ff" : "#ffff00"); // A=blue, O=yellow
+          g.appendChild(rect);
+
+          // letter text
+          const letterElem = document.createElementNS(svgNS,"text");
+          letterElem.setAttribute("x", x);
+          letterElem.setAttribute("y", y);
+          letterElem.setAttribute("class","spireason-letter");
+          letterElem.setAttribute("fill", letter==='A' ? "#ff2400" : "#006400");
+          letterElem.textContent = letter;
+          g.appendChild(letterElem);
+
+          // --- ZXY second row ---
+          const axesLetters = ["Z","X","Y"];
+          const axisLetter = axesLetters[i];
+
+          const lowerY = y + 18; // position below first row
+
+          // background rectangle
+          const rect2 = document.createElementNS(svgNS,"rect");
+          rect2.setAttribute("x", x - 7);
+          rect2.setAttribute("y", lowerY - 1);
+          rect2.setAttribute("width", 14);
+          rect2.setAttribute("height", 18);
+
+          // A -> capital white on black
+          // O -> lowercase black on white
+          if(letter === 'A'){
+            rect2.setAttribute("fill", "#000000");
+          }else{
+            rect2.setAttribute("fill", "#ffffff");
+          }
+
+          g.appendChild(rect2);
+
+          // text element
+          const axisElem = document.createElementNS(svgNS,"text");
+          axisElem.setAttribute("x", x);
+          axisElem.setAttribute("y", lowerY);
+          axisElem.setAttribute("class","spireason-letter");
+
+          if(letter === 'A'){
+            axisElem.setAttribute("fill", "#ffffff");
+            axisElem.textContent = axisLetter; // uppercase
+          }else{
+            axisElem.setAttribute("fill", "#000000");
+            axisElem.textContent = axisLetter.toLowerCase(); // lowercase
+          }
+
+g.appendChild(axisElem);
+        });
+
+        svg.appendChild(g);
+      });
+    })();
+  </script>
 </article>
 
 
@@ -3093,7 +3723,51 @@ Z = 1
 
   
 
-  <script src="Assets/scripts/site-script-18.js"></script>
+  <script>
+    (function(){
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.getElementById("spireasonFractal");
+
+      const width = svg.clientWidth;
+      const height = svg.clientHeight;
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+
+      const colors = ["#ff2400","#3cb371","#a67c52","#ffd700"]; // hell, science, mundane, paradise
+
+      // Fractal-like pattern: recursive triangles
+      function drawFractal(x, y, size, depth){
+        if(depth === 0) return;
+        const color = colors[Math.floor(Math.random()*colors.length)];
+        const points = [
+          [x, y],
+          [x + size/2, y + size],
+          [x - size/2, y + size]
+        ];
+        const poly = document.createElementNS(svgNS,"polygon");
+        poly.setAttribute("points", points.map(p=>p.join(",")).join(" "));
+        poly.setAttribute("fill", color);
+        poly.setAttribute("fill-opacity", 0.4);
+        svg.appendChild(poly);
+
+        drawFractal(x, y + size/2, size/2, depth-1);
+        drawFractal(x + size/4, y + size/2, size/2, depth-1);
+        drawFractal(x - size/4, y + size/2, size/2, depth-1);
+      }
+
+      drawFractal(width/2, 50, width/4, 5);
+
+      // Additional swirling circles for hologram effect
+      for(let i=0;i<15;i++){
+        const circle = document.createElementNS(svgNS,"circle");
+        circle.setAttribute("cx", Math.random()*width);
+        circle.setAttribute("cy", Math.random()*height);
+        circle.setAttribute("r", 10 + Math.random()*30);
+        circle.setAttribute("fill", colors[Math.floor(Math.random()*colors.length)]);
+        circle.setAttribute("fill-opacity", 0.1 + Math.random()*0.2);
+        svg.appendChild(circle);
+      }
+    })();
+  </script>
 </article>
     
     
@@ -4646,7 +5320,24 @@ touching end infinitesimals do not overlap, but are in full side contact: so ind
   </div>
 </div>
 
-<script src="Assets/scripts/site-script-20.js"></script>
+<script>
+  (function () {
+    const links = document.querySelectorAll('.flavor-link');
+    const subtitle = document.querySelector('.infinity-flavors-subtitle');
+
+    function activate(link) {
+      links.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+      subtitle.textContent =
+        'Selected flavor: ' + link.getAttribute('data-flavor') + '.';
+    }
+
+    links.forEach((link, i) => {
+      link.addEventListener('click', () => activate(link));
+      if (i === 0) activate(link);  // default active
+    });
+  })();
+</script>
 
     
     
@@ -6563,7 +7254,107 @@ Kybalion ↗
 </div>
 
 <script src="https://www.youtube.com/iframe_api"></script>
-<script src="Assets/scripts/site-script-27.js"></script>
+<script>
+  let player;
+  let ready = false;
+  let isPlaying = false;
+  let videoVisible = false;
+  let dropdownOpen = false;
+
+  const sequence = [
+    "zsTakqgwXUs",
+    "zKANC1vof48",
+    "y2q5R9HU7C0",
+    "enaF4-yy8vw",
+    "sxUe40nPmKU",
+    "3vAlAtTjdiE",
+    "kJFR82-9Y3M",
+    "qDC8NSTel7k",
+    "ppbw3Yhbiso",
+    "AoLxxGy8NCc",
+    "7o9eC3Aas_M",
+    "PJP47c0gzJ8",
+    "yZWAo6oak0k",
+    "2_WDjWkky7A",
+    "XhGa81cvico",
+    "UvQVqWpksu0"
+  ];
+
+  let currentIndex = 0;
+
+  function onYouTubeIframeAPIReady() {
+    player = new YT.Player('player', {
+      height: '240',
+      width: '360',
+      videoId: sequence[0],
+      events: {
+        'onReady': () => {
+          ready = true;
+          updateMeta();
+        },
+        'onStateChange': onStateChange
+      }
+    });
+  }
+
+  function onStateChange(e) {
+    updateMeta();
+    if (e.data === YT.PlayerState.ENDED) {
+      nextSong();
+    }
+  }
+
+  function playSong() {
+    if (!ready) return;
+    player.loadVideoById(sequence[currentIndex]);
+    player.playVideo();
+    isPlaying = true;
+    document.getElementById("playPauseBtn").textContent = "⏸";
+    updateMeta();
+  }
+
+  function nextSong() {
+    currentIndex = (currentIndex + 1) % sequence.length;
+    playSong();
+  }
+
+  function prevSong() {
+    currentIndex = (currentIndex - 1 + sequence.length) % sequence.length;
+    playSong();
+  }
+
+  function updateMeta() {
+    if (!ready) return;
+    const data = player.getVideoData();
+    document.getElementById("metaTitle").textContent = "🎵 " + (data.title || "");
+    document.getElementById("metaChannel").textContent = "👤 " + (data.author || "");
+  }
+
+  document.getElementById("playPauseBtn").onclick = () => {
+    if (!ready) return;
+    if (!isPlaying) {
+      playSong();
+    } else {
+      player.pauseVideo();
+      isPlaying = false;
+      document.getElementById("playPauseBtn").textContent = "▶";
+    }
+  };
+
+  document.getElementById("nextBtn").onclick = nextSong;
+  document.getElementById("prevBtn").onclick = prevSong;
+
+  document.getElementById("dropdownToggle").onclick = () => {
+    dropdownOpen = !dropdownOpen;
+    document.getElementById("playlistLinks").style.display = dropdownOpen ? "block" : "none";
+    document.getElementById("dropdownToggle").textContent = dropdownOpen ? "▲" : "▼";
+  };
+
+  document.getElementById("tvIcon").onclick = () => {
+    videoVisible = !videoVisible;
+    document.getElementById("videoWindow").style.display = videoVisible ? "block" : "none";
+  };
+</script>
 <!-- MUSIC WIDGET END -->
 
 
