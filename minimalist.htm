@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spireason</title>
-    <meta name="google-site-verification" content="p2XbRix27pyReFa0_Ls0Bwv5reS2NBM6HqMgRc8cadI" />
+    <meta name="google-site-verification" content="p2XbRix27pyReFa0_Ls0Bwv5reS2NBM6HqMgRc8cadI" >
     <meta name="description" content="Spireason is a collection of theories and resources by Tambet Väli, exploring AI, mathematics (infinities and new logic called logecs), philosophy, Taoist healing, and creative science. Includes free PDFs, GitHub repositories, and Hugging Face datasets for AI and deep learning research.">
     <meta name="keywords" content="infinity, logecs, spireason, ponegation, AI theory, deep learning, Taoist healing, free AI books, Hugging Face datasets, mathematical thinking, philosophy of AI, LaegnaSpi, LaeArve, Spireason">
     <meta name="author" content="Tambet Väli">
@@ -17,7 +17,7 @@
         <link rel="stylesheet" href="Assets/legacy-minimalist.css">
   </head>
   <body>
-  <script src='https://www.noupe.com/embed/01991006f5e27d3f91eaaaefbf7ea6e000ea.js'></script>
+  <script src="https://www.noupe.com/embed/01991006f5e27d3f91eaaaefbf7ea6e000ea.js"></script>
   
   <!-- Laegna Ship background container -->
 <div id="laegna-bg"></div>
@@ -28,7 +28,7 @@
   <div style="text-align: center; margin-top: 100px; margin-bottom: 30px; padding-right: 30%; background: white; border-radius: 10px;">
     <h1 style="font-size: 2em;">
       <span style="color: red; font-weight: bold;">✺ Laegna</span> &amp;
-      <span style="color: #007BFF; font-weight: bold;">✹ <i>Spireason</i></span>
+      <span style="color: #007BFF; font-weight: bold;">✹ <em>Spireason</em></span>
     </h1>
     <p style="font-size: 1.2em; color: #444;">
       <strong>⟁ Modernized Buddhism</strong> and <strong>⌬ Scientific Magic</strong>    </p>
@@ -43,46 +43,14 @@
     
     <!-- Laegna Ship Buttons -->
 <div class="laegna-buttons">
-  <button class="thumb-btn" data-img="LaegnaShipPortrait.png">🚀</button>
-  <button class="thumb-btn" data-img="LaegnaFerry.png">🛳️</button>
-  <button class="thumb-btn" data-img="LaegnaShipLandscape.png">🌌</button>
+  <button type="button" class="thumb-btn" data-img="LaegnaShipPortrait.png">🚀</button>
+  <button type="button" class="thumb-btn" data-img="LaegnaFerry.png">🛳️</button>
+  <button type="button" class="thumb-btn" data-img="LaegnaShipLandscape.png">🌌</button>
 </div>
 
 
 
-<script>
-document.querySelectorAll('.thumb-btn').forEach(btn => {
-  const img = btn.dataset.img;
-
-  /* Set thumbnail image */
-  btn.style.setProperty('--thumb-img', `url(${img})`);
-  btn.addEventListener('mouseenter', () => {
-    btn.style.setProperty('--thumb-img', `url(${img})`);
-    btn.style.backgroundImage = 'none';
-  });
-
-  /* Inject image into CSS pseudo-element */
-  btn.addEventListener('mouseover', () => {
-    btn.style.setProperty('--thumb-img', `url(${img})`);
-    btn.style.setProperty('--thumb-img', `url(${img})`);
-    btn.style.setProperty('--thumb-img', `url(${img})`);
-  });
-
-  /* Clicking opens the image */
-  btn.addEventListener('click', () => {
-    window.open(img, '_blank');
-  });
-});
-
-/* Apply CSS variable to pseudo-element */
-const style = document.createElement('style');
-style.innerHTML = `
-.thumb-btn::after {
-  background-image: var(--thumb-img);
-}
-`;
-document.head.appendChild(style);
-</script>
+<script src="Assets/scripts/site-script-02.js"></script>
 
     
   
@@ -110,36 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
   
   
-  <script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const summaryBox = document.createElement("div");
-    summaryBox.id = "hover-summary-box";
-    document.querySelector(".chatbot-container, .hover-summary").after(summaryBox);
-  
-    const introBlock = document.querySelector(
-      'div[style*="Laegna is an architecture"]'
-    );
-  
-    document.querySelectorAll(".chatbot-link, .hover-summary").forEach(btn => {
-      btn.addEventListener("mouseenter", () => {
-        const text = btn.dataset.summary || "";
-        const icon = btn.dataset.icon || "";
-        const color = btn.dataset.color || "#333";
-  
-        summaryBox.style.display = "block";
-        summaryBox.style.color = color;
-        summaryBox.innerHTML = `${icon} ${text}`;
-  
-        if (introBlock) introBlock.classList.add("intro-hidden");
-      });
-  
-      btn.addEventListener("mouseleave", () => {
-        summaryBox.style.display = "none";
-        if (introBlock) introBlock.classList.remove("intro-hidden");
-      });
-    });
-  });
-  </script>
+  <script src="Assets/scripts/site-script-04.js"></script>
   
   <div class="chatbot-container">
     <a href="repos.html" class="chatbot-link contribute" data-summary="Navigate the resources, which help to build up theories of Laegna and Spireason. Textual materials, organized into repositories, in human and AI comparible form (md folders)." data-icon="🛠️" data-color="#aa7700">
@@ -230,183 +169,14 @@ document.addEventListener('DOMContentLoaded', () => {
 <!-- POPUP -->
 <div id="lx-popup">
   <div id="lx-popup-inner">
-    <img id="lx-popup-img" src="">
+    <img id="lx-popup-img" alt="Expanded view of the selected Laegna image" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
     <div id="lx-popup-text"></div>
   </div>
 </div>
 
 
 
-<script>
-const mythosColumns = [
-  {
-    column: 0,
-    text: "🐱 Daisy & Elise play with forces, melting dark and loving light.",
-    images: [
-      "Atlas/LaegnaMythos/DaisyEliseRulingTheCosmos.jpg",
-      "Atlas/LaegnaMythos/DaisyEliseRulingTheCosmosB.jpg"
-    ]
-  },
-  {
-    column: 1,
-    text: "🌳 Each cell is half self, half all, Daisy–Elise roots in one fractal tree.",
-    images: [
-      "Atlas/LaegnaMythos/FractalFerrieInHologramRootWithIndividualCellsElisesAndDaysies.jpg",
-      "Atlas/LaegnaMythos/FractalFerrieInHologramRootWithIndividualCellsElisesAndDaysiesB.jpg"
-    ]
-  },
-  {
-    column: 2,
-    text: "🌀 Freya’s hologram head holds tiny people, tesimals of cosmic growth.",
-    images: [
-      "Atlas/LaegnaMythos/FractalHeadOfFreyaCosmosDaysiesAndElises.jpg",
-      "Atlas/LaegnaMythos/FractalHeadOfFreyaCosmosDaysiesAndElisesB.jpg"
-    ]
-  },
-  {
-    column: 3,
-    text: "🌍 Dark-walker Daisy and light-walker Elise guard Freya’s path.",
-    images: [
-      "Atlas/LaegnaMythos/FreyaDaisyAndElise.jpg",
-      "Atlas/LaegnaMythos/FreyaDaisyAndEliseB.jpg"
-    ]
-  },
-  {
-    column: 4,
-    text: "🐉 Cats and dragons forge IOAE, Tao of four letters and colors.",
-    images: [
-      "Atlas/LaegnaMythos/LaegnaLettersInLaeTaoSymbolCatsAndDragonsIOAE.jpg",
-      "Atlas/LaegnaMythos/LaegnaLettersInLaeTaoSymbolCatsAndDragonsIOAEB.jpg"
-    ]
-  },
-  {
-    column: 5,
-    text: "🚢 Mathematical cats shape the Ferry and carry Freya into new skies.",
-    images: [
-      "Atlas/LaegnaMythos/LaegnaShipDaisyEliseMathCatsWithFreyaGoddess.jpg",
-      "Atlas/LaegnaMythos/LaegnaShipDaisyEliseMathCatsWithFreyaGoddessB.jpg"
-    ]
-  }
-];
-
-(function(){
-  const widget = document.querySelector('.lx-widget');
-  const grid   = document.querySelector('.lx-grid');
-  const cells  = Array.from(document.querySelectorAll('.lx-cell'));
-  const mathText = document.querySelector('.lx-math-text');
-
-  const popup = document.getElementById('lx-popup');
-  const popupImg = document.getElementById('lx-popup-img');
-  const popupText = document.getElementById('lx-popup-text');
-
-  let currentColumn = null;
-  let currentVariant = 0;
-
-  function clearHighlights() {
-    cells.forEach(c => {
-      c.dataset.active = "0";
-      c.dataset.rowActive = "0";
-    });
-  }
-
-  function update(e){
-    const rect = grid.getBoundingClientRect();
-    const x = e.clientX;
-    const y = e.clientY;
-
-    if (x < rect.left || x > rect.right || y < rect.top || y > rect.bottom) {
-      widget.classList.remove('lx-active');
-      widget.style.setProperty('--lx-phase', '0');
-      widget.style.setProperty('--lx-tilt', '0');
-      clearHighlights();
-      return;
-    }
-
-    widget.classList.add('lx-active');
-
-    const nx = (x - rect.left) / rect.width;
-    const ny = (y - rect.top) / rect.height;
-    const phase = (nx * 180) - 90;
-    const tilt  = (ny * 40) - 20;
-    widget.style.setProperty('--lx-phase', phase.toFixed(1));
-    widget.style.setProperty('--lx-tilt', tilt.toFixed(1));
-
-    clearHighlights();
-
-    const el = document.elementFromPoint(x, y);
-    const cell = el && el.closest('.lx-cell');
-
-    if (!cell) return;
-
-    const col = Number(cell.getAttribute('data-col'));
-    const row = cell.getAttribute('data-row');
-
-    currentColumn = col;
-
-    mathText.textContent = mythosColumns[col].text;
-
-    cells.forEach(c => {
-      if (c.getAttribute('data-row') === row) {
-        c.dataset.rowActive = "1";
-      }
-    });
-
-    cell.dataset.active = "1";
-
-    const img = document.createElement('img');
-    img.src = mythosColumns[col].images[row === "0" ? 0 : 1];
-
-    cell.innerHTML = "";
-    cell.appendChild(img);
-  }
-
-  grid.addEventListener('mousemove', update);
-  grid.addEventListener('mouseenter', () => widget.classList.add('lx-active'));
-  grid.addEventListener('mouseleave', () => {
-    widget.classList.remove('lx-active');
-    widget.style.setProperty('--lx-phase', '0');
-    widget.style.setProperty('--lx-tilt', '0');
-    clearHighlights();
-    cells.forEach(c => c.innerHTML = "");
-  });
-
-cells.forEach(cell => {
-  cell.addEventListener('click', () => {
-    const col = Number(cell.getAttribute('data-col'));
-    const row = Number(cell.getAttribute('data-row'));
-
-    currentColumn = col;
-    currentVariant = row;
-
-    popupImg.src = mythosColumns[col].images[row];
-    popupText.textContent = mythosColumns[col].text;
-
-    popup.style.display = "flex";
-
-    // ⭐ HIDE SCROLL BUTTON WRAPPER WHEN POPUP OPENS
-    document.getElementById('scrollButtonWrapper').style.display = 'none';
-  });
-});
-
-popup.addEventListener('click', (e) => {
-  const rect = popupImg.getBoundingClientRect();
-  const x = e.clientX;
-
-  if (x < rect.left || x > rect.right) {
-    popup.style.display = "none";
-
-    // ⭐ SHOW SCROLL BUTTON WRAPPER WHEN POPUP CLOSES
-    document.getElementById('scrollButtonWrapper').style.display = '';
-
-    return;
-  }
-
-  currentVariant = 1 - currentVariant;
-  popupImg.src = mythosColumns[currentColumn].images[currentVariant];
-});
-
-})();
-</script>
+<script src="Assets/scripts/site-script-05.js"></script>
 
 
 
@@ -463,7 +233,7 @@ popup.addEventListener('click', (e) => {
     <h2 id="info-title" style="
       margin:0; font-size:1.15em; letter-spacing:0.2px;
       text-shadow: 0 1px 2px rgba(0,0,0,0.25);
-    "></h2>
+    ">Image details</h2>
   </div>
 
   <!-- Bullets section -->
@@ -481,41 +251,7 @@ popup.addEventListener('click', (e) => {
 
 
 
-<script>
-function showInfo(el) {
-  const box = document.getElementById('info-box');
-  const title = document.getElementById('info-title');
-  const bulletsWrap = document.getElementById('info-bullets');
-  const list = document.getElementById('info-list');
-
-  const icon = el.dataset.icon || '';
-  const textTitle = el.dataset.title || '';
-  const bullets = (el.dataset.bullets || '').trim();
-
-  title.innerHTML = icon + ' ' + textTitle;
-  list.innerHTML = '';
-
-  if (bullets.length > 0) {
-    bulletsWrap.style.display = 'block';
-    box.classList.remove('rounded-bottom');
-    bullets.split(',').forEach(item => {
-      const li = document.createElement('li');
-      li.textContent = item.trim();
-      list.appendChild(li);
-    });
-  } else {
-    bulletsWrap.style.display = 'none';
-    box.classList.add('rounded-bottom');
-  }
-
-  // Show directly, no fade-out
-  box.style.display = 'block';
-}
-
-function hideInfo() {
-  document.getElementById('info-box').style.display = 'none';
-}
-</script>
+<script src="Assets/scripts/site-script-06.js"></script>
 
   
   
@@ -524,7 +260,7 @@ function hideInfo() {
 
   <div class="container" style="gap: 10px; flex-direction: column;">
       <div class="city-buttons">
-        <a class="tri-btn tri-empty" href="#"></a>
+        <span class="tri-btn tri-empty" aria-hidden="true"></span>
         <a href="https://laegna-spireason-content-mapper-efbgdrv4.sites.blink.new/" class="triangle-btn city-btn ghost-button" title="City Mapper 🏙️" data-icon="🏙" data-title="Chakral Hands: Track your progress" data-bullets="Main topics, Study documents" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()"><span>🏙️</span></a>
         <a class="tri-btn tri-bot" href="https://exponential-whispers.lovable.app" title="Robot Lab" target="_blank">🤖</a>
         <a href="https://v0-laegna-theorems-and-infinities.vercel.app/" class="triangle-btn city-btn ghost-button" title="Symbol Nexus 🌆" data-icon="🌆" data-title="Chakral Feet: Find major points" data-bullets="Main topics, Study documents" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()"><span>🌆</span></a>
@@ -537,7 +273,7 @@ function hideInfo() {
         <a href="https://laespi-spiritual-code.lovable.app/" class="square-btn" data-icon="🖥️" data-title="Crown: Hacker of Reality" data-bullets="Neutral Client Service,Scientific Over-Paradigm view" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">🖥️</a>
         <a href="https://laegna-symbiotic-systems.lovable.app/" class="square-btn" data-icon="💼" data-title="Third Eye: Social Engineer" data-bullets="Organizer for the Engineer,Social Personality,More Common Genuine" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">💼</a>
         <a href="https://spireason.neocities.org/Additional/bizpon.html" class="local-btn table-btn" data-icon="📋" data-title="Throat: Communitative Science" data-bullets="Intersubjective epistemology,Distributed verification,Public observability" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">📋</a>
-        <br/>
+        <br>
         <a href="https://laegna-quantum.meku.app/" class="triangle-btn ghost-button" data-icon="⛤" data-title="Yang" data-bullets="Spiritual,Ethical,Good/Bad Math => Energies,Star of David Projection,Witch upside-down Heaven,Half of David's Star" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()"><span>⛤</span></a>
       </div>
 
@@ -577,7 +313,7 @@ function hideInfo() {
 
   <a href="https://tambet-v-li-connecti-6u4a.bolt.host/" target="_blank"
      style="padding: 8px 12px; text-decoration: none; font-size: 1.2em; color:#f0d080; position:relative;"
-     onmouseover="this.style.background='#3c2414';" onmouseout="this.style.background='transparent';"
+     onmouseenter="this.style.background='#3c2414';" onmouseleave="this.style.background='transparent';"
      data-icon="👤💬" data-title="Connecti Identity Page" data-bullets="Identity Card,Personal Contact Hub,Direct Connection Page"
      onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">
 
@@ -596,7 +332,7 @@ function hideInfo() {
       <div style="margin-top: 10px; display: inline-flex; border: 2px solid #5a3a1a; border-radius: 8px; overflow: hidden; background:#2b1a0f;" data-icon="🎬" data-title="Movies" data-bullets="Basic Movies and Long Text,Google Drive mp4 files,My Youtube" onmouseover="showInfo(this)" onmouseout="hideInfo()">
         <a href="https://assorted-canopy-961.notion.site/Laegna-1a575bfc115480a38129e9a9787ab565" target="_blank"
            style="padding: 8px 12px; text-decoration: none; font-size: 1.2em; color:#f0d080; position:relative;"
-           onmouseover="this.style.background='#3c2414';" onmouseout="this.style.background='transparent';" data-icon="🎬" data-title="Basic Movies and Long Text" data-bullets="" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">
+           onmouseenter="this.style.background='#3c2414';" onmouseleave="this.style.background='transparent';" data-icon="🎬" data-title="Basic Movies and Long Text" data-bullets="" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">
           🎬
           <span style="visibility:hidden; opacity:0; transition:opacity 0.3s; position:absolute; bottom:125%; left:50%; transform:translateX(-50%);
                        background:#3c2414; color:#f0d080; padding:6px 10px; border:2px solid #f0d080; border-radius:6px; white-space:nowrap; font-size:0.85em;">
@@ -605,7 +341,7 @@ function hideInfo() {
         </a>
         <a href="https://drive.google.com/drive/folders/1j6a3WM0oaCTtg4nq4iX1_GUwtNgVGU2z" target="_blank"
            style="padding: 8px 12px; text-decoration: none; font-size: 1.2em; color:#f0d080; position:relative; border-left:2px solid #5a3a1a;"
-           onmouseover="this.style.background='#3c2414';" onmouseout="this.style.background='transparent';" data-icon="📂" data-title="Google Drive mp4 files" data-bullets="" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">
+           onmouseenter="this.style.background='#3c2414';" onmouseleave="this.style.background='transparent';" data-icon="📂" data-title="Google Drive mp4 files" data-bullets="" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">
           📂
           <span style="visibility:hidden; opacity:0; transition:opacity 0.3s; position:absolute; bottom:125%; left:50%; transform:translateX(-50%);
                        background:#3c2414; color:#f0d080; padding:6px 10px; border:2px solid #f0d080; border-radius:6px; white-space:nowrap; font-size:0.85em;">
@@ -614,7 +350,7 @@ function hideInfo() {
         </a>
         <a href="https://www.youtube.com/@TambetV%C3%A4li" target="_blank"
            style="padding: 8px 12px; text-decoration: none; font-size: 1.2em; color:#f0d080; position:relative; border-left:2px solid #5a3a1a;"
-           onmouseover="this.style.background='#3c2414';" onmouseout="this.style.background='transparent';" data-icon="▶️" data-title="My Youtube" data-bullets="" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">
+           onmouseenter="this.style.background='#3c2414';" onmouseleave="this.style.background='transparent';" data-icon="▶️" data-title="My Youtube" data-bullets="" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">
           ▶️
           <span style="visibility:hidden; opacity:0; transition:opacity 0.3s; position:absolute; bottom:125%; left:50%; transform:translateX(-50%);
                        background:#3c2414; color:#f0d080; padding:6px 10px; border:2px solid #f0d080; border-radius:6px; white-space:nowrap; font-size:0.85em;">
@@ -631,7 +367,7 @@ function hideInfo() {
     
       <a href="https://spireason.neocities.org/Atlas/LaegnaBaseAlphabet/" target="_blank"
          style="padding: 8px 12px; text-decoration: none; font-size: 1.2em; color:#5a3a1a; position:relative;"
-         onmouseover="this.style.background='#e8dcc2';" onmouseout="this.style.background='transparent';"
+         onmouseenter="this.style.background='#e8dcc2';" onmouseleave="this.style.background='transparent';"
          data-icon="🔣" data-title="Laegna Base Alphabet" data-bullets="Laegna Numbers,Laegna Alphabet,New Letters"
          onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">
     
@@ -651,16 +387,16 @@ function hideInfo() {
       <div style="margin-top: 10px; display: inline-flex; border: 2px solid #5a3a1a; border-radius: 8px; overflow: hidden; background:#2b1a0f;" data-icon="🖼️" data-title="Notion References" data-bullets="Art and Myth of Laegna - primitive,Laegna Evolution and Growth (your development ideal),Laegna Alphabet" onmouseover="showInfo(this)" onmouseout="hideInfo()">
         <a href="https://assorted-canopy-961.notion.site/Art-and-Myth-of-Laegna-1a875bfc115480a9982feceeb5ea330e" target="_blank"
            style="padding: 8px 12px; text-decoration: none; font-size: 1.2em; color:#f0d080; position:relative;"
-           onmouseover="this.style.background='#3c2414';" onmouseout="this.style.background='transparent';" data-icon="🖼️" data-title="Art and Myth of Laegna, primitive" data-bullets="" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">
+           onmouseenter="this.style.background='#3c2414';" onmouseleave="this.style.background='transparent';" data-icon="🖼️" data-title="Art and Myth of Laegna, primitive" data-bullets="" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">
           🖼️
           <span style="visibility:hidden; opacity:0; transition:opacity 0.3s; position:absolute; bottom:125%; left:50%; transform:translateX(-50%);
                        background:#3c2414; color:#f0d080; padding:6px 10px; border:2px solid #f0d080; border-radius:6px; white-space:nowrap; font-size:0.85em;">
-            Art & Myth of Laegna
+            Art &amp; Myth of Laegna
           </span>
         </a>
         <a href="https://assorted-canopy-961.notion.site/Laegna-Th-Iota-Yoyota-ota-e-1b575bfc115480d286cfda6c6b9d3268" target="_blank"
            style="padding: 8px 12px; text-decoration: none; font-size: 1.2em; color:#f0d080; position:relative; border-left:2px solid #5a3a1a;"
-           onmouseover="this.style.background='#3c2414';" onmouseout="this.style.background='transparent';" data-icon="✝️☸️" data-title="Laegna Evolution and Growth" data-bullets="your development ideal" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">
+           onmouseenter="this.style.background='#3c2414';" onmouseleave="this.style.background='transparent';" data-icon="✝️☸️" data-title="Laegna Evolution and Growth" data-bullets="your development ideal" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">
           ✝️☸️
           <span style="visibility:hidden; opacity:0; transition:opacity 0.3s; position:absolute; bottom:125%; left:50%; transform:translateX(-50%);
                        background:#3c2414; color:#f0d080; padding:6px 10px; border:2px solid #f0d080; border-radius:6px; white-space:nowrap; font-size:0.85em;">
@@ -669,7 +405,7 @@ function hideInfo() {
         </a>
         <a href="https://assorted-canopy-961.notion.site/Laegna-Base-Alphabet-1ad75bfc115480f99312f8a4834456f9" target="_blank"
            style="padding: 8px 12px; text-decoration: none; font-size: 1.2em; color:#f0d080; position:relative; border-left:2px solid #5a3a1a;"
-           onmouseover="this.style.background='#3c2414';" onmouseout="this.style.background='transparent';" data-icon="🔤" data-title="Laegna Alphabet" data-bullets="" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">
+           onmouseenter="this.style.background='#3c2414';" onmouseleave="this.style.background='transparent';" data-icon="🔤" data-title="Laegna Alphabet" data-bullets="" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">
           🔤
           <span style="visibility:hidden; opacity:0; transition:opacity 0.3s; position:absolute; bottom:125%; left:50%; transform:translateX(-50%);
                        background:#3c2414; color:#f0d080; padding:6px 10px; border:2px solid #f0d080; border-radius:6px; white-space:nowrap; font-size:0.85em;">
@@ -685,7 +421,7 @@ function hideInfo() {
 
   <a href="https://royal-queen-game.lovable.app/" target="_blank"
      style="padding: 8px 12px; text-decoration: none; font-size: 1.2em; color:#f0d080; position:relative;"
-     onmouseover="this.style.background='#3c2414';" onmouseout="this.style.background='transparent';"
+     onmouseenter="this.style.background='#3c2414';" onmouseleave="this.style.background='transparent';"
      data-icon="👑🌍" data-title="Royal Queen Game" data-bullets="Fantasy Strategy Realm,Royal Progression,Interactive World Map"
      onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">
 
@@ -751,56 +487,14 @@ function hideInfo() {
         </div>
       
         <!-- Script -->
-        <script>
-          const line = document.getElementById('neonline');
-          const cap = document.getElementById('captionbox');
-          let anim;
-      
-          function showNeon(btn) {
-            clearInterval(anim);
-            line.style.opacity = '1';
-            cap.style.opacity = '1';
-      
-            let gradient, text;
-            if (btn === 0) {
-              gradient = 'linear-gradient(90deg, darkblue, black, darkviolet, darkblue)';
-              text = '🌌 Summary of All';
-            } else if (btn === 1) {
-              gradient = 'linear-gradient(90deg, red, orange, red)';
-              text = '☯ Mind & Body';
-            } else if (btn === 2) {
-              gradient = 'linear-gradient(90deg, cyan, magenta, cyan)';
-              text = '🤖 Robot & AI';
-            } else if (btn === 3) {
-              gradient = 'linear-gradient(90deg, indigo, violet, indigo)';
-              text = '∞ Infinity & Zero';
-            }
-      
-            line.style.background = gradient;
-            cap.innerHTML = text;
-      
-            let i = 0;
-            anim = setInterval(() => {
-              i += 5;
-              line.style.backgroundPosition = i + 'px 0';
-              line.style.filter = 'brightness(' + (1.3 + 0.2*Math.sin(i/15)) + ')';
-            }, 50);
-          }
-      
-          function hideNeon() {
-            line.style.opacity = '0';
-            cap.style.opacity = '0';
-            clearInterval(anim);
-            line.style.filter = 'none';
-          }
-        </script>
+        <script src="Assets/scripts/site-script-08.js"></script>
       </div>
       </div>
       
       <!-- Perplexity Search Input -->
       <form onsubmit="openPerplexity(); return false;" style="position: absolute; right: 4px; top: 153px">
         <input type="text" id="perplexityQuery" placeholder="Search Spireason via Perplexity…" 
-               style="padding: 6px 10px; border-radius: 6px; border: 1px solid #ccc; font-size: 0.9em; width: 220px;" />
+               style="padding: 6px 10px; border-radius: 6px; border: 1px solid #ccc; font-size: 0.9em; width: 220px;" >
         <button type="submit" 
                 style="padding: 6px 10px; background: linear-gradient(135deg, #007BFF, #003366); color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">
           🔍
@@ -818,26 +512,15 @@ function hideInfo() {
   </script>
 
   <!-- Trigger Script -->
-  <script>
-    function triggerLaegnaSymbol() {
-      const trigger = document.getElementById('laegnaTrigger');
-      const symbol = document.getElementById('laegnaSymbol');
-      const rect = trigger.getBoundingClientRect();
-      symbol.style.top = (rect.top + window.scrollY) + 'px';
-      symbol.style.animation = 'none';
-      void symbol.offsetWidth; // force reflow
-      symbol.style.animation = 'flashGrowFade 3.5s ease-in-out forwards';
-    }
-  </script>
+  <script src="Assets/scripts/site-script-10.js"></script>
       
     <div class="local-buttons">
       <a href="https://v0-yin-yang-mapping.vercel.app/" class="triangle-btn cold-triangle-btn" title="Material Aspect 🤖" data-icon="🤖" data-title="Yin" data-bullets="star: witch-way reversed star,robot-mind behaviour,routine work and tradition,commonly known and logical - no eternal ethics" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()"><span>🤖</span></a>
       <a href="https://laegna-symbol-nexus.lovable.app/" class="local-btn learn-btn" title="Learn Letters 🔤" data-icon="🔤" data-title="Heart: Alphabet" data-bullets="logical operations,language construction,language modification" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">🔤</a>
-      <a href="https://youware.app/project/kbdd6o28z2?enter_from=share&invite_code=BD2Z02PMA3" class="local-btn learn-btn" title="Learn Letters 🔡" 🔡 → data-icon="🔡" data-title="Solar Plexus: Alphabet DIY" data-bullets="" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">🔡</a>
+      <a href="https://youware.app/project/kbdd6o28z2?enter_from=share&invite_code=BD2Z02PMA3" class="local-btn learn-btn" title="Learn Letters 🔡" data-icon="🔡" data-title="Solar Plexus: Alphabet DIY" data-bullets="" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">🔡</a>
       <a href="https://spireason.neocities.org/Additional/webpages" class="local-btn wizard-btn" title="AI Wizardry ✨" data-icon="✨" data-title="Apple(t)s" data-bullets="t slightly enlightened under blue light glow" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">✨</a>
       <a href="https://spireason.neocities.org/Additional/Ponegatetables.pdf" class="local-btn table-btn" title="Formal Tables 📋" data-icon="📋" data-title="Scientific Laegna" data-bullets="Practical and Measurable,Mathematecs 4-letter base,Logecs 4-letter base,Most Basic - evolution,meaning,self-reference" onmouseover="showInfo(this)" onfocus="showInfo(this)" onmouseout="hideInfo()" onblur="hideInfo()">📋</a>
     </div>
-  </div>
   
   <script>
 window.addEventListener('scroll', () => {
@@ -898,7 +581,7 @@ window.addEventListener('scroll', () => {
   <a href="#yggdrasill" class="icon-btn" style="background:#e6ffe6;">🌳</a>
   <a href="#spiritrise" class="icon-btn" style="background:#e6f0ff;">🔷</a>
   
-  <nobr>
+  <span class="legacy-nowrap">
   <a href="#laelab" class="icon-btn" style="background:#f0f0ff;">🔬</a>
   <a href="#geneticar" class="icon-btn" style="background:#fff0ff;">🧬</a>
   <a href="#handheldcal" class="icon-btn" style="background:#f7ffe6;">🖩</a>
@@ -908,7 +591,7 @@ window.addEventListener('scroll', () => {
   <a href="#wheelsgoround" class="icon-btn" style="background:#e6faff;">⚙️</a>
   <a href="#laemedics" class="icon-btn" style="background:#e6fff8;">🧘</a>
   <a href="#coffeeandcigarettes" class="icon-btn" style="background:#fff7e6;">☕</a>
-  </nobr>
+  </span>
 
 </div>
 
@@ -985,84 +668,24 @@ window.addEventListener('scroll', () => {
   </a>
 
   <!-- Shared Explanation -->
-  <div style="margin-top:1rem; font-size:1rem; color:#303030;">
+  <span style="display:block; margin-top:1rem; font-size:1rem; color:#303030;">
     🔷 Laegna Sciences Introductions 🔷 🌌📘⚛️
-  </div>
+  </span>
 
 </h3>
 
 
 
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-    const infoBox = document.createElement("div");
-    infoBox.id = "infoBox";
-    document.body.appendChild(infoBox);
-});
-
-function showPDFInfo(el, evt) {
-    const infoBox = document.getElementById("infoBox");
-    if (!infoBox) return;
-
-    const icon = el.dataset.icon || "";
-    const title = el.dataset.title || "";
-    const intro = el.dataset.intro || "";
-    const bullets = (el.dataset.bullets || "").split(",");
-
-    infoBox.innerHTML = `
-        <div class="icon">${icon}</div>
-        <div class="title">${title}</div>
-        <div class="intro">${intro}</div>
-        <ul>${bullets.filter(b => b.trim()).map(b => `<li>${b.trim()}</li>`).join("")}</ul>
-    `;
-
-    // Make visible first so height is measurable
-    infoBox.style.opacity = "1";
-    infoBox.style.transform = "translateY(0) scale(1)";
-
-    const rect = el.getBoundingClientRect();
-    const windowHeight = window.innerHeight;
-
-    const eventY = evt && typeof evt.clientY === "number"
-        ? evt.clientY
-        : (rect.top + rect.bottom) / 2;
-
-    let top;
-
-    if (eventY < windowHeight / 2) {
-        // Cursor in upper half → show below
-        top = rect.bottom + 12;
-    } else {
-        // Cursor in lower half → show above
-        const boxHeight = infoBox.offsetHeight || 80;
-        top = rect.top - boxHeight - 12;
-    }
-
-    // Keep inside viewport
-    const minTop = windowHeight * 0.05;
-    const maxTop = windowHeight * 0.95 - infoBox.offsetHeight;
-    top = Math.max(minTop, Math.min(maxTop, top));
-
-    infoBox.style.top = `${top}px`;
-}
-
-function hidePDFInfo() {
-    const infoBox = document.getElementById("infoBox");
-    if (!infoBox) return;
-
-    infoBox.style.opacity = "0";
-    infoBox.style.transform = "translateY(10px) scale(0.96)";
-}
-</script>
+<script src="Assets/scripts/site-script-13.js"></script>
 
     <blockquote style="border:3px solid #6a1b9a; border-radius:12px; background:linear-gradient(135deg,#fdfbfb,#ebedee); padding:14px; margin:20px 0; text-align:center; box-shadow:0 3px 8px rgba(0,0,0,0.2);">
-      <big>
+      <span class="legacy-large">
         <a href="https://prezi.com/view/9ARR5TZ5s9oLkV6Bbjz1/?referral_token=G4RyDElnB3FN" 
            style="text-decoration:none; font-family:'Georgia',serif; font-size:1.2em; font-weight:bold; color:#4a148c;" data-icon="🌠" data-title="Introduction to All" data-intro="This is the simple presentation of Laegna and Spireason first materials" data-bullets="Understand the topic of these PDFs,Prepare your conceptual mind" onmouseover="showPDFInfo(this, event)" onfocus="showPDFInfo(this, event)" onmouseout="hidePDFInfo()" onblur="hidePDFInfo()">
            <span style="font-family:Segoe UI Emoji; font-size:1.4em;" title="sparkling star">🌠</span> 
            <span style="color:#2c3e50;">Introduction to All</span>
         </a>
-      </big>
+      </span>
       <br>
       <span style="font-family:'Palatino Linotype',serif; font-size:1em; color:#333;">
         This Prezi presentation serves as the gateway into Laegna &amp; Spireason — a luminous overview that orients new readers and highlights the vision behind the texts.
@@ -1201,7 +824,7 @@ function hidePDFInfo() {
   ">
     Matter 🪓 + Mind 🧩 •  
     Wooden‑Academic ↔ Mental‑Puzzle  
-    Unified Signpost for Laegna & Spireason Reasoning
+    Unified Signpost for Laegna &amp; Spireason Reasoning
   </div>
 
 </div>
@@ -1253,10 +876,10 @@ function hidePDFInfo() {
   </a>
 
   <!-- Shared Summary -->
-  <div style="margin-top:1rem; font-size:1rem; color:#2f2f2f;">
+  <span style="display:block; margin-top:1rem; font-size:1rem; color:#2f2f2f;">
     🔶 Lane Geometry + Infinity Synthesis 🔶  
     📐♾️ Zero‑Crossing • Octave Fields • Pure Lane Reconstruction 🌌
-  </div>
+  </span>
 
 </h3>
 
@@ -1438,7 +1061,7 @@ function hidePDFInfo() {
     </a>
 
     <div style="font-size:1rem; color:#443300;">
-      Laegna Geosis • Geometry & Geography • ∞ Balls • Lane Reconstruction ✴️📐🟠
+      Laegna Geosis • Geometry &amp; Geography • ∞ Balls • Lane Reconstruction ✴️📐🟠
     </div>
 
   </div>
@@ -1491,9 +1114,9 @@ function hidePDFInfo() {
   </a>
 
   <!-- Shared Explanation -->
-  <div style="margin-top:1rem; font-size:1rem; color:#303030;">
+  <span style="display:block; margin-top:1rem; font-size:1rem; color:#303030;">
     🔷 Laegna Core + Sciences Synthesis 🔷 🌌📚⚛️
-  </div>
+  </span>
 
 </h3>
 
@@ -1517,7 +1140,7 @@ For example, in logic you can create claim "G", which is true if God exists: you
 
 
 
-<blockquote class="foundationalheaderquote">Game of Shadows of Night: <i>Wu Wei, applied Game Theory, Archetype Resonance of three-fold essence of post-conspiraction theory and it's restonance in traumatic manner: negative Archetype, perhaps in ideal state, as a story narrative or metaphor, if not material. This could be Christ, Socrates, Caesar Julius, or even somebody from the modern day. It resonates negatively and purifies your shadow of the Archetype: light on negative shields from the blocks and matters, survives the distance and organized chaos of your certanty and clarity, your walk in day and night, light and the dark of mind and your matters.</blockquote>
+<blockquote class="foundationalheaderquote">Game of Shadows of Night: <em>Wu Wei, applied Game Theory, Archetype Resonance of three-fold essence of post-conspiraction theory and it's restonance in traumatic manner: negative Archetype, perhaps in ideal state, as a story narrative or metaphor, if not material. This could be Christ, Socrates, Caesar Julius, or even somebody from the modern day. It resonates negatively and purifies your shadow of the Archetype: light on negative shields from the blocks and matters, survives the distance and organized chaos of your certanty and clarity, your walk in day and night, light and the dark of mind and your matters.</em></blockquote>
 
 
 
@@ -1533,7 +1156,7 @@ For example, in logic you can create claim "G", which is true if God exists: you
   </p>
 
   <!-- MAIN FRACTAL / HOLOGRAM SCREEN FOR THE PRIMARY GAME LINK -->
-  <div class="hologram-panel" aria-label="Material Psychic Game – Dancing Shadows main portal">
+  <div class="hologram-panel" aria-label="Material Psychic Game – Dancing Shadows main portal" role="group">
     <div class="hologram-panel-header">
       <div class="hologram-panel-title">Material Psychic Game · Dancing Shadows</div>
       <div class="hologram-panel-orbit">
@@ -1706,28 +1329,7 @@ For example, in logic you can create claim "G", which is true if God exists: you
     </p>
   </div>
 
-  <script>
-    (function () {
-      const panel = document.querySelector(".hologram-panel");
-      const fractal = document.querySelector(".hologram-fractal-layer");
-      if (!panel || !fractal) return;
-
-      panel.addEventListener("pointermove", function (e) {
-        const rect = panel.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        const rotateX = y * -6;
-        const rotateY = x * 6;
-        fractal.style.transform =
-          "translate3d(" + x * 18 + "px," + y * 18 + "px,0) rotateX(" +
-          rotateX + "deg) rotateY(" + rotateY + "deg)";
-      });
-
-      panel.addEventListener("pointerleave", function () {
-        fractal.style.transform = "translate3d(0,0,0) rotateX(0deg) rotateY(0deg)";
-      });
-    })();
-  </script>
+  <script src="Assets/scripts/site-script-14.js"></script>
 </section>
 
 
@@ -1803,40 +1405,7 @@ For example, in logic you can create claim "G", which is true if God exists: you
     </section>
 </article>
 
-<script>
-// FRACTAL HOLOGRAM ANIMATION
-const canvas = document.getElementById("fractalCanvas");
-const ctx = canvas.getContext("2d");
-
-function resizeCanvas() {
-    canvas.width = canvas.offsetWidth;
-    canvas.height = canvas.offsetHeight;
-}
-resizeCanvas();
-window.addEventListener("resize", resizeCanvas);
-
-let t = 0;
-function drawFractal() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    const w = canvas.width;
-    const h = canvas.height;
-
-    for (let i = 0; i < 120; i++) {
-        const x = w/2 + Math.sin(i*0.15 + t*0.01) * (i*3);
-        const y = h/2 + Math.cos(i*0.12 + t*0.013) * (i*3);
-
-        ctx.beginPath();
-        ctx.arc(x, y, 6 + Math.sin(t*0.02 + i)*3, 0, Math.PI*2);
-        ctx.fillStyle = `hsla(${(i*6 + t)%360}, 70%, 65%, 0.25)`;
-        ctx.fill();
-    }
-
-    t += 1.5;
-    requestAnimationFrame(drawFractal);
-}
-drawFractal();
-</script>
+<script src="Assets/scripts/site-script-15.js"></script>
 
 
 
@@ -2041,7 +1610,7 @@ drawFractal();
         </p>
       </header>
 
-      <div class="grim-grid" aria-label="Bulk Load: Book of the Dead 3 parts">
+      <div class="grim-grid" aria-label="Bulk Load: Book of the Dead 3 parts" role="group">
         <!-- Part 0 -->
         <section class="grim-part grim-part--p0">
           <header class="grim-part-header">
@@ -2162,62 +1731,7 @@ drawFractal();
     </div>
   </article>
 
-  <script>
-    // Subtle parallax / “living” motion on hover & pointer move
-    (function () {
-      const section = document.getElementById("bulk-load-botd3");
-      if (!section) return;
-
-      const parts = Array.from(section.querySelectorAll(".grim-part"));
-      const fractal = section.querySelector(".grim-fractal");
-
-      let pointerX = 0.5;
-      let pointerY = 0.5;
-
-      function updateTransforms() {
-        const centerX = pointerX - 0.5;
-        const centerY = pointerY - 0.5;
-
-        parts.forEach((card, index) => {
-          const depth = 6 + index * 2;
-          const rotateX = centerY * -depth;
-          const rotateY = centerX * depth;
-          const translate = centerY * -4;
-
-          card.style.transform =
-            "translateY(" + translate + "px) translateZ(12px) rotateX(" + rotateX + "deg) rotateY(" + rotateY + "deg)";
-        });
-
-        if (fractal) {
-          const fx = centerX * 10;
-          const fy = centerY * 10;
-          fractal.style.transform =
-            "translate3d(" + fx + "px," + fy + "px,0) scale(1.03)";
-        }
-      }
-
-      function handleMove(e) {
-        const rect = section.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width;
-        const y = (e.clientY - rect.top) / rect.height;
-        pointerX = Math.max(0, Math.min(1, x));
-        pointerY = Math.max(0, Math.min(1, y));
-        window.requestAnimationFrame(updateTransforms);
-      }
-
-      function resetTransforms() {
-        parts.forEach((card) => {
-          card.style.transform = "";
-        });
-        if (fractal) {
-          fractal.style.transform = "";
-        }
-      }
-
-      section.addEventListener("pointermove", handleMove);
-      section.addEventListener("pointerleave", resetTransforms);
-    })();
-  </script>
+  <script src="Assets/scripts/site-script-16.js"></script>
 </section>
 
 
@@ -2261,12 +1775,12 @@ drawFractal();
   <div class="tenet spirituality">
     <div class="tenet-title">Laegna Spirituality<br>Spireason</div>
     <div class="tenet-content">
-      Instead of logical convergence factor of evolution, pattern or established paradigm into higher-order systems such as consistency to more measurement, longer term sampling and larger group of samples, Spireason and Laegna Spirituality convert this to perceived scale: "Good" and "Bad" is the convergence scale, while "True" and "False" scale still shows whether it's materially and logically possible; those scales interact - the best things, definitely, are also possible, because if it consistently renders false, like false love, because of logical and material reasons: chains of such consequence cannot hold on spiritual scale. We measure "good" and "bad" in terms of logical correspondence - in science, we can only define "energy" or "vitality" here, which is positive if it's better for our equilibrum and sustainability in life, or negative if it's worse. Work and food, for example, are positive energies for life: vulcano explosion is energy in terms of physics, but we can not sustain life in it. It's a natural, wild energy but negative for nearby life. Scales of "good" and "bad" appear unbelievable to many scientists, who say rather the vulcanoe is an energy: we put all long-term matters under spirituality, because we got these <i>base models</i> even if we do not believe the gut feeling of every sensitive girl, trusting in conjunction of rationality and spirit - good, but not good illusion; bad, but not bad delusion. Versus the logical convergence we use in rational ponegation: which can be confirmed; spiponegation uses good and bad: rather hidden, unmeasureable terms, but bound to bring the final miracle - if this is the final benefit term, it's convergence factor, success of random samples of this kind, is very high; fake seems to win the game of logic, but it cannot be the actual factor - then it cannot always do what it can. Still, good and bad energies already appear in spa- and proponegation, scientific matters, when convergence differs from initial terms, and introduces new advantage, so initially correct term would look being based on goal; while the logical truth is based on cause: good, resolves to reason; reason is about true consequence - but it can change original terms, becoming causative result of evolution, energy which is good and bad, not just present or not present. We sharply bring all this terms of logic into field of spirituality, because otherwise we make end deduction that life, it's spirit, good and bad, victories and losses do not exist: then, the biggest satisfaction of vital energy was the big bang itself, and not much has happened later; spiritually: the material miracle, spiritually expected, happened that life was born; miracle is the consequence, where through evolution or other long-framed formulaes and processes or already evolved ones, make the reason and long-term gain present and visible in matter, which is usually here and now, blind to consequence; miracles are pro-life events which appear against dead matter, and human is a living miracle. We start from these nearly scientific terms, while this can be deep view of life, metaphor way to express it - but consider how materialist could fake you in terms.
+      Instead of logical convergence factor of evolution, pattern or established paradigm into higher-order systems such as consistency to more measurement, longer term sampling and larger group of samples, Spireason and Laegna Spirituality convert this to perceived scale: "Good" and "Bad" is the convergence scale, while "True" and "False" scale still shows whether it's materially and logically possible; those scales interact - the best things, definitely, are also possible, because if it consistently renders false, like false love, because of logical and material reasons: chains of such consequence cannot hold on spiritual scale. We measure "good" and "bad" in terms of logical correspondence - in science, we can only define "energy" or "vitality" here, which is positive if it's better for our equilibrum and sustainability in life, or negative if it's worse. Work and food, for example, are positive energies for life: vulcano explosion is energy in terms of physics, but we can not sustain life in it. It's a natural, wild energy but negative for nearby life. Scales of "good" and "bad" appear unbelievable to many scientists, who say rather the vulcanoe is an energy: we put all long-term matters under spirituality, because we got these <em>base models</em> even if we do not believe the gut feeling of every sensitive girl, trusting in conjunction of rationality and spirit - good, but not good illusion; bad, but not bad delusion. Versus the logical convergence we use in rational ponegation: which can be confirmed; spiponegation uses good and bad: rather hidden, unmeasureable terms, but bound to bring the final miracle - if this is the final benefit term, it's convergence factor, success of random samples of this kind, is very high; fake seems to win the game of logic, but it cannot be the actual factor - then it cannot always do what it can. Still, good and bad energies already appear in spa- and proponegation, scientific matters, when convergence differs from initial terms, and introduces new advantage, so initially correct term would look being based on goal; while the logical truth is based on cause: good, resolves to reason; reason is about true consequence - but it can change original terms, becoming causative result of evolution, energy which is good and bad, not just present or not present. We sharply bring all this terms of logic into field of spirituality, because otherwise we make end deduction that life, it's spirit, good and bad, victories and losses do not exist: then, the biggest satisfaction of vital energy was the big bang itself, and not much has happened later; spiritually: the material miracle, spiritually expected, happened that life was born; miracle is the consequence, where through evolution or other long-framed formulaes and processes or already evolved ones, make the reason and long-term gain present and visible in matter, which is usually here and now, blind to consequence; miracles are pro-life events which appear against dead matter, and human is a living miracle. We start from these nearly scientific terms, while this can be deep view of life, metaphor way to express it - but consider how materialist could fake you in terms.
     </div>
   </div>
 
   <div class="tenet philosophy">
-    <div class="tenet-title">Laegna Philosophy<br>Laegna & Spireason</div>
+    <div class="tenet-title">Laegna Philosophy<br>Laegna &amp; Spireason</div>
     <div class="tenet-content">
       Philosophy is being in terms with uncertainty and small probabilities; philosophy finds terms in unknowns and uncertainties and seeks patterns of unfolding consciousness in areas, where science is not bound to give true and false. This can be source of misunderstanding and battles; in real analysis, you remove the unknown factors, find the factors which matter, and to resolve possibilities - show that your resulting ecosystem is plausible under different interpretations in frameworks close to measurable reality. We show this in physics: lightwave probabilities were replaced by consistent theory of <strong>patterns which still hold</strong>, showing that the probabilistic part is not the structure which carries on; in several areas of physics, scientists headed by Maxwell have replaced probabilistic views with remodulations, where the only remaining theory states only measurable facts in coordinate system, where probability is simply not present - it's the neutrality of the frame. Legs on ground views help different scientific, philosophical and spiritual groups matter at the same time, and they can find sure, shared terms for common grounds, helping them to carry much more verbal battles with much less damage, and more luxury of having each others to think differently in this open horizon.
     </div>
@@ -2302,7 +1816,7 @@ drawFractal();
       <div class="button-grid">
         <!-- Z: winter / big bang / material dimension -->
         <div>
-          <div class="circle-button meta" aria-label="Z axis, winter, material dimension">
+          <div class="circle-button meta" aria-label="Z axis, winter, material dimension" role="img">
             <div class="inner">1</div>
           </div>
           <div class="circle-label">Z · winter</div>
@@ -2311,7 +1825,7 @@ drawFractal();
 
         <!-- X: four seasons / mental dimension -->
         <div>
-          <div class="circle-button meta" aria-label="X axis, four seasons, mental dimension">
+          <div class="circle-button meta" aria-label="X axis, four seasons, mental dimension" role="img">
             <div class="inner">5</div>
           </div>
           <div class="circle-label">X · 4 seasons</div>
@@ -2320,7 +1834,7 @@ drawFractal();
 
         <!-- Y: summer / spiritual dimension -->
         <div>
-          <div class="circle-button meta" aria-label="Y axis, summer, spiritual dimension">
+          <div class="circle-button meta" aria-label="Y axis, summer, spiritual dimension" role="img">
             <div class="inner">9</div>
           </div>
           <div class="circle-label">Y · summer</div>
@@ -2348,7 +1862,7 @@ drawFractal();
       <div class="button-grid">
         <!-- Real I, O, A, E -->
         <div>
-          <div class="square-button" aria-label="Real I, code 1">
+          <div class="square-button" aria-label="Real I, code 1" role="img">
             I
             <span class="code">1</span>
           </div>
@@ -2356,7 +1870,7 @@ drawFractal();
         </div>
 
         <div>
-          <div class="square-button" aria-label="Real O, code 2">
+          <div class="square-button" aria-label="Real O, code 2" role="img">
             O
             <span class="code">2</span>
           </div>
@@ -2364,7 +1878,7 @@ drawFractal();
         </div>
 
         <div>
-          <div class="square-button" aria-label="Real A, code 3">
+          <div class="square-button" aria-label="Real A, code 3" role="img">
             A
             <span class="code">3</span>
           </div>
@@ -2372,7 +1886,7 @@ drawFractal();
         </div>
 
         <div>
-          <div class="square-button" aria-label="Real E, code 4">
+          <div class="square-button" aria-label="Real E, code 4" role="img">
             E
             <span class="code">4</span>
           </div>
@@ -2381,7 +1895,7 @@ drawFractal();
 
         <!-- Imaginary i, o, a, e -->
         <div>
-          <div class="square-button small" aria-label="Imaginary i, code 5">
+          <div class="square-button small" aria-label="Imaginary i, code 5" role="img">
             i
             <span class="code">5</span>
           </div>
@@ -2389,7 +1903,7 @@ drawFractal();
         </div>
 
         <div>
-          <div class="square-button small" aria-label="Imaginary o, code 6">
+          <div class="square-button small" aria-label="Imaginary o, code 6" role="img">
             o
             <span class="code">6</span>
           </div>
@@ -2397,7 +1911,7 @@ drawFractal();
         </div>
 
         <div>
-          <div class="square-button small" aria-label="Imaginary a, code 7">
+          <div class="square-button small" aria-label="Imaginary a, code 7" role="img">
             a
             <span class="code">7</span>
           </div>
@@ -2405,7 +1919,7 @@ drawFractal();
         </div>
 
         <div>
-          <div class="square-button small" aria-label="Imaginary e, code 8">
+          <div class="square-button small" aria-label="Imaginary e, code 8" role="img">
             e
             <span class="code">8</span>
           </div>
@@ -2446,26 +1960,26 @@ drawFractal();
     Capitals are real parts, small letters are imaginary parts.
   </p>
 
-  <div class="extreme-row" aria-label="Real band with extremes">
+  <div class="extreme-row" aria-label="Real band with extremes" role="group">
     <span class="extreme-label">Real band:</span>
-    <div class="square-button extreme-hell" aria-label="Hell U, real band">U<span class="code">0</span></div>
-    <div class="square-button" aria-label="Real I">I<span class="code">1</span></div>
-    <div class="square-button" aria-label="Real O">O<span class="code">2</span></div>
-    <div class="square-button" aria-label="Real A">A<span class="code">3</span></div>
-    <div class="square-button" aria-label="Real E">E<span class="code">4</span></div>
-<div class="square-button extreme-heaven" aria-label="Heaven ∩, real band">
+    <div class="square-button extreme-hell" aria-label="Hell U, real band" role="img">U<span class="code">0</span></div>
+    <div class="square-button" aria-label="Real I" role="img">I<span class="code">1</span></div>
+    <div class="square-button" aria-label="Real O" role="img">O<span class="code">2</span></div>
+    <div class="square-button" aria-label="Real A" role="img">A<span class="code">3</span></div>
+    <div class="square-button" aria-label="Real E" role="img">E<span class="code">4</span></div>
+<div class="square-button extreme-heaven" aria-label="Heaven ∩, real band" role="img">
   <span class="cap-arc">∩</span><span class="code">9</span>
 </div>
   </div>
 
-  <div class="extreme-row" aria-label="Imaginary band with extremes">
+  <div class="extreme-row" aria-label="Imaginary band with extremes" role="group">
     <span class="extreme-label">Imag band:</span>
-    <div class="square-button small extreme-hell" aria-label="Hell u, imag band">u</div>
-    <div class="square-button small" aria-label="Imaginary i">i<span class="code">5</span></div>
-    <div class="square-button small" aria-label="Imaginary o">o<span class="code">6</span></div>
-    <div class="square-button small" aria-label="Imaginary a">a<span class="code">7</span></div>
-    <div class="square-button small" aria-label="Imaginary e">e<span class="code">8</span></div>
-    <div class="square-button small extreme-heaven" aria-label="Heaven ∩, imag band">∩</div>
+    <div class="square-button small extreme-hell" aria-label="Hell u, imag band" role="img">u</div>
+    <div class="square-button small" aria-label="Imaginary i" role="img">i<span class="code">5</span></div>
+    <div class="square-button small" aria-label="Imaginary o" role="img">o<span class="code">6</span></div>
+    <div class="square-button small" aria-label="Imaginary a" role="img">a<span class="code">7</span></div>
+    <div class="square-button small" aria-label="Imaginary e" role="img">e<span class="code">8</span></div>
+    <div class="square-button small extreme-heaven" aria-label="Heaven ∩, imag band" role="img">∩</div>
   </div>
 
   <h3>Bottom-up / yang: Z, X, Y as U, Laegna group, and ∩</h3>
@@ -2475,7 +1989,7 @@ drawFractal();
     through its own center.
   </p>
 
-  <div class="zxy-line" aria-label="Z X Y higher-octave line">
+  <div class="zxy-line" aria-label="Z X Y higher-octave line" role="group">
     <span>Z ≡</span>
     <span class="zxy-symbol" title="Z is U">U</span>
 
@@ -2503,7 +2017,7 @@ drawFractal();
     On the lower octave, z, x, y are seen as projection <strong>inside</strong> the finite space, not involving zeroes and infinities - boundaries/extremes.
   </p>
 
-  <div class="zxy-line" aria-label="z x y higher-octave line">
+  <div class="zxy-line" aria-label="z x y higher-octave line" role="group">
     <span>z ≡</span>
     <span class="zxy-symbol" title="z is I">I</span>
 
@@ -2558,7 +2072,7 @@ drawFractal();
     unit maps relations up and down symmetrically.
   </p>
 
-  <div class="math-block" aria-label="Quadratic horizon expression">
+  <div class="math-block" aria-label="Quadratic horizon expression" role="math">
     <!-- purely HTML + UTF-8, no LaTeX -->
     Inner Laegna core:<br>
     I² + O² + A² + E² = 1<br><br>
@@ -2723,7 +2237,7 @@ drawFractal();
     
     
     
-    <blockquote class="foundationalquote">Laegna Theorem: for any exponometer number, with any level of constant (<b>I</b>), logarithmic (<b>O</b>), linear (<b>A</b>), exponent (<b>E</b>), or any other factor, such as complex number (which introduces <b>activation</b> - number system contains non-linearity through phased complex), one can count them linearly using natural number, given Z and Y are present: where X contains your real number, Z contains sub-zero numbers, ones you count linearly but add to X only if reaching the <b>phase</b>, a constant linear multiplier; Y phases the whole system upwards every time the whole number system R is couted through once.</blockquote>
+    <blockquote class="foundationalquote">Laegna Theorem: for any exponometer number, with any level of constant (<strong>I</strong>), logarithmic (<strong>O</strong>), linear (<strong>A</strong>), exponent (<strong>E</strong>), or any other factor, such as complex number (which introduces <strong>activation</strong> - number system contains non-linearity through phased complex), one can count them linearly using natural number, given Z and Y are present: where X contains your real number, Z contains sub-zero numbers, ones you count linearly but add to X only if reaching the <strong>phase</strong>, a constant linear multiplier; Y phases the whole system upwards every time the whole number system R is couted through once.</blockquote>
     
     
 
@@ -3400,152 +2914,7 @@ Z = 1
 
   <svg class="spireason-cube-svg" id="spireasonCube"></svg>
 
-  <script>
-    (function() {
-      const svgNS = "http://www.w3.org/2000/svg";
-      const svg = document.getElementById("spireasonCube");
-
-      const svgWidth = svg.clientWidth;
-      const svgHeight = svg.clientHeight;
-
-      svg.setAttribute("viewBox", `0 0 ${svgWidth} ${svgHeight}`);
-
-      const cubeSize = Math.min(svgWidth, svgHeight) * 0.4;
-      const origin = {
-        x: svgWidth / 2 - cubeSize / 2 - 40,  // shift left
-        y: svgHeight / 2 + cubeSize / 2 + 25
-      };
-      const axes = {
-        X: {x: cubeSize, y: 0},
-        Y: {x: 0, y: -cubeSize},
-        Z: {x: cubeSize/2, y: -cubeSize/2}
-      };
-
-      const vertices = [
-        "OOO","OOA","OAO","OAA","AOO","AOA","AAO","AAA"
-      ];
-
-      function getVertexPos(coord) {
-        let x = origin.x;
-        let y = origin.y;
-        if(coord[1]==='A') x += axes.X.x;
-        if(coord[2]==='A') y += axes.Y.y;
-        if(coord[0]==='A') { x += axes.Z.x; y += axes.Z.y; }
-        return {x,y};
-      }
-
-      function hammingEdges(vs){
-        const edges = [];
-        for(let i=0;i<vs.length;i++){
-          for(let j=i+1;j<vs.length;j++){
-            let diff=0;
-            for(let k=0;k<3;k++){ if(vs[i][k]!==vs[j][k]) diff++; }
-            if(diff===1) edges.push([i,j]);
-          }
-        }
-        return edges;
-      }
-
-      const edges = hammingEdges(vertices);
-      edges.forEach(([i,j])=>{
-        const v1 = getVertexPos(vertices[i]);
-        const v2 = getVertexPos(vertices[j]);
-        const line = document.createElementNS(svgNS,"line");
-        line.setAttribute("x1",v1.x);
-        line.setAttribute("y1",v1.y);
-        line.setAttribute("x2",v2.x);
-        line.setAttribute("y2",v2.y);
-        line.setAttribute("class","spireason-edge");
-        svg.appendChild(line);
-      });
-
-      vertices.forEach(coord=>{
-        const pos = getVertexPos(coord);
-        const g = document.createElementNS(svgNS,"g");
-        g.setAttribute("class","spireason-vertex");
-
-        // Original circle colors
-        let circleColor;
-        if(coord[0]==='A') circleColor="#3cb371"; // Z=Science
-        else if(coord[1]==='A') circleColor="#a67c52"; // X=Mundane
-        else if(coord[2]==='A') circleColor="#ffd700"; // Y=Paradise
-        else circleColor="#6e5849"; // OOO
-
-        const circle = document.createElementNS(svgNS,"circle");
-        circle.setAttribute("cx", pos.x);
-        circle.setAttribute("cy", pos.y);
-        circle.setAttribute("r", 10);
-        circle.setAttribute("fill", circleColor);
-        g.appendChild(circle);
-
-        // Letters with background boxes
-        coord.split("").forEach((letter,i)=>{
-          const spacing = 15; // more space between letters
-          const x = pos.x + (i-1)*spacing;
-          const y = pos.y + 15; // below circle
-
-          // background rectangle
-          const rect = document.createElementNS(svgNS,"rect");
-          rect.setAttribute("x", x - 7); // padding
-          rect.setAttribute("y", y - 1);
-          rect.setAttribute("width", 14);
-          rect.setAttribute("height", 18);
-          rect.setAttribute("fill", letter==='A' ? "#0000ff" : "#ffff00"); // A=blue, O=yellow
-          g.appendChild(rect);
-
-          // letter text
-          const letterElem = document.createElementNS(svgNS,"text");
-          letterElem.setAttribute("x", x);
-          letterElem.setAttribute("y", y);
-          letterElem.setAttribute("class","spireason-letter");
-          letterElem.setAttribute("fill", letter==='A' ? "#ff2400" : "#006400");
-          letterElem.textContent = letter;
-          g.appendChild(letterElem);
-          
-          // --- ZXY second row ---
-          const axesLetters = ["Z","X","Y"];
-          const axisLetter = axesLetters[i];
-          
-          const lowerY = y + 18; // position below first row
-          
-          // background rectangle
-          const rect2 = document.createElementNS(svgNS,"rect");
-          rect2.setAttribute("x", x - 7);
-          rect2.setAttribute("y", lowerY - 1);
-          rect2.setAttribute("width", 14);
-          rect2.setAttribute("height", 18);
-          
-          // A -> capital white on black
-          // O -> lowercase black on white
-          if(letter === 'A'){
-            rect2.setAttribute("fill", "#000000");
-          }else{
-            rect2.setAttribute("fill", "#ffffff");
-          }
-          
-          g.appendChild(rect2);
-          
-          // text element
-          const axisElem = document.createElementNS(svgNS,"text");
-          axisElem.setAttribute("x", x);
-          axisElem.setAttribute("y", lowerY);
-          axisElem.setAttribute("class","spireason-letter");
-          
-          if(letter === 'A'){
-            axisElem.setAttribute("fill", "#ffffff");
-            axisElem.textContent = axisLetter; // uppercase
-          }else{
-            axisElem.setAttribute("fill", "#000000");
-            axisElem.textContent = axisLetter.toLowerCase(); // lowercase
-          }
-
-g.appendChild(axisElem);
-        });
-
-        svg.appendChild(g);
-      });
-    })();
-  </script>
+  <script src="Assets/scripts/site-script-17.js"></script>
 </article>
 
 
@@ -3553,7 +2922,7 @@ g.appendChild(axisElem);
 
 <a class="center-scroll-button" href="#sheep">
   ▼▼
-  <div class="symbol">🧰</div>
+  <span class="symbol" style="display:block">🧰</span>
 </a>
 
 
@@ -3568,51 +2937,7 @@ g.appendChild(axisElem);
 
   
 
-  <script>
-    (function(){
-      const svgNS = "http://www.w3.org/2000/svg";
-      const svg = document.getElementById("spireasonFractal");
-
-      const width = svg.clientWidth;
-      const height = svg.clientHeight;
-      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-
-      const colors = ["#ff2400","#3cb371","#a67c52","#ffd700"]; // hell, science, mundane, paradise
-
-      // Fractal-like pattern: recursive triangles
-      function drawFractal(x, y, size, depth){
-        if(depth === 0) return;
-        const color = colors[Math.floor(Math.random()*colors.length)];
-        const points = [
-          [x, y],
-          [x + size/2, y + size],
-          [x - size/2, y + size]
-        ];
-        const poly = document.createElementNS(svgNS,"polygon");
-        poly.setAttribute("points", points.map(p=>p.join(",")).join(" "));
-        poly.setAttribute("fill", color);
-        poly.setAttribute("fill-opacity", 0.4);
-        svg.appendChild(poly);
-
-        drawFractal(x, y + size/2, size/2, depth-1);
-        drawFractal(x + size/4, y + size/2, size/2, depth-1);
-        drawFractal(x - size/4, y + size/2, size/2, depth-1);
-      }
-
-      drawFractal(width/2, 50, width/4, 5);
-
-      // Additional swirling circles for hologram effect
-      for(let i=0;i<15;i++){
-        const circle = document.createElementNS(svgNS,"circle");
-        circle.setAttribute("cx", Math.random()*width);
-        circle.setAttribute("cy", Math.random()*height);
-        circle.setAttribute("r", 10 + Math.random()*30);
-        circle.setAttribute("fill", colors[Math.floor(Math.random()*colors.length)]);
-        circle.setAttribute("fill-opacity", 0.1 + Math.random()*0.2);
-        svg.appendChild(circle);
-      }
-    })();
-  </script>
+  <script src="Assets/scripts/site-script-18.js"></script>
 </article>
     
     
@@ -3637,18 +2962,18 @@ g.appendChild(axisElem);
     <div class="laegna-dual">
         <!-- Capitals -->
         <table class="laegna-mini-table">
-            <tr>
+            <tbody><tr>
                 <td class="o-evening">O</td>
                 <td class="a-day">A</td>
-            </tr>
+            </tr></tbody>
         </table>
 
         <!-- Small letters -->
         <table class="laegna-mini-table">
-            <tr>
+            <tbody><tr>
                 <td class="o-evening">o</td>
                 <td class="a-day">a</td>
-            </tr>
+            </tr></tbody>
         </table>
     </div>
 
@@ -3801,38 +3126,38 @@ g.appendChild(axisElem);
         <div style="width:48%;">
             <!-- Linear IOAE -->
             <table class="laegna-mini-table">
-                <tr>
+                <tbody><tr>
                     <td class="i-winter">I</td>
                     <td class="o-evening">O</td>
                     <td class="a-day">A</td>
                     <td class="e-summer">E</td>
-                </tr>
+                </tr></tbody>
             </table>
             <div class="laegna-label">Infinite states line: I O A E</div>
 
             <!-- 2×2 AE / IO -->
             <table class="laegna-mini-table" style="margin-top:0.7rem;">
-                <tr>
+                <tbody><tr>
                     <td class="a-day">A</td>
                     <td class="e-summer">E</td>
                 </tr>
                 <tr>
                     <td class="i-winter">I</td>
                     <td class="o-evening">O</td>
-                </tr>
+                </tr></tbody>
             </table>
             <div class="laegna-label">Seasonal / logecs square</div>
 
             <!-- ST / MN equivalence -->
             <table class="laegna-mini-table" style="margin-top:0.7rem;">
-                <tr>
+                <tbody><tr>
                     <td class="stmn-eq">S</td>
                     <td class="stmn-eq">T</td>
                 </tr>
                 <tr>
                     <td class="stmn-eq">M</td>
                     <td class="stmn-eq">N</td>
-                </tr>
+                </tr></tbody>
             </table>
             <div class="laegna-label">Equivalence table S T / M N</div>
         </div>
@@ -3841,38 +3166,38 @@ g.appendChild(axisElem);
         <div style="width:48%;">
             <!-- Linear ioae -->
             <table class="laegna-mini-table">
-                <tr>
+                <tbody><tr>
                     <td class="i-winter">i</td>
                     <td class="o-evening">o</td>
                     <td class="a-day">a</td>
                     <td class="e-summer">e</td>
-                </tr>
+                </tr></tbody>
             </table>
             <div class="laegna-label">Local states line: i o a e</div>
 
             <!-- 2×2 ae / io -->
             <table class="laegna-mini-table" style="margin-top:0.7rem;">
-                <tr>
+                <tbody><tr>
                     <td class="a-day">a</td>
                     <td class="e-summer">e</td>
                 </tr>
                 <tr>
                     <td class="i-winter">i</td>
                     <td class="o-evening">o</td>
-                </tr>
+                </tr></tbody>
             </table>
             <div class="laegna-label">Local seasonal / logecs square</div>
 
             <!-- st / mn equivalence -->
             <table class="laegna-mini-table" style="margin-top:0.7rem;">
-                <tr>
+                <tbody><tr>
                     <td class="stmn-eq">s</td>
                     <td class="stmn-eq">t</td>
                 </tr>
                 <tr>
                     <td class="stmn-eq">m</td>
                     <td class="stmn-eq">n</td>
-                </tr>
+                </tr></tbody>
             </table>
             <div class="laegna-label">Local equivalence table s t / m n</div>
         </div>
@@ -3891,13 +3216,13 @@ g.appendChild(axisElem);
 
 
 
-<div class="laegna-title">Laegna Letter Matrix — Capitals & Small Letters</div>
+<div class="laegna-title">Laegna Letter Matrix — Capitals &amp; Small Letters</div>
 
 <div class="laegna-table-wrapper">
 
     <!-- LEFT TABLE — CAPITALS -->
     <table class="laegna-table">
-        <tr>
+        <tbody><tr>
             <td class="chakra-indigo">G</td>
             <td class="chakra-blue">F</td>
             <td class="highlight-col chakra-green">E</td>
@@ -3930,12 +3255,12 @@ g.appendChild(axisElem);
             <td class="chakra-blue">L</td>
             <td class="chakra-indigo">M</td>
             <td class="infinity-col chakra-yellow">N</td>
-        </tr>
+        </tr></tbody>
     </table>
 
     <!-- RIGHT TABLE — SMALL LETTERS -->
     <table class="laegna-table">
-        <tr>
+        <tbody><tr>
             <td class="chakra-indigo">g</td>
             <td class="chakra-blue">f</td>
             <td class="highlight-col chakra-green">e</td>
@@ -3968,7 +3293,7 @@ g.appendChild(axisElem);
             <td class="chakra-blue">l</td>
             <td class="chakra-indigo">m</td>
             <td class="infinity-col chakra-yellow">n</td>
-        </tr>
+        </tr></tbody>
     </table>
 
 </div>
@@ -3986,9 +3311,9 @@ function scrollToCenter(id) {
 }
 </script>
 
-<button class="center-scroll-button" onclick="scrollToCenter('dimensions')">
+<button type="button" class="center-scroll-button" onclick="scrollToCenter('dimensions')">
   ▲▲
-  <div class="symbol">🛶</div>
+  <span class="symbol" style="display:block">🛶</span>
 </button>
 
 
@@ -4038,8 +3363,8 @@ function scrollToCenter(id) {
       <div class="counter-col">
           <a href="https://spireason.neocities.org/Playground/SheepCounter1/sheepiotae.html" target="_blank">
             <span title="counting sheep">🐑</span>
-            <b>Laegna Sheep Counter</b>
-          </a> ❶ – <b>Logecs</b> ordinary math
+            <strong>Laegna Sheep Counter</strong>
+          </a> ❶ – <strong>Logecs</strong> ordinary math
     
         <div class="counter-description">
           A playful way to explore Laegna Numbers through simple counting.  
@@ -4049,11 +3374,11 @@ function scrollToCenter(id) {
     
       <!-- RIGHT COLUMN — LOGECS -->
       <div class="counter-col">
-        <big>
+        <span class="legacy-large">
           <a href="https://spireason.neocities.org/Playground/SheepCounter1/sheepiotae1.html" target="_blank">
-            🐑🐑 <b>Laegna Logecs Counter</b>
-          </a> ❷ – <b>Logecs</b> logic
-        </big>
+            🐑🐑 <strong>Laegna Logecs Counter</strong>
+          </a> ❷ – <strong>Logecs</strong> logic
+        </span>
     
         <div class="counter-description">
           A companion counter exploring logical structures of Laegna systems.  
@@ -4117,12 +3442,12 @@ function scrollToCenter(id) {
     
       <!-- LEFT COLUMN — MATH -->
       <div class="counter-col">
-        <big>
+        <span class="legacy-large">
           <a href="https://spireason.neocities.org/Playground/InferenceCounter/PlaceholderResearchitem/" target="_blank">
             <span title="counting sheep">🐑</span>
-            <b>Laegna Sheep Counter</b>
-          </a> ❸ – <b>Mathematecs</b> higher math
-        </big>
+            <strong>Laegna Sheep Counter</strong>
+          </a> ❸ – <strong>Mathematecs</strong> higher math
+        </span>
 
         <div class="counter-description">
           Current video is conceptual placeholder, which demonstrates all involved math, physics, linearized correlations of that complex theme. To understand, read <a href="https://spireason.neocities.org/Playground/InferenceCounter/PlaceholderResearchitem/manual.html">📜 the manual</a>.
@@ -4133,10 +3458,10 @@ function scrollToCenter(id) {
           of this, floating point rather continuous calculation.
         </div>
         
-        This number system imposes <a href="https://spireason.neocities.org/Playground/InferenceCounter/Trailer/tailandbones">⟣ <b>Waveweaver Tails and Bones</b></a> or
+        This number system imposes <a href="https://spireason.neocities.org/Playground/InferenceCounter/Trailer/tailandbones">⟣ <strong>Waveweaver Tails and Bones</strong></a> or
         grid also visible in <a href="https://spireason.neocities.org/Playground/InferenceCounter/dragontail.html">⟢
-    <b>dragontail visualization</b></a> you see ideal lightwaves in octave symmetrix; they collapse to chaos in any other symmetric
-      <a href="https://spireason.neocities.org/Playground/InferenceCounter/angryspacebirdsbirdswwrap.html">▧ <b>Angry birds wrap the coordinates</b></a> if light is 
+    <strong>dragontail visualization</strong></a> you see ideal lightwaves in octave symmetrix; they collapse to chaos in any other symmetric
+      <a href="https://spireason.neocities.org/Playground/InferenceCounter/angryspacebirdsbirdswwrap.html">▧ <strong>Angry birds wrap the coordinates</strong></a> if light is
       Pythagorean harmonics: Octave, he reasons, is measured by being the simplest fraction of octave,
       and in fact it's binary. That light maps differently in different frequential precisions or
       digit mappings is not a loss of precision or wrong calculus, but light really *is* different from those angles of scale.
@@ -4149,11 +3474,11 @@ function scrollToCenter(id) {
     
       <!-- RIGHT COLUMN — LOGECS -->
       <div class="counter-col">
-        <big>
+        <span class="legacy-large">
           <a href="https://spireason.neocities.org/Playground/OctaveCounter/">
-            🐑🐑 <b>Laegna Octave Counter</b>
-          </a> ❶❶ – <b>Hilbert</b> counting spaces
-        </big>
+            🐑🐑 <strong>Laegna Octave Counter</strong>
+          </a> ❶❶ – <strong>Hilbert</strong> counting spaces
+        </span>
         
         <div>This is early, almost replacement utility for octave counter. It has <a href="https://spireason.neocities.org/Playground/OctaveCounter/decoder.html">strict</a> and <a href="https://spireason.neocities.org/Playground/OctaveCounter/manual.html">formal</a> manual, as well as <a href="https://spireason.neocities.org/Playground/OctaveCounter/spirit.html">spiritual</a> format.</div>
         <a href="https://spireason.neocities.org/Playground/OctaveCounter/decoder.py">Code</a> and tiny 
@@ -4264,7 +3589,7 @@ function scrollToCenter(id) {
 
   <div class="sc5db-links">
     <div class="sc5db-link-group">
-      <span class="sc5db-link-title">Essential Database Utilities & Generator</span>
+      <span class="sc5db-link-title">Essential Database Utilities &amp; Generator</span>
       <a href="https://github.com/tambetvali/LaeLane/tree/main/LaneDatums/LaneCounterSC5" target="_blank" rel="noopener">
         LaneCounterSC5 tools
       </a>
@@ -4278,7 +3603,7 @@ function scrollToCenter(id) {
     </div>
 
     <div class="sc5db-link-group">
-      <span class="sc5db-link-title">Documentation & Implementation (CC4.0)</span>
+      <span class="sc5db-link-title">Documentation &amp; Implementation (CC4.0)</span>
       <a href="https://github.com/tambetvali/LaeLane/tree/main" target="_blank" rel="noopener">
         LaeLane main repository
       </a>
@@ -5067,10 +4392,10 @@ touching end infinitesimals do not overlap, but are in full side contact: so ind
       ✦ Foundational Texts
     </h2>
     
-    <blockquote class="foundationalquote">Theorem of Spireason: Buddha gave Dukkha as a first principle; what many positivist Buddhist forgets - we show in human activity, natural law and mathematics, that your opportunities and hopes are exactly half wrong - this is an optimization for processing them. We introduce Dukkha into non-binary logecs Truth: number, inherently, has a special grade by which it can contemplate on it's own evolution, terms of bias and been wrong in past; we use Gödel's incompleteness in place of <b>Mathematical Dukkha</b>: any infinity can be solved in terms of larger infinity; by Hilbert's spaces, it's terms of larger infinity become necessarily wrong - we <i>remain</i> shifting paradigms and talking about past, as if it was fundamentally biased. For this, we forgive to the past an look at it's inherent math and structure, using the power of modern model science. It contains theory of essence, the one human coped even in these different times, resolving the fundamental many of us would never see here and now - the tackles and consplectives of primitive people.</blockquote>
+    <blockquote class="foundationalquote">Theorem of Spireason: Buddha gave Dukkha as a first principle; what many positivist Buddhist forgets - we show in human activity, natural law and mathematics, that your opportunities and hopes are exactly half wrong - this is an optimization for processing them. We introduce Dukkha into non-binary logecs Truth: number, inherently, has a special grade by which it can contemplate on it's own evolution, terms of bias and been wrong in past; we use Gödel's incompleteness in place of <strong>Mathematical Dukkha</strong>: any infinity can be solved in terms of larger infinity; by Hilbert's spaces, it's terms of larger infinity become necessarily wrong - we <em>remain</em> shifting paradigms and talking about past, as if it was fundamentally biased. For this, we forgive to the past an look at it's inherent math and structure, using the power of modern model science. It contains theory of essence, the one human coped even in these different times, resolving the fundamental many of us would never see here and now - the tackles and consplectives of primitive people.</blockquote>
     
     <blockquote style="border:3px solid #4a148c; border-radius:12px; background:linear-gradient(135deg,#fafafa,#f0f0f5); padding:14px; margin:20px 0; text-align:center; box-shadow:0 2px 6px rgba(0,0,0,0.15);">
-      <big>
+      <span class="legacy-large">
         <a href="https://materialmagic.floot.app/" 
            style="text-decoration:none; font-family:'Georgia',serif; font-size:1.2em; font-weight:bold; color:#2c3e50;" data-icon="🌌" data-title="Introduction to first chapter of PDF documents" data-intro="This is the simple presentation of Laegna and Spireason low complexity PDFs" data-bullets="Get some desire,Prepare your conceptual mind for first document collection" onmouseover="showPDFInfo(this, event)" onfocus="showPDFInfo(this, event)" onmouseout="hidePDFInfo()" onblur="hidePDFInfo()">
            <span style="font-family:Segoe UI Emoji; font-size:1.4em;" title="sparkling star">🌌</span> 
@@ -5078,7 +4403,7 @@ touching end infinitesimals do not overlap, but are in full side contact: so ind
         </a>
         
         <a href="https://coreweave-cosmos.lovable.app/" target="_blank">The Unified Spectrum</a>
-      </big>
+      </span>
       <br>
       <span style="font-family:'Palatino Linotype',serif; font-size:1em; color:#333;">
         This document sets the stage: a sweeping overview of the vision, the duality of <span><span style="color:#77c9ff;font-family:Consolas,'SF Mono','Roboto Mono',monospace;font-weight:300;font-style:italic;letter-spacing:0.08em;text-transform:uppercase;display:inline-block;transform:scaleY(1.12);">Spireason</span> (<span style="color:#9fd9ff;font-family:Consolas,'SF Mono','Roboto Mono',monospace;font-weight:300;font-style:italic;letter-spacing:0.06em;"><span style="margin-right:0.2em;">✨</span>spirituality / <span style="margin-right:0.2em;">⚖</span>ethics</span>) and <span style="color:#ff6a3a;font-family:Georgia,Garamond,'Palatino Linotype','Times New Roman',serif;font-weight:500;letter-spacing:0.03em;font-style:oblique;word-spacing:0.15em;">Laegna</span> (<span style="color:#ff8b4f;font-family:Georgia,Garamond,'Palatino Linotype','Times New Roman',serif;font-weight:500;font-style:oblique;letter-spacing:0.04em;"><span style="margin-right:0.2em;">🔬</span>science / <span style="margin-right:0.2em;">📚</span>philosophy</span>)</span>, and how the texts interweave to form a living library of thought. <small>From basic axioms, we meet different forms of religion and it's antithesis combined into fusion of force between yang and yin - the Tao of sceptical belief and practical spirit in return to spiritual practices.</small>
@@ -5129,24 +4454,7 @@ touching end infinitesimals do not overlap, but are in full side contact: so ind
   </div>
 </div>
 
-<script>
-  (function () {
-    const links = document.querySelectorAll('.flavor-link');
-    const subtitle = document.querySelector('.infinity-flavors-subtitle');
-
-    function activate(link) {
-      links.forEach(l => l.classList.remove('active'));
-      link.classList.add('active');
-      subtitle.textContent =
-        'Selected flavor: ' + link.getAttribute('data-flavor') + '.';
-    }
-
-    links.forEach((link, i) => {
-      link.addEventListener('click', () => activate(link));
-      if (i === 0) activate(link);  // default active
-    });
-  })();
-</script>
+<script src="Assets/scripts/site-script-20.js"></script>
 
     
     
@@ -5168,31 +4476,31 @@ touching end infinitesimals do not overlap, but are in full side contact: so ind
     <!-- ====== YOUR EXISTING INFINITY CONTENT STARTS HERE ====== -->
 
     
-      <blockquote><big><a href="Simply about Infinities.pdf"><span style="font-family:Segoe UI Emoji;" title="infinity">♾️ </span><b>Simply about Infinities</b></a></big>
+      <blockquote><span class="legacy-large"><a href="Simply about Infinities.pdf"><span style="font-family:Segoe UI Emoji;" title="infinity">♾️ </span><strong>Simply about Infinities</strong></a></span>
       <a href="https://spireason.neocities.org/AddOns/simplyaboutinfinities.html" class="spiaddon" target="_blank"><span class="addon-icon tag">🏷️</span>See Also</a><br>
       This should be a simple text in simple language about the infinities in material, spiritual and mental world.
       <br>
       Here you can intuitively dive into infinities with examples and geometries; at <a href="https://laegna.notaku.site/#1ac75bfc1154809b8037da3fbfaaf000">📚📘 Laegna Manual</a> you dive into the 5 theorems and 3 repeated geometric patterns; of you can dig <a href="https://github.com/tambetvali/LaeSpiEssentialTheorems/tree/main/LaegnaTheorems/InfinityAndZero">📙📄 Science Study</a> in what I call infinities overcoming the Limits and NaNs (unspecified amounts and scales).</blockquote>
       
-      <blockquote><big><a href="https://github.com/tambetvali/SimplyAboutInfinities/blob/main/SimplyAboutInfinities/Second%20Attempt.md"><span style="font-family:Segoe UI Emoji;" title="infinity">➿️ </span><b>Simply about Infinities 2</b></a> —  Trivia</big><br>
+      <blockquote><span class="legacy-large"><a href="https://github.com/tambetvali/SimplyAboutInfinities/blob/main/SimplyAboutInfinities/Second%20Attempt.md"><span style="font-family:Segoe UI Emoji;" title="infinity">➿️ </span><strong>Simply about Infinities 2</strong></a> —  Trivia</span><br>
       Dive in as if you dive in, as in you dive in - because it's your second attempt.
       </blockquote>
       
-      <blockquote><big><a href="https://github.com/tambetvali/FuzzyLogecs/"><span style="font-family:Segoe UI Emoji;" title="infinity">🟪⧞️</span> <b>Infinities are Logecs</b></a> — <i>[fuzzy, but logical]</i></big><br>
+      <blockquote><span class="legacy-large"><a href="https://github.com/tambetvali/FuzzyLogecs/"><span style="font-family:Segoe UI Emoji;" title="infinity">🟪⧞️</span> <strong>Infinities are Logecs</strong></a> — <em>[fuzzy, but logical]</em></span><br>
       A concise introduction to how infinities behave inside Laegna and Logecs: not as huge quantities, but as repeating relations, octave flows, and structural patterns. This short text bridges intuitive infinity, symbolic logic, and the fuzzy‑resonant behavior described in FuzzyLogecs.
       </blockquote>
       
-      <blockquote><big>
-      <a href="https://5xflzsyae1.zite.so"><span style="font-family:Segoe UI Emoji;" title="infinity">️</span>⟲ <b>Physical infinities</b></a> — 
-      <a href="https://laegna-physics-and-spireason-red-star.reflex.run"><span style="font-family:Segoe UI Emoji;" title="infinity">️</span>⟴ <b>Physical infinities</b></a>
-      </big><br>
+      <blockquote><span class="legacy-large">
+      <a href="https://5xflzsyae1.zite.so"><span style="font-family:Segoe UI Emoji;" title="infinity">️</span>⟲ <strong>Physical infinities</strong></a> —
+      <a href="https://laegna-physics-and-spireason-red-star.reflex.run"><span style="font-family:Segoe UI Emoji;" title="infinity">️</span>⟴ <strong>Physical infinities</strong></a>
+      </span><br>
       To be real: today, it's to be physical, material and: measureable. It's a conquest of science: whether your idea is completely mental, or game-starter.      <br><br>
       And you can extend this physical view through proponential structures at <a href="https://908853af-7230-4485-99c9-3cb9305c4113-ctxwwn.sticklight.app/#proponential">📗📈 Proponential</a><br> and through its metaphoric‑physics companion at <a href="https://f8815078-e28a-4e3d-a8a3-8333511bc059-pyqhxi.sticklight.app/">📘🌀 Metaphoric Physics</a>
       </blockquote>
       
-      <blockquote><big><a href="https://laegna-spireason-simulation-model-red-panda.reflex.run/"><span style="font-family:Segoe UI Emoji;" title="Laegna Infinity Drive">🌈</span> <b>Laegna Infinity Drive</b></a></big>
+      <blockquote><span class="legacy-large"><a href="https://laegna-spireason-simulation-model-red-panda.reflex.run/"><span style="font-family:Segoe UI Emoji;" title="Laegna Infinity Drive">🌈</span> <strong>Laegna Infinity Drive</strong></a></span>
 <a href="https://github.com/tambetvali/LaeLane/blob/main/LaegnaLane/Lane.md" class="spiaddon" target="_blank"><span class="addon-icon tag">🏷️</span>Concept notes</a><br>
-<span style="border-radius:50%;background:#ccc;" title="cheat‑sheet bullet">◯</span> <a href="https://9u6asbm1ww.zite.so/"><span style="font-family:Segoe UI Emoji;" title="Laegna Infinity Drive">🚦</span> <b>Laegna Infinity Drive</b></a><small> — 3rd Cheat Sheet</blockquote></small><br><br>
+<span style="border-radius:50%;background:#ccc;" title="cheat‑sheet bullet">◯</span> <a href="https://9u6asbm1ww.zite.so/"><span style="font-family:Segoe UI Emoji;" title="Laegna Infinity Drive">🚦</span> <strong>Laegna Infinity Drive</strong></a><small> — 3rd Cheat Sheet</small></blockquote><br><br>
 
 
 
@@ -5300,10 +4608,10 @@ touching end infinitesimals do not overlap, but are in full side contact: so ind
           🌀
         </span>
       </p>
-      <blockquote><big><a href="Holy War.pdf"><span style="font-family:Segoe UI Emoji;" title="crossed swords">⚔️ </span><b>Holy War</b></a></big><br>
+      <blockquote><span class="legacy-large"><a href="Holy War.pdf"><span style="font-family:Segoe UI Emoji;" title="crossed swords">⚔️ </span><strong>Holy War</strong></a></span><br>
       This is a text about some effects of human life, which spiritual people need to fight (and how, my ideas).<br>
       This is how a Soul Viking is Spiritual Warrior if he becomes conceived in the Shadow Reflections others cast of them, rather than being hurt and feeling emotionally dead in constant realm of mental pressure: we cannot avoid the negative, but give it meaning rather than thinking our thoughts are obscured by Material Element, the Irrationality of Mind.</blockquote>
-      <blockquote><big><a href="Short Text about what I say about Positive and Negative.pdf"><span style="font-family:Segoe UI Emoji;" title="yin yang">☯️ </span><b>Short Text about what I say about Positive and Negative</b></a></big><br>
+      <blockquote><span class="legacy-large"><a href="Short Text about what I say about Positive and Negative.pdf"><span style="font-family:Segoe UI Emoji;" title="yin yang">☯️ </span><strong>Short Text about what I say about Positive and Negative</strong></a></span><br>
       This I first wrote to Reddit Spirituality, but they removed this with automatic filters; it's a very short introduction into what I have to say about Positive and Negative Thinking. So I moved it up in this list, to introductions - the texts, indeed, are going to repeat some points here.</blockquote>
       <!-- LARGE LEFT‑ALIGNED THREE‑SYMBOL FLOW: SPIRAL → RADIANCE → INFINITY -->
       <p style="margin:0.4em 0 1em 0; cursor: pointer;" onclick="location='#mainmenu'" id="sunrise">
@@ -5315,26 +4623,26 @@ touching end infinitesimals do not overlap, but are in full side contact: so ind
           🔆
         </span>
       </p>
-      <blockquote><big><a href="Principles of Material Magic.pdf"><span style="font-family:Segoe UI Emoji;" title="sparkles">✨ </span><b>Principles of Material Magic</b></a></big>
+      <blockquote><span class="legacy-large"><a href="Principles of Material Magic.pdf"><span style="font-family:Segoe UI Emoji;" title="sparkles">✨ </span><strong>Principles of Material Magic</strong></a></span>
         <a href="https://spireason.neocities.org/AddOns/principlesofmaterialmagic.html" class="spiaddon" target="_blank"><span class="addon-icon tag">🏷️</span>See Also</a><br>
         <br>
       which you can learn from idea that our material reaction is heavily based on our material body, and even any mental or health object relies inside: to rely on my seek for reliable primitives which should be simple and intuitively checkable, which aims for healthy body and mind of your person, society and quantum composition and idea that holistic means balanced <a href="https://github.com/tambetvali/SpiBody">⟁⧈⟁ learn this</a>, starting from <a href="https://laegna-spibody-path.lovable.app/">≋◉≋ this applet</a>: it balances the areas and slows down the training to approach holistic ability.</blockquote>
-      <blockquote><big><a href="Principles of Material Magic – short version.pdf"><span style="font-family:Segoe UI Emoji;" title="lotus">🌸 </span><b>Principles of Material Magic</a> — short version</b>.</big>
-        <br><a href="https://github.com/tambetvali/SpiZenTao/blob/main/README.md#law-of-magic-principles-of-material-magic-2"><span style="font-family:Segoe UI Emoji;" title="lotus">⟡⚛ </span><b>Principles of Material Magic</a> — Trivia</b>.</big>
+      <blockquote><span class="legacy-large"><a href="Principles of Material Magic – short version.pdf"><span style="font-family:Segoe UI Emoji;" title="lotus">🌸 </span><strong>Principles of Material Magic — short version</strong>.</a></span>
+              <br><span class="legacy-large"><a href="https://github.com/tambetvali/SpiZenTao/blob/main/README.md#law-of-magic-principles-of-material-magic-2"><span style="font-family:Segoe UI Emoji;" title="lotus">⟡⚛ </span><strong>Principles of Material Magic — Trivia</strong>.</a></span>
         <br>
       Every Buddhist principle you need for Material Awakening, in a few words. This should get you going on path, as you understand the underlying principles - it's helping you both if you don't get far, or if you are a beginner; but also an advanced practicioner or a person, who is materially enlightened, would use the same principles; like Buddhist path, it's the same from beginning to the enlightenment, so you can study this and surely enjoy some benefits and the benefit of not needing to change much as you advance.</blockquote>
-      <blockquote><big><a href="The Power of Negative Thinking.pdf"><span style="font-family:Segoe UI Emoji;" title="warning">⚠️ </span>The Power of Negative Thinking.</a></big></blockquote>
-      <blockquote><big><a href="The Law of Imperfection and Karma.pdf"><span style="font-family:Segoe UI Emoji;" title="balance scale">⚖️ </span>The Law of Imperfection and Karma.</a></big><br>
+      <blockquote><span class="legacy-large"><a href="The Power of Negative Thinking.pdf"><span style="font-family:Segoe UI Emoji;" title="warning">⚠️ </span>The Power of Negative Thinking.</a></span></blockquote>
+      <blockquote><span class="legacy-large"><a href="The Law of Imperfection and Karma.pdf"><span style="font-family:Segoe UI Emoji;" title="balance scale">⚖️ </span>The Law of Imperfection and Karma.</a></span><br>
       You can find the imperfection is basis of how we learn, basis of science, and basis of buddhist dukkha, christian satan, and many more decent theories: <a href="https://laegna.notaku.site/#1a675bfc1154805b9000f2ab0b484443">⌬ Theorems of Imperfections</a> is the Laegna Manual page to learn about imperfections and how we treat them with base logic, achieving life - we can create theorems about life's advanced conceptions if we utilize theorems of imperfection, dukkha, karma and generalized thermodynamics, and we achieve to SpiReason's spiritual science in <a href="https://laegna.notaku.site/#1a675bfc1154803b8a36d58d13abaa32">⟲ tautological</a>, ✧ intuitive (here) and <a href="https://github.com/tambetvali/LaeSpiEssentialTheorems/tree/main/SpireasonTheorems">⧉ theoretical way</a>.</blockquote>
-      <blockquote><big><a href="One Short Theory about Star Children.pdf"><span style="font-family:Segoe UI Emoji;" title="star">⭐ </span>One Short Theory about Star Children.</a></big><br>
+      <blockquote><span class="legacy-large"><a href="One Short Theory about Star Children.pdf"><span style="font-family:Segoe UI Emoji;" title="star">⭐ </span>One Short Theory about Star Children.</a></span><br>
       This states that perhaps life on different stars is open to unfolding schoedinger's probability field which even gets the past into our frequency, but where our Souls are from are different frequencies and their scaling-up fractal in universe; for example Pleyades and Andromeda has third-eye-chakra color, thus resonating and reflecting mostly such resonances of material and mental realms; this is the element which might appear in Universe on fractal basis and convey our Soul connection: we are this element at the Chrown chakra, while our legs might resonate to Earth, and it's up to unfolding reality whether any beings really appear on those resonances - this looks like government agency to hide the secret, but might be Nature itself unsure and demanding such fact until we unfold our reality into different resonances; Star Seeds state we end up in differently connected "Planets", but perhaps a neutral science just states it's the reality unfolding for each of us, whichever time treasure on our potential timelines is ours and the brightest, and who appear close with the bright resonance of who fade off into shades, centrally being in different resonance. In quantum travel, we might unfold our present time to create our future and past, in a never-ending cycle of uncertanty where time and space weave themselves together (read the Dune for Spaceworms conception).</blockquote>
-      <blockquote><big><a href="The Material Laws of Truth.pdf"><span style="font-family:Segoe UI Emoji;" title="scroll">📜 </span>The Material Laws of Truth.</a></big><br>
+      <blockquote><span class="legacy-large"><a href="The Material Laws of Truth.pdf"><span style="font-family:Segoe UI Emoji;" title="scroll">📜 </span>The Material Laws of Truth.</a></span><br>
       Find out that the mathematical structures up to metaphysics are constantly shaping and changing as we uncover them: even material realms are not free of their own consciousness of their possibility and choices, and the theorem of whole space and time is indeed constantly shaping and unfolding, containing itself as it's source and head destiny into a paradox of moebius self-referential, non-stable structure of dynamic recreation; we flow into our ever-growing best future, not just what has already unfold, and oracles are not static time-passangers but reactive ecosystems of possibilities, contemplations and reflections on time, space and matter; to find their paradox: you can have oracles inside a mathematical system, inside computer simulation, which really guarantee their future, but if the oracle contemplates on possibilities based on it's own outcome, you see metatime unfolding and transcending even infinities: there is no "real thing" altough simulated oracle is real if it's based on the real future calculations in reliable way, and has the same paradox of poetry - the meaning is void contemplation of changing forms, rather than single direction. Material truth has imperfection of estimation, time and theorem - each is yielding and breaking, putting us into dynamic reality of unknown adventures, hopefully with nice treasures in the end and some food in the middle, or good luck starting from beginning.</blockquote>
-      <blockquote><big><a href="Comparison of, mostly, Buddhism and Christianity.pdf"><span style="font-family:Segoe UI Emoji;" title="book">📖 </span>Comparison of, mostly, Buddhism and Christianity.</a></big></blockquote>
-      <blockquote><big><a href="Tuning into Material Reality.pdf"><span style="font-family:Segoe UI Emoji;" title="satellite antenna">📡 </span>Tuning into Material Reality.</a></big><br>
+      <blockquote><span class="legacy-large"><a href="Comparison of, mostly, Buddhism and Christianity.pdf"><span style="font-family:Segoe UI Emoji;" title="book">📖 </span>Comparison of, mostly, Buddhism and Christianity.</a></span></blockquote>
+      <blockquote><span class="legacy-large"><a href="Tuning into Material Reality.pdf"><span style="font-family:Segoe UI Emoji;" title="satellite antenna">📡 </span>Tuning into Material Reality.</a></span><br>
       Because "material" means real, not illusory; but "reality" means the best, the right thing.</blockquote>
-      <blockquote><big><a href="Yin and Yang in Meditation.pdf"><span style="font-family:Segoe UI Emoji;" title="yin yang">☯️ </span>Yin and Yang in Meditation.</a></big></blockquote>
-      <blockquote><big><a href="Healthy Conflict Psychology.pdf"><span style="font-family:Segoe UI Emoji;" title="speech balloon">💬 </span>Healthy Conflict Psychology.</a></big><br>
+      <blockquote><span class="legacy-large"><a href="Yin and Yang in Meditation.pdf"><span style="font-family:Segoe UI Emoji;" title="yin yang">☯️ </span>Yin and Yang in Meditation.</a></span></blockquote>
+      <blockquote><span class="legacy-large"><a href="Healthy Conflict Psychology.pdf"><span style="font-family:Segoe UI Emoji;" title="speech balloon">💬 </span>Healthy Conflict Psychology.</a></span><br>
       It was studied long time ago that conflicts are not bad.</blockquote>
 
 
@@ -5528,16 +4836,16 @@ touching end infinitesimals do not overlap, but are in full side contact: so ind
       ⟲ Continuing Studies
     </h2>
     
-    <blockquote class="foundationalheaderquote">Laegna Theorem: advanced Laegna, between the lines and beyond the sentences, wants to tell you: octave math is phase of differential (- octaves), zero - zero of plus and minus octaves nearly differ, differential and integral meet at zero, and plus octaves - integrals. We cannot show this for real number, but use classic octave math of multiplying by two, then multiplying the result by two, etc, finally surmounting and transcending where plus and multiplication meet frequentially: in base 4 numbers; they meet in base 2, and become transcend in base 4: it could be 2 base 2 digits, or 1 digit, which has spatial and temporal dimensions both 2; in this we can divide it to real and imaginary octave. For exponometer numbers, or ones where a number has acceleration factor - can be expressed by complex number in various ways, where I teach you beginners the simplest ones I have: really worked to reduce the load. And you will implement, discover and invent the ones I don't yet know, for example by workload! Well here is the <b>Laegna Theorem</b> given: <blockquote class="foundationalquote">Octaves are magic number by which, in Laegna Number System structure, octave math and music waveactivities, hilber's space necessities and theorems, but especially - light inference which has properties of Hilber's infinite dimensionality and as it's smoothly transcended; this means octave shift by subdigits; it simplifies space geometries, which are compressed by doing space operations linearly shifting and affining the octave linear fragments; for example linearly scaling octave 0-1 into 0-.1, ten times smaller, and using fourier operations on volume and subvolumed on each frequency; later we see - if we encoded dimensions, they are simplified. Adding digits after comma, or rather squaring or multiplying their numbers, we encode Z and Y: between-cells and above-infinity information. X is linear space, visible we meet in lightwave particles; Z is quantum, strange or "broken" geometry if not transformed; and Y is the long term goal. Infinities grow in size: defining plus zero by one divided by infinity, necessarily the quantum realm of weird geometries (opposites of relativity theory general) and sub-zero frequencies follow.</blockquote></blockquote>
+    <blockquote class="foundationalheaderquote">Laegna Theorem: advanced Laegna, between the lines and beyond the sentences, wants to tell you: octave math is phase of differential (- octaves), zero - zero of plus and minus octaves nearly differ, differential and integral meet at zero, and plus octaves - integrals. We cannot show this for real number, but use classic octave math of multiplying by two, then multiplying the result by two, etc, finally surmounting and transcending where plus and multiplication meet frequentially: in base 4 numbers; they meet in base 2, and become transcend in base 4: it could be 2 base 2 digits, or 1 digit, which has spatial and temporal dimensions both 2; in this we can divide it to real and imaginary octave. For exponometer numbers, or ones where a number has acceleration factor - can be expressed by complex number in various ways, where I teach you beginners the simplest ones I have: really worked to reduce the load. And you will implement, discover and invent the ones I don't yet know, for example by workload! Well here is the <strong>Laegna Theorem</strong> given: <blockquote class="foundationalquote">Octaves are magic number by which, in Laegna Number System structure, octave math and music waveactivities, hilber's space necessities and theorems, but especially - light inference which has properties of Hilber's infinite dimensionality and as it's smoothly transcended; this means octave shift by subdigits; it simplifies space geometries, which are compressed by doing space operations linearly shifting and affining the octave linear fragments; for example linearly scaling octave 0-1 into 0-.1, ten times smaller, and using fourier operations on volume and subvolumed on each frequency; later we see - if we encoded dimensions, they are simplified. Adding digits after comma, or rather squaring or multiplying their numbers, we encode Z and Y: between-cells and above-infinity information. X is linear space, visible we meet in lightwave particles; Z is quantum, strange or "broken" geometry if not transformed; and Y is the long term goal. Infinities grow in size: defining plus zero by one divided by infinity, necessarily the quantum realm of weird geometries (opposites of relativity theory general) and sub-zero frequencies follow.</blockquote></blockquote>
     
     <blockquote style="border:3px solid #1b5e20; border-radius:12px; background:linear-gradient(135deg,#fdfdfd,#eef7ee); padding:14px; margin:20px 0; text-align:center; box-shadow:0 2px 6px rgba(0,0,0,0.15);">
-      <big>
+      <span class="legacy-large">
         <a href="https://www.popai.pro/ppt-share?shareKey=87543f5adbb61069fd42a0fc439738d802d1aaf72585bc0e0665d9d40fec1375&utm_source=presentationsharepage" 
            style="text-decoration:none; font-family:'Georgia',serif; font-size:1.2em; font-weight:bold; color:#1b5e20;" data-icon="📚" data-title="Introduction to both first and second part" data-intro="Here, you concentrate on the more complex presentation of PDFs in the second chapter." data-bullets="Create a mindmap of more advanced topics,Prepare your conceptual mind for the second document collection" onmouseover="showPDFInfo(this, event)" onfocus="showPDFInfo(this, event)" onmouseout="hidePDFInfo()" onblur="hidePDFInfo()">
            <span style="font-family:Segoe UI Emoji; font-size:1.4em;" title="open book">📚</span> 
            <span style="color:#2c3e50;">Overview of the Two Parts</span>
         </a>
-      </big>
+      </span>
       <br>
       <span style="font-family:'Palatino Linotype',serif; font-size:1em; color:#333;">
         A concise map of the journey: <em>Foundational Texts</em> introduce the essential principles, while <em>Continuing Studies</em> expand into deeper explorations, debates, and applications. Each link below is a doorway into one facet of the whole. <small>Here you find the deeper and more intelligent introduction to the main themes of my science of modernized buddhism and karmic magic.</small>.
@@ -5555,10 +4863,10 @@ touching end infinitesimals do not overlap, but are in full side contact: so ind
       </span>
     </p>
 
-      <blockquote><big><a href="Karma.pdf"><span style="font-family:Segoe UI Emoji;" title="seedling">🌱 </span>Spireason 1</a></big>
+      <blockquote><span class="legacy-large"><a href="Karma.pdf"><span style="font-family:Segoe UI Emoji;" title="seedling">🌱 </span>Spireason 1</a></span>
       <a href="https://spireason.neocities.org/AddOns/spireason.html" class="spiaddon" target="_blank"><span class="addon-icon tag">🏷️</span>See Also</a>
       <br>An introduction.</blockquote>
-      <blockquote><big><a href="Evolution.pdf"><span style="font-family:Segoe UI Emoji;" title="memo">📝 </span>Spireason 2</a></big><br>Another article.</blockquote>
+      <blockquote><span class="legacy-large"><a href="Evolution.pdf"><span style="font-family:Segoe UI Emoji;" title="memo">📝 </span>Spireason 2</a></span><br>Another article.</blockquote>
       
       <!-- LARGE LEFT‑ALIGNED TREE OF LIFE ICON -->
       <p style="margin:0.4em 0 1em 0; cursor: pointer;" onclick="location='#mainmenu'" id="yggdrasill">
@@ -5571,16 +4879,16 @@ touching end infinitesimals do not overlap, but are in full side contact: so ind
         </span>
       </p>
       
-      <blockquote><big><a href="Meditation and Position.pdf"><span style="font-family:Segoe UI Emoji;" title="person in lotus position">🧘 </span>Meditation and Position.</a></big></blockquote>
-      <blockquote><big><a href="Truth Value Tables, Matter and Mind.pdf"><span style="font-family:Segoe UI Emoji;" title="atom">⚛️ </span>This is about Logics and Alchemistry</a></big><br>
+      <blockquote><span class="legacy-large"><a href="Meditation and Position.pdf"><span style="font-family:Segoe UI Emoji;" title="person in lotus position">🧘 </span>Meditation and Position.</a></span></blockquote>
+      <blockquote><span class="legacy-large"><a href="Truth Value Tables, Matter and Mind.pdf"><span style="font-family:Segoe UI Emoji;" title="atom">⚛️ </span>This is about Logics and Alchemistry</a></span><br>
       About one big thing in Logics, and about one big thing in Mind over Matter.</blockquote>
-      <blockquote><big><a href="The Simpler Theorem of Karma.pdf"><span style="font-family:Segoe UI Emoji;" title="recycle">♻️ </span>The Simpler Theorem of Karma.</a></big></blockquote>
-      <blockquote><big><a href="Reincarnation Basics.pdf"><span style="font-family:Segoe UI Emoji;" title="cycle arrows">🔄 </span>Reincarnation Basics.</a></big></blockquote>
-      <blockquote><big><a href="Material Alchemy and Root Chakra.pdf"><span style="font-family:Segoe UI Emoji;" title="red circle">🔴 </span>Material Alchemy and Root Chakra.</a></big><br>
+      <blockquote><span class="legacy-large"><a href="The Simpler Theorem of Karma.pdf"><span style="font-family:Segoe UI Emoji;" title="recycle">♻️ </span>The Simpler Theorem of Karma.</a></span></blockquote>
+      <blockquote><span class="legacy-large"><a href="Reincarnation Basics.pdf"><span style="font-family:Segoe UI Emoji;" title="cycle arrows">🔄 </span>Reincarnation Basics.</a></span></blockquote>
+      <blockquote><span class="legacy-large"><a href="Material Alchemy and Root Chakra.pdf"><span style="font-family:Segoe UI Emoji;" title="red circle">🔴 </span>Material Alchemy and Root Chakra.</a></span><br>
       Here I tried to help one person with problem of root chakra in a forum, but then they told me they would remove my texts. It's also a good introduction to material alchemy in general, explaining the two related theorems from Buddhism. I like to keep it in context so that people with related problems can do as I do, and try to be more material :)</blockquote>
-      <blockquote><big><a href="Karma and Material Meditation.pdf"><span style="font-family:Segoe UI Emoji;" title="thought balloon">💭 </span>Karma and Material Meditation.</a></big><br>
+      <blockquote><span class="legacy-large"><a href="Karma and Material Meditation.pdf"><span style="font-family:Segoe UI Emoji;" title="thought balloon">💭 </span>Karma and Material Meditation.</a></span><br>
       You can enter into never-ending fractal of being novice, intermediate and master in your hologram mind, with entering into realms of Material Meditation to heal your spirit and body, as well as social relation, material vision and focus through <a href="https://soma-material-path.lovable.app/">╼▣╾ SOMA: Enter into Material World</a> applet.</blockquote>
-      <blockquote><big><a href="Magic as Mental Image.pdf"><span style="font-family:Segoe UI Emoji;" title="crystal ball">🔮 </span>Magic as Mental Image.</a></big>
+      <blockquote><span class="legacy-large"><a href="Magic as Mental Image.pdf"><span style="font-family:Segoe UI Emoji;" title="crystal ball">🔮 </span>Magic as Mental Image.</a></span>
       <a href="https://spireason.neocities.org/AddOns/magicasmentalimage.html" class="spiaddon" target="_blank"><span class="addon-icon tag">🏷️</span>See Also</a><br>
       Going deeper into this: at websites of Laegna, you can also find <small><a href="https://assorted-canopy-961.notion.site/Exploring-the-Dual-Nature-of-Karma-Magic-and-Rationality-A-Scientific-Approach-1a575bfc115480be8de0f6e39b2b3f5a?pvs=143"><span style="font-family:Segoe UI Emoji;" title="universe">🌌 </span>this text</a></small>, which is basically a longer rewrite with images.</blockquote>
       
@@ -5595,27 +4903,25 @@ touching end infinitesimals do not overlap, but are in full side contact: so ind
         </span>
       </p>
       
-      <blockquote><big><a href="Frequential Analysis of System of Chakras in Buddhism.pdf"><span style="font-family:Segoe UI Emoji;" title="sound wave">📶 </span>Frequential Analysis of System of Chakras in Buddhism.</a></big><br>
+      <blockquote><span class="legacy-large"><a href="Frequential Analysis of System of Chakras in Buddhism.pdf"><span style="font-family:Segoe UI Emoji;" title="sound wave">📶 </span>Frequential Analysis of System of Chakras in Buddhism.</a></span><br>
       If this is not enough, you can find out the scientific thought about resonant, ethical, holofractal systems being fundamental - logical-mathematical-tautological -, rather than physical or spiritual, which just become possible by <small><a href="https://assorted-canopy-961.notion.site/Metaphysics-of-a-Human-Life-and-Lifelike-Structures-1a575bfc115480c4a838fcef7b416072?pvs=74"><span style="font-family:Segoe UI Emoji;" title="electroalchemical sign">⚡ </span>this fact</a></small>.</blockquote>
-      <blockquote><big><a href="Logecs and E factor – what is bad in positive affirmations.pdf"><span style="font-family:Segoe UI Emoji;" title="question mark">❓ </span>Logecs and E factor</a></big><br>
+      <blockquote><span class="legacy-large"><a href="Logecs and E factor – what is bad in positive affirmations.pdf"><span style="font-family:Segoe UI Emoji;" title="question mark">❓ </span>Logecs and E factor</a></span><br>
       What is bad in positive affirmations? You find the <small><a href="https://assorted-canopy-961.notion.site/The-Journey-of-the-Mind-Transcendence-Balance-and-the-Path-to-Constructive-Transformation-1a575bfc1154809ab511e2281ca9c7a2?pvs=73"><span style="font-family:Segoe UI Emoji;" title="mental chain">🔗 </span>social archetype</a> for Logecs Posegation: one of the four Truth Values conveyed in <a href="https://spireason.neocities.org/Additional/bizpon">📋 Spiritual Logecs</a> Cheat Sheet and <a href="https://spireason.neocities.org/Additional/Ponegatetables.pdf">📋 Material Logecs</a> Cheat Sheet, indeed they are so simple that they do not even have their special icons.</small>.</blockquote>
-      <blockquote><big><a href="Skepticism and Science for Spiritual People.pdf"><span style="font-family:Segoe UI Emoji;" title="microscope">🔬 </span>Skepticism and Science for Spiritual People.</a></big></blockquote>
+      <blockquote><span class="legacy-large"><a href="Skepticism and Science for Spiritual People.pdf"><span style="font-family:Segoe UI Emoji;" title="microscope">🔬 </span>Skepticism and Science for Spiritual People.</a></span></blockquote>
       
     <blockquote style="border:3px solid #1b5e20; border-radius:12px; background:linear-gradient(135deg,#fdfdfd,#eef7ee); padding:14px; margin:20px 0; text-align:center; box-shadow:0 2px 6px rgba(0,0,0,0.15);">
-      <big>
+      <span class="legacy-large">
         <a href="https://docs.google.com/presentation/d/e/2PACX-1vSHZ-w9sdtsUNt4T73wTpPIRNSDALDZ_Xph5NLDIMhFSdOaKkCi2tMddQI8Yuh_gQ/pub?start=false&loop=false&delayms=3000" 
            style="text-decoration:none; font-family:'Georgia',serif; font-size:1.2em; font-weight:bold; color:#1b5e20;" data-icon="🌐" data-title="Be the Creative Force" data-intro="You should collaborate to make youself visible in terms of this science" data-bullets="CC BY-NC-SA 4.0 Licence: work on the materials,Paradigm Science / Buddhism / Christianity / Materialism / Spirituality - use your own,Base your own theory into supportive frequential reality" onmouseover="showPDFInfo(this, event)" onfocus="showPDFInfo(this, event)" onmouseout="hidePDFInfo()" onblur="hidePDFInfo()">
            <span style="font-family:Segoe UI Emoji; font-size:1.4em;" title="open book">🌐</span> 
            <span style="color:#2c3e50;">Laegna and Spireason: be the Force</span>
         </a>
-      </big>
+      </span>
       <br>
       <span style="font-family:'Palatino Linotype',serif; font-size:1em; color:#333;">
         Transform this basis into real Science, Spirituality, Philosophy and Practice.
       </span>
     </blockquote>
-    
-    <p>
     
     <h2 style="font-family:Verdana, sans-serif; font-size:1.6em; color:#16a085; border-left:5px solid #16a085; padding-left:10px; margin-top:40px;">
       ⟞ What These Texts Cover
@@ -5632,23 +4938,23 @@ touching end infinitesimals do not overlap, but are in full side contact: so ind
       </span>
     </p>
     
-      <center><big>⟡ <b>Laegna Theory</b> <i>is a study of</i><b>:</b></big></center>
+      <div class="legacy-centered"><span class="legacy-large">⟡ <strong>Laegna Theory</strong> <em>is a study of</em><strong>:</strong></span></div>
       
-      <big><ul>
+      <div class="legacy-large"><ul>
       
-      <li>🔹 <b>Spiritual truths</b> seen through lived 
-          <span style="white-space:nowrap;">⬤ <b>experience</b></span>, 
-          expressed with <i>clearer ↗</i> and more 
-          <span style="white-space:nowrap;">◻ <b>intuitive</b></span> ideas than the traditions I encountered.
+      <li>🔹 <strong>Spiritual truths</strong> seen through lived
+          <span style="white-space:nowrap;">⬤ <strong>experience</strong></span>,
+          expressed with <em>clearer ↗</em> and more
+          <span style="white-space:nowrap;">◻ <strong>intuitive</strong></span> ideas than the traditions I encountered.
       </li>
       
-      <li>🔸 <i>Glimpses</i> into 
-          <span style="white-space:nowrap;">∞ <b>infinity</b></span>, 
-          <span style="white-space:nowrap;">∑ <b>mathematics</b></span>, 
-          and <span style="white-space:nowrap;">⟐ <b>logec</b></span> — conceptual tools I developed to support and deepen spiritual insight.
+      <li>🔸 <em>Glimpses</em> into
+          <span style="white-space:nowrap;">∞ <strong>infinity</strong></span>,
+          <span style="white-space:nowrap;">∑ <strong>mathematics</strong></span>,
+          and <span style="white-space:nowrap;">⟐ <strong>logec</strong></span> — conceptual tools I developed to support and deepen spiritual insight.
       </li>
       
-      </ul></big>
+      </ul></div>
 
 
 Here are the tools and texts that help you explore Laegna — through AI modelling, resonant mathematics, and the underlying source frameworks:
@@ -5671,12 +4977,12 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
 </p>
 
   <!-- MAIN LINK -->
-  <big>
+  <span class="legacy-large">
     <a href="https://nexus-warp.lovable.app/">
       <span style="font-family:Segoe UI Emoji;" title="robot brain">🤖 </span>
-      <b>Laegna AI — Intro to Intelligent Modelling</b>
+      <strong>Laegna AI — Intro to Intelligent Modelling</strong>
     </a>
-  </big><br>
+  </span><br>
 
   <!-- SHORT, ZENIFYING INTRO -->
   <p style="font-size:115%; font-style:italic; margin-top:0.6em;">
@@ -5697,8 +5003,8 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
     <li>
       <a href="https://chem-visions-ai.lovable.app/" target="_blank">
         <span style="font-family:Segoe UI Emoji;">⚛️ </span>
-        <b>Atomic Visualization of AI</b>
-      </a> — <b>micropatterns forming meaning</b><br>
+        <strong>Atomic Visualization of AI</strong>
+      </a> — <strong>micropatterns forming meaning</strong><br>
       <p style="margin:0.4em 0 0.8em 0; opacity:0.85;">
         A particle‑level view of AI reasoning: symbolic atoms, charge‑like associations,
         and emergent microstructures. It shows how Laegna’s smallest semantic units behave
@@ -5709,8 +5015,8 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
     <li>
       <a href="https://mind-spark-visions.lovable.app/" target="_blank">
         <span style="font-family:Segoe UI Emoji;">⟐ </span>
-        <b>Molecular Visualization of AI</b>
-      </a> — <b>intuition binding into structure</b><br>
+        <strong>Molecular Visualization of AI</strong>
+      </a> — <strong>intuition binding into structure</strong><br>
       <p style="margin:0.4em 0 0.8em 0; opacity:0.85;">
         A molecule‑like representation of AI logic: clusters of meaning, tensor‑field
         metaphors, and intuitive symbolic chemistry. A playful, poetic way to see how
@@ -5721,8 +5027,8 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
     <li>
       <a href="https://ai-jungle-viz.lovable.app/" target="_blank">
         <span style="font-family:Segoe UI Emoji;">🌄 </span>
-        <b>Genetic Visualization of AI</b>
-      </a> — <b>patterns evolving across landscapes</b><br>
+        <strong>Genetic Visualization of AI</strong>
+      </a> — <strong>patterns evolving across landscapes</strong><br>
       <p style="margin:0.4em 0 0.8em 0; opacity:0.85;">
         A wide‑scale, ecosystem‑like view of AI: branching symbolic species, adaptive
         pathways, and evolving resonant structures. A glimpse of how Laegna logic scales
@@ -5779,12 +5085,12 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
 
 
   <!-- MAIN LINK -->
-  <big>
+  <span class="legacy-large">
     <a href="https://theorem-theater.lovable.app/">
       <span style="font-family:Segoe UI Emoji;">🧮 </span>
-      <b>Laegna Math — Intro to Resonant Calculus</b>
+      <strong>Laegna Math — Intro to Resonant Calculus</strong>
     </a>
-  </big><br>
+  </span><br>
 
   <!-- SHORT, ZENIFYING INTRO -->
   <p style="font-size:115%; font-style:italic; margin-top:0.6em;">
@@ -5806,8 +5112,8 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
     <li>
       <a href="https://exponential-whispers.lovable.app/" target="_blank">
         <span style="font-family:Segoe UI Emoji;">📰 </span>
-        <b>Exponometer concept: Exponential Whispers</b>
-      </a> — <b>intuition tools, cognition diagrams and structure models</b><br>
+        <strong>Exponometer concept: Exponential Whispers</strong>
+      </a> — <strong>intuition tools, cognition diagrams and structure models</strong><br>
       <p style="margin:0.4em 0 0.8em 0; opacity:0.85;">
         An article which introduces you to Exponometer conception, covering intuition tools for
         math and AI; resonate molecule-field diagrams of an AI-related Mind Model of cognition
@@ -5819,8 +5125,8 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
     <li>
       <a href="https://3oumxxajlfzw2.mocha.app/" target="_blank">
         <span style="font-family:Segoe UI Emoji;">🎶 </span>
-        <b>Harmonics: the Frequential Calculator</b>
-      </a> — <b>resonant arithmetic</b><br>
+        <strong>Harmonics: the Frequential Calculator</strong>
+      </a> — <strong>resonant arithmetic</strong><br>
       <p style="margin:0.4em 0 0.8em 0; opacity:0.85;">
         A calculator for harmonic relations, frequency ratios, and resonant transitions.
         It shows how Laegna’s harmonic logic emerges from simple numeric structures.
@@ -5830,8 +5136,8 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
     <li>
       <a href="https://accelerative-complex-6gs6.bolt.host/" target="_blank">
         <span style="font-family:Segoe UI Emoji;">📈 </span>
-        <b>Exponometer: the Octavial Calculator</b>
-      </a> — <b>octave‑based scaling</b><br>
+        <strong>Exponometer: the Octavial Calculator</strong>
+      </a> — <strong>octave‑based scaling</strong><br>
       <p style="margin:0.4em 0 0.8em 0; opacity:0.85;">
         A tool for octave transitions, exponential scaling, and proportional acceleration.
         It provides the computational backbone for Laegna’s octave‑logic theorems.
@@ -5841,8 +5147,8 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
     <li>
       <a href="https://spireason.neocities.org/Additional/infinity" target="_blank">
         <span style="font-family:Segoe UI Emoji;">📈 </span>
-        <b>Fantasy: what if you simplify relativity</b>
-      </a> — <b>curve-flattening relativity near infinity</b><br>
+        <strong>Fantasy: what if you simplify relativity</strong>
+      </a> — <strong>curve-flattening relativity near infinity</strong><br>
       <p style="margin:0.4em 0 0.8em 0; opacity:0.85;">
         You need to imagine Einstein's theory as if light speed was point infinity of
         speed, with limit to space bubble infinity: we live in a bubble of space, and
@@ -5861,9 +5167,9 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
 
 
 
-<blockquote><big><a href="https://laegna-lane-app-nkpkwx.composed.app/"><span style="font-family: Segoe UI Emoji;" title="Laegna Infinity Drive">🚦</span> <strong>Laegna Lane Calculator</strong></a></big> <a class="spiaddon" href="https://github.com/tambetvali/LaeLane/blob/main/LaegnaLane/Lane.md" target="_blank" rel="noopener"><span class="addon-icon tag">🏷️</span>Concept notes</a><br />
+<blockquote><span class="legacy-large"><a href="https://laegna-lane-app-nkpkwx.composed.app/"><span style="font-family: Segoe UI Emoji;" title="Laegna Infinity Drive">🚦</span> <strong>Laegna Lane Calculator</strong></a></span> <a class="spiaddon" href="https://github.com/tambetvali/LaeLane/blob/main/LaegnaLane/Lane.md" target="_blank" rel="noopener"><span class="addon-icon tag">🏷️</span>Concept notes</a><br >
   Here, you can get a brief glimpse of how Laegna correlates Laegna Mathematical Space, aligned with operations with Latin Natural Space, aligned by it's projection, <br><span style="border-radius: 50%; background: #ccc;" title="cheat‑sheet bullet">◯</span> <a href="https://9u6asbm1ww.zite.so/"><span style="font-family: Segoe UI Emoji;" title="Laegna Infinity Drive">🌈</span> <strong>Laegna Lane Calculator</strong></a><small> &mdash; basic calculator (same as in introduction)</small></blockquote>
-<p><br /><br /></p>
+<p><br ><br ></p>
 
 
 
@@ -5881,8 +5187,8 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
 
 <a href="https://laegna.pythonanywhere.com/" target="_blank" class="laegos-mainlink">
   <span style="font-family:Segoe UI Emoji;">📟 </span>
-  <b>Laegna Calculator Operating System</b>
-</a> — <b>single‑number mathematical OS</b><br>
+  <strong>Laegna Calculator Operating System</strong>
+</a> — <strong>single‑number mathematical OS</strong><br>
 <p style="margin:0.4em 0 0.8em 0; opacity:0.85;">
   A widget‑driven Laegna micro‑OS centered on a single base‑2 Laegna number.
   Screens, keyboards and harmonic tools provide different perspectives on the
@@ -5897,8 +5203,8 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
   <li>
     <a href="https://github.com/tambetvali/LaeGOS" target="_blank" class="laegos-sublink">
       <span style="font-family:Segoe UI Emoji;">📓 </span>
-      <b>LaeGOS Documentation & Theory Repository</b>
-    </a> — <b>manuals, drafts & math</b><br>
+      <strong>LaeGOS Documentation &amp; Theory Repository</strong>
+    </a> — <strong>manuals, drafts &amp; math</strong><br>
     <p style="margin:0.4em 0 0.8em 0; opacity:0.85;">
       Documentation, mathematical theory, support files, drafts, design notes and
       development logs for the Laegna Calculator Operating System. This repository
@@ -5910,8 +5216,8 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
   <li>
     <a href="https://github.com/tambetvali/LaeGOS-Widgets" target="_blank" class="laegos-sublink">
       <span style="font-family:Segoe UI Emoji;">💾 </span>
-      <b>LaeGOS Widgets — Source Code</b>
-    </a> — <b>downloadable components</b><br>
+      <strong>LaeGOS Widgets — Source Code</strong>
+    </a> — <strong>downloadable components</strong><br>
     <p style="margin:0.4em 0 0.8em 0; opacity:0.85;">
       Source code for LaeGOS widgets: screens, displays, harmonic tools, converters
       and experimental interfaces. Users can download and adapt these components
@@ -5941,12 +5247,12 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
 
 
   <!-- MAIN LINK -->
-  <big>
+  <span class="legacy-large">
     <a href="https://github.com/tambetvali" target="_blank">
       <span style="font-family:Segoe UI Emoji;">∿ </span>
-      <b>Laegna Source Texts — GitHub Space</b>
+      <strong>Laegna Source Texts — GitHub Space</strong>
     </a>
-  </big><br>
+  </span><br>
 
   <!-- SHORT, ZENIFYING INTRO -->
   <p style="font-size:115%; font-style:italic; margin-top:0.6em;">
@@ -5966,8 +5272,8 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
     <li>
       <a href="https://github.com/tambetvali/LaegnaAIHDvisualization" target="_blank">
         <span style="font-family:Segoe UI Emoji;">🧬 </span>
-        <b>Basis for Laegna AI Visualization</b>
-      </a> — <b>semantic geometry</b><br>
+        <strong>Basis for Laegna AI Visualization</strong>
+      </a> — <strong>semantic geometry</strong><br>
       <p style="margin:0.4em 0 0.8em 0; opacity:0.85;">
         The formulae and structural rules used to generate AI‑native visualizations:
         symbolic fields, resonance maps, and high‑dimensional semantic geometry.
@@ -5977,8 +5283,8 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
     <li>
       <a href="https://github.com/tambetvali/LaeMath/blob/main/MathFuncs/Docs/README.md" target="_blank">
         <span style="font-family:Segoe UI Emoji;">📘 </span>
-        <b>Basis for Laegna Calculators & Integrals</b>
-      </a> — <b>mathematical primitives</b><br>
+        <strong>Basis for Laegna Calculators &amp; Integrals</strong>
+      </a> — <strong>mathematical primitives</strong><br>
       <p style="margin:0.4em 0 0.8em 0; opacity:0.85;">
         The core mathematical definitions: octave integrals, resonant primitives,
         harmonic transforms, and the computational logic behind the calculators - introduction
@@ -6008,12 +5314,12 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
   </p>
 
   <!-- MAIN LINK -->
-  <big>
+  <span class="legacy-large">
     <a href="https://spireason.neocities.org/elementchakra.html" target="_blank">
       <span style="font-family:Segoe UI Emoji;">🌀 </span>
-      <i>SpiRe Primitives</i>
+      <em>SpiRe Primitives</em>
     </a>
-  </big><br>
+  </span><br>
 
   <!-- SHORT, ZENIFYING INTRO -->
   <p style="font-size:115%; font-style:italic; margin-top:0.6em;">
@@ -6033,8 +5339,8 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
     <li>
       <a href="https://github.com/tambetvali/LaegnaAIHDvisualization" target="_blank">
         <span style="font-family:Segoe UI Emoji;">🧬 </span>
-        <b>Trinity</b>
-      </a> — <b>semantic geometry</b><br>
+        <strong>Trinity</strong>
+      </a> — <strong>semantic geometry</strong><br>
       <p style="margin:0.4em 0 0.8em 0; opacity:0.85;">
         Three head chakras, three time: three Gods, three AI paradigms.
       </p>
@@ -6043,8 +5349,8 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
     <li>
       <a href="https://spireason.neocities.org/freqbodyplane" target="_blank">
         <span style="font-family:Segoe UI Emoji;">📘 </span>
-        <b>Frequency, Body and Plane</b>
-      </a> — <b>spiritual primitives</b><br>
+        <strong>Frequency, Body and Plane</strong>
+      </a> — <strong>spiritual primitives</strong><br>
       <p style="margin:0.4em 0 0.8em 0; opacity:0.85;">
         The basic primitives of chakra body: frequency, body and plane.
       </p>
@@ -6054,29 +5360,29 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
   
   
   <!-- MAIN LINK -->
-<big>
+<span class="legacy-large">
   <a href="https://spireason.neocities.org/enlightenment.html" target="_blank">
     <span style="font-family:Segoe UI Emoji;">✨ </span>
-    <i>Enlightenment Atlas</i>
+    <em>Enlightenment Atlas</em>
   </a>
-</big><br>
+</span><br>
 
 <!-- MAIN LINK -->
-<big>
+<span class="legacy-large">
   <a href="https://laegna-landing.lumi.ing" target="_blank">
     <span style="font-family:Segoe UI Emoji; animation: blink 1.2s infinite;">
       🜚
     </span>
-    <i>Laechemical Gold</i>
+    <em>Laechemical Gold</em>
   </a>
-</big><br>
+</span><br>
 
 <!-- ALCHEMOTESIMAL LINK -->
-<big>
+<span class="legacy-large">
   <a href="https://eal22hc5nr.youware.app/infinitesimal" target="_blank">
-    <i>Alchemotesimal – alchemical calendar of stars</i>
+    <em>Alchemotesimal – alchemical calendar of stars</em>
   </a>
-</big><br>
+</span><br>
 
 
 
@@ -6096,12 +5402,12 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
 </p>
 
 <!-- MAIN LINK -->
-<big>
+<span class="legacy-large">
   <a href="https://65d7df6ffa7c4eb6ad309066bcf8e7bd.prod.enterapp.pro" target="_blank">
     <span style="font-family:Segoe UI Emoji;">♾️ </span>
-    <i>Infinities & Boundaries</i>
+    <em>Infinities &amp; Boundaries</em>
   </a>
-</big><br>
+</span><br>
 
 <!-- SHORT, ZENIFYING INTRO -->
 <p style="font-size:115%; font-style:italic; margin-top:0.6em;">
@@ -6122,8 +5428,8 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
   <li>
     <a href="https://github.com/tambetvali/Landscopes/blob/main/Landscapes/infinitecircle.md" target="_blank">
       <span style="font-family:Segoe UI Emoji;">⭕ </span>
-      <b>Infinite Circle</b>
-    </a> — <b>centerless geometry</b><br>
+      <strong>Infinite Circle</strong>
+    </a> — <strong>centerless geometry</strong><br>
     <p style="margin:0.4em 0 0.8em 0; opacity:0.85;">
       A circle whose center is everywhere and nowhere.  
       A meditation on symmetry, recursion, and the topology of awareness.
@@ -6133,8 +5439,8 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
   <li>
     <a href="https://github.com/tambetvali/Landscopes/blob/main/Landscapes/exterior.md" target="_blank">
       <span style="font-family:Segoe UI Emoji;">🌌 </span>
-      <b>Exterior</b>
-    </a> — <b>the outside of all insides</b><br>
+      <strong>Exterior</strong>
+    </a> — <strong>the outside of all insides</strong><br>
     <p style="margin:0.4em 0 0.8em 0; opacity:0.85;">
       What lies beyond the boundary of a system?  
       A conceptual tool for thinking about “outside” as a structural dimension.
@@ -6144,8 +5450,8 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
   <li>
     <a href="https://842dc4d5-a22e-47c6-a427-ddbd36c6294e-kqighw.sticklight.app" target="_blank">
       <span style="font-family:Segoe UI Emoji;">🜂 </span>
-      <b>Infinities Playground</b>
-    </a> — <b>interactive exploration</b><br>
+      <strong>Infinities Playground</strong>
+    </a> — <strong>interactive exploration</strong><br>
     <p style="margin:0.4em 0 0.8em 0; opacity:0.85;">
       A living experiment: dynamic, shifting, and open‑ended.  
       A space to feel infinity rather than merely describe it.
@@ -6175,12 +5481,12 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
   </p>
 
   <!-- MAIN LINK -->
-  <big>
+  <span class="legacy-large">
     <a href="https://spireason.neocities.org/os.html" target="_blank">
       <span style="font-family:Segoe UI Emoji;">⚙️ </span>
-      <b>Laegna Calculators — Open Source & Cloneable</b>
+      <strong>Laegna Calculators — Open Source &amp; Cloneable</strong>
     </a>
-  </big><br>
+  </span><br>
 
   <!-- SHORT, ZENIFYING INTRO -->
   <p style="font-size:115%; font-style:italic; margin-top:0.6em;">
@@ -6204,11 +5510,11 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
     <li>
       <a href="https://getmocha.com/apps/01995d5d-50b9-759c-8547-535df4800815" target="_blank">
         <span style="font-family:Segoe UI Emoji;">🔢 </span>
-        <b>Frequency / Harmonics Calculator</b>
-      </a> — <b>cloneable Mocha app</b><br>
+        <strong>Frequency / Harmonics Calculator</strong>
+      </a> — <strong>cloneable Mocha app</strong><br>
       <p style="margin:0.4em 0 0.8em 0; opacity:0.85;">
         This is the live Harmonics Calculator rebuilt on Mocha’s platform, and unlike the
-        older mocha.app deployment, this version <b>can be cloned directly</b> from the Mocha
+        older mocha.app deployment, this version <strong>can be cloned directly</strong> from the Mocha
         interface.  
         It computes harmonic ratios, resonant transitions, and frequency‑based relations —
         the intuitive “sound‑logic” of Laegna mathematics.
@@ -6219,8 +5525,8 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
     <li>
       <a href="https://github.com/tambetvali/exponometer.app" target="_blank">
         <span style="font-family:Segoe UI Emoji;">📈 </span>
-        <b>Octave / Exponometer Calculator</b>
-      </a> — <b>open‑source Bolt app</b><br>
+        <strong>Octave / Exponometer Calculator</strong>
+      </a> — <strong>open‑source Bolt app</strong><br>
       <p style="margin:0.4em 0 0.8em 0; opacity:0.85;">
         The Exponometer is the octave‑logic engine of Laegna Math: exponential scaling,
         proportional acceleration, and octave transitions.  
@@ -6249,38 +5555,38 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
       </p>
       
 <!-- MAIN LINK -->
-<big>
+<span class="legacy-large">
   <a href="https://4ycacx8u7s.youware.app" target="_blank">
     <span style="font-family:Segoe UI Emoji;">🗂️</span>
-    <b>Laegna SpiBody — Core Directory & External Anchor</b>
+    <strong>Laegna SpiBody — Core Directory &amp; External Anchor</strong>
   </a>
-</big><br>
+</span><br>
       
       <p><em>Zen books are short, sports people like short lists and finally, scientific formulae is short.</em></p>
 
       
 <!-- MAIN LINK -->
-<big>
+<span class="legacy-large">
   <a href="https://embeddable.live/embed/Utg4YGE0tV" target="_blank">
     <span style="font-family:Segoe UI Emoji;">🌱</span>
-    <b>SpiBody Unified Theory — Central SpiBody Site</b>
+    <strong>SpiBody Unified Theory — Central SpiBody Site</strong>
   </a>
-</big><br>
+</span><br>
 
 <!-- MAIN LINK -->
-<big>
+<span class="legacy-large">
   <a href="https://eal22hc5nr.youware.app/" target="_blank">
     <span style="font-family:Segoe UI Emoji;">🌬️</span>
-    <b>SpiZenTao — SpiBody 2 · Trivia & Intuitive Insights</b>
+    <strong>SpiZenTao — SpiBody 2 · Trivia &amp; Intuitive Insights</strong>
   </a>
-</big><br>
+</span><br>
 
 
       
-      <p>Today my most important area of research is that <b>through our lives</b>, we are rhythmically going through <b>Material and Heavenly</b>, <i>Yin and Yang</i>, or <b>Negative and Positive</b>. There are times, where <b>Eternal Truth</b> shines through, and we do not need to learn, we are <i>perfect</i>, and on the <b>Flow</b>. Then, it always breaks, and the Material or Negative comes in — <b>Negative thoughts</b>, which are born and die in Nature, they come in, and we gaze them with horrified eyes, but there is nothing to do — somehow, the need to go through the <i>imperfect aspect of Life</i>, the <b>growth</b> and <i>not being there yet</i>, and all the <b>Karmic patterns</b>, is inevitable; it seems to have a great paradox with our <b>higher Truth</b>, and requirements for <b>Enlightenment / Awakening</b>, or it's Nature — but, inevitably, we cannot be but we find certain Truth in this Negative, or otherwise it constantly reminds us, the <b>Earthly Business</b> comes and is very sure to break our <i>Infinite Wisdom</i> into little pieces.</p>
-      <p>The other, related Truth is that looking only from <b>Heavenly perspective</b>, we need to be overly Positive. Still, going to extreme, positivity about your current situation, the life you have lived, and all your friends — In effect, <b>growth is painful</b> as it kills your current ideas and ideals; you be dogmatic as otherwise, the painful Truth appears that you and your friends were not perfect. Then, as a <i>success-society member</i>, as people or groups prepare to grow, stating that they got a better idea, you do not get your "yes" — instead of growing, you see them as failing their whole lives, because new ideas are the opposite; the ideas always <b>fluctuate between the opposite ends</b> of belief to keep something deeper stable; we always do the extreme, and then the opposite end manifests as <b>New Truth</b>. The attacking, positive reaction to other's growth makes their situation even more painful and they need to keep this "perfect image" of themselves, their politics and products. Also, we need to laugh over our past ideas, but this is not possible, being overly positive about yourself — people, offices, companies and whole masses with certain beliefs feel an innmost pain when their well-learnt ideas are touched, and they behave as if they were attacked. When people behave so, they start to attack back. <b>You cannot safely change in this society</b>, because it kept the positive self image — when self image is attacked and fluctuates, goes through the material process of Truth, which is constantly changing, this is the process. When it's stopped and you must stick to your words and actions — it's <b>stagnation and dogmatism</b>. When Christians became overly positive about their ideas and world image, they contradicted Science, and men appeared, who were so fucking positively self-sacrificing, and authoritative towards others, whereas Christ and his original school was not that positive, but <i>searching and asking questions</i>. The science came, did hit those men and started to search and ask questions — soon, it ended, and it was overly positive about it's current state of affairs, not believing any more the things it could not prove; but for many people, looking at their lives — if those are not true, they are still much more probable; ideas like <b>Greater Harmony in Cosmos</b>.</p>
-      <p>When we look at the <b>Surviving Force</b>, the <b>Evolutionary Advantage</b>, it's constantly changing — we cannot find it by one positive idea, but by <i>constant change</i> from one extreme to another; one-God-followers and Atheists really moved on with the <i>same</i> revolution of coming over the stagnatic and frozen beliefs; and then the <i>same</i> type of positive people started to fight the New Archetype as Dogma, which everyone needs to follow. Those were both <b>Scientific Revolutions</b>, revolutionizing the Thought — and, as the Money and Power moved to this New Wave, the <i>Positive People</i> came, learnt to survive and approach this money, and finally turned it into stagnatic, dogmatic society by only following the old idea. Truth is always personal, and what they only found the <b>Truth of the Current Era</b> — indeed, when Positive People arrived at Church, the Word of Christ was used to gain Money and Power, the Positive Things; when they arrived at Science, they adopted the Theories as Truth — but this was only stated that this is the part which is Certain, not that the thoughts outside this are False; <b>no model is completely correct or completely wrong</b>, and our current Truth depends on our sense abilities, thinking abilities, and current experience and goals. Based on this, we create some unified system of different ideas, and if one person finds the Truth — this is helpful to others, they should fight for it, but it's not supposed to be the final Truth of everybody; another person can have a picture as coherent, but with opposing facts — a picture as useful in their lives. And, those are not opinions, but <b>Truths</b> — indeed, we need to be certain about our truth, yet skeptical, and others are inspired when we state that we tested this one a lot and it's a deep, firmly hold belief — but they must do no mistake and think that it's the Truth for them; Truth is never a general term to be fought so heavily, but there is <b>my Truth</b> and <b>your Truth</b>, and not solely my Opinion and your Opinion. For some people, with their inability to grasp the idea of God, it's perfectly True that their God does not exist. For others, the idea of God does not contain such complications and manipulations. Also, there is still <b>Truth and Lies</b> — we need to fight about Truth, but not one personal Truth; it's way filled with paradoxes and much more complex than this.</p>
-      <p>And we need to be <b>sceptical</b>. We need to analyze our <b>Spiritual Ideas</b>, find the important essence, which is not only abstract facts, and we need to find the same, <b>Synchronous Truth</b> through all those Worlds, to reappear for normal senses, for logic, for hypersensory perception. We find something deep and important, which can be refound by different people in different realms. We need to support those <b>Opposing Models</b>, seeing that they all lead to <b>Ethics</b>, to <b>Survival</b>, and to <b>Search for Higher Ideals and Ideas</b>. This way, all religions and science can live together. Even the old paganism and witchcraft — in the name of <b>Spiritual Warrior</b>, today they are evolved and follow the more decent Way. In past, we can see that their High Ideas looked more or less criminal for More Evolved Religions and Social Sciences.</p>
+      <p>Today my most important area of research is that <strong>through our lives</strong>, we are rhythmically going through <strong>Material and Heavenly</strong>, <em>Yin and Yang</em>, or <strong>Negative and Positive</strong>. There are times, where <strong>Eternal Truth</strong> shines through, and we do not need to learn, we are <em>perfect</em>, and on the <strong>Flow</strong>. Then, it always breaks, and the Material or Negative comes in — <strong>Negative thoughts</strong>, which are born and die in Nature, they come in, and we gaze them with horrified eyes, but there is nothing to do — somehow, the need to go through the <em>imperfect aspect of Life</em>, the <strong>growth</strong> and <em>not being there yet</em>, and all the <strong>Karmic patterns</strong>, is inevitable; it seems to have a great paradox with our <strong>higher Truth</strong>, and requirements for <strong>Enlightenment / Awakening</strong>, or it's Nature — but, inevitably, we cannot be but we find certain Truth in this Negative, or otherwise it constantly reminds us, the <strong>Earthly Business</strong> comes and is very sure to break our <em>Infinite Wisdom</em> into little pieces.</p>
+      <p>The other, related Truth is that looking only from <strong>Heavenly perspective</strong>, we need to be overly Positive. Still, going to extreme, positivity about your current situation, the life you have lived, and all your friends — In effect, <strong>growth is painful</strong> as it kills your current ideas and ideals; you be dogmatic as otherwise, the painful Truth appears that you and your friends were not perfect. Then, as a <em>success-society member</em>, as people or groups prepare to grow, stating that they got a better idea, you do not get your "yes" — instead of growing, you see them as failing their whole lives, because new ideas are the opposite; the ideas always <strong>fluctuate between the opposite ends</strong> of belief to keep something deeper stable; we always do the extreme, and then the opposite end manifests as <strong>New Truth</strong>. The attacking, positive reaction to other's growth makes their situation even more painful and they need to keep this "perfect image" of themselves, their politics and products. Also, we need to laugh over our past ideas, but this is not possible, being overly positive about yourself — people, offices, companies and whole masses with certain beliefs feel an innmost pain when their well-learnt ideas are touched, and they behave as if they were attacked. When people behave so, they start to attack back. <strong>You cannot safely change in this society</strong>, because it kept the positive self image — when self image is attacked and fluctuates, goes through the material process of Truth, which is constantly changing, this is the process. When it's stopped and you must stick to your words and actions — it's <strong>stagnation and dogmatism</strong>. When Christians became overly positive about their ideas and world image, they contradicted Science, and men appeared, who were so fucking positively self-sacrificing, and authoritative towards others, whereas Christ and his original school was not that positive, but <em>searching and asking questions</em>. The science came, did hit those men and started to search and ask questions — soon, it ended, and it was overly positive about it's current state of affairs, not believing any more the things it could not prove; but for many people, looking at their lives — if those are not true, they are still much more probable; ideas like <strong>Greater Harmony in Cosmos</strong>.</p>
+      <p>When we look at the <strong>Surviving Force</strong>, the <strong>Evolutionary Advantage</strong>, it's constantly changing — we cannot find it by one positive idea, but by <em>constant change</em> from one extreme to another; one-God-followers and Atheists really moved on with the <em>same</em> revolution of coming over the stagnatic and frozen beliefs; and then the <em>same</em> type of positive people started to fight the New Archetype as Dogma, which everyone needs to follow. Those were both <strong>Scientific Revolutions</strong>, revolutionizing the Thought — and, as the Money and Power moved to this New Wave, the <em>Positive People</em> came, learnt to survive and approach this money, and finally turned it into stagnatic, dogmatic society by only following the old idea. Truth is always personal, and what they only found the <strong>Truth of the Current Era</strong> — indeed, when Positive People arrived at Church, the Word of Christ was used to gain Money and Power, the Positive Things; when they arrived at Science, they adopted the Theories as Truth — but this was only stated that this is the part which is Certain, not that the thoughts outside this are False; <strong>no model is completely correct or completely wrong</strong>, and our current Truth depends on our sense abilities, thinking abilities, and current experience and goals. Based on this, we create some unified system of different ideas, and if one person finds the Truth — this is helpful to others, they should fight for it, but it's not supposed to be the final Truth of everybody; another person can have a picture as coherent, but with opposing facts — a picture as useful in their lives. And, those are not opinions, but <strong>Truths</strong> — indeed, we need to be certain about our truth, yet skeptical, and others are inspired when we state that we tested this one a lot and it's a deep, firmly hold belief — but they must do no mistake and think that it's the Truth for them; Truth is never a general term to be fought so heavily, but there is <strong>my Truth</strong> and <strong>your Truth</strong>, and not solely my Opinion and your Opinion. For some people, with their inability to grasp the idea of God, it's perfectly True that their God does not exist. For others, the idea of God does not contain such complications and manipulations. Also, there is still <strong>Truth and Lies</strong> — we need to fight about Truth, but not one personal Truth; it's way filled with paradoxes and much more complex than this.</p>
+      <p>And we need to be <strong>sceptical</strong>. We need to analyze our <strong>Spiritual Ideas</strong>, find the important essence, which is not only abstract facts, and we need to find the same, <strong>Synchronous Truth</strong> through all those Worlds, to reappear for normal senses, for logic, for hypersensory perception. We find something deep and important, which can be refound by different people in different realms. We need to support those <strong>Opposing Models</strong>, seeing that they all lead to <strong>Ethics</strong>, to <strong>Survival</strong>, and to <strong>Search for Higher Ideals and Ideas</strong>. This way, all religions and science can live together. Even the old paganism and witchcraft — in the name of <strong>Spiritual Warrior</strong>, today they are evolved and follow the more decent Way. In past, we can see that their High Ideas looked more or less criminal for More Evolved Religions and Social Sciences.</p>
 
     <hr>
     
@@ -6288,7 +5594,7 @@ Here are the tools and texts that help you explore Laegna — through AI modelli
     <br><br><br>
     <a class="center-scroll-button" href="#coffeeandcigarettes">
   ▼▼
-  <div class="symbol">🧰</div>
+  <span class="symbol" style="display:block">🧰</span>
 </a><br><br>
 
     
@@ -6606,9 +5912,9 @@ fill="black"/>
 <div class="octave-center">
 
 <a href="exceetaebox.html" target="_blank" class="btn-link">
-  <button class="main-btn">
+  <span class="main-btn">
     Continue basic lettering for spheres
-  </button>
+  </span>
 </a>
 
 <div class="bullets">
@@ -6649,11 +5955,11 @@ Kybalion ↗
       ⇢ How to Read These Texts
     </h2>
     
-    <p style="padding-left: 5em;"><b>ChatGPT</b> <i>intro</i><b>!</b></p>
+    <p style="padding-left: 5em;"><strong>ChatGPT</strong> <em>intro</em><strong>!</strong></p>
     
-    <button class="center-scroll-button" onclick="scrollToCenter('dimensions1')">
+    <button type="button" class="center-scroll-button" onclick="scrollToCenter('dimensions1')">
   ▲▲
-  <div class="symbol">🛶</div>
+  <span class="symbol" style="display:block">🛶</span>
 </button>
     
     
@@ -6671,12 +5977,12 @@ Kybalion ↗
     
     
     <!-- MAIN LINK -->
-    <big>
+    <span class="legacy-large">
       <a href="https://github.com/tambetvali/tambetvali/blob/main/README.md" target="_blank">
         <span style="font-family:Segoe UI Emoji;">☕🚬</span>
-        <b>Tambet Väli — GitHub · Easy Reading & Notes</b>
+        <strong>Tambet Väli — GitHub · Easy Reading &amp; Notes</strong>
       </a>
-    </big><br>
+    </span><br>
 
     
     
@@ -6755,7 +6061,7 @@ Kybalion ↗
 </div>
     
     <div style="text-align: center; font-size: 0.85em; color: #888; margin-top: 40px; margin-bottom: 20px;">
-      🅞 <b style="color: red;">Laegna</b> & <b style="color: blue;"><i>Spireason</i></b> — <a href="https://spireason.neocities.org/collaborate.html">Open creations</a> of 2015–2026, first published at 2024, with <a href="https://cloud.uibakery.io/share/Etck7En4t5/home">iterative freedom</a>.
+      🅞 <strong style="color: red;">Laegna</strong> &amp; <strong style="color: blue;"><em>Spireason</em></strong> — <a href="https://spireason.neocities.org/collaborate.html">Open creations</a> of 2015–2026, first published at 2024, with <a href="https://cloud.uibakery.io/share/Etck7En4t5/home">iterative freedom</a>.
     </div>
     
     <!-- SpiReason-style link button to Laegna Ferry Gallery -->
@@ -6804,7 +6110,7 @@ Kybalion ↗
       <span style="font-size: 1.2em;">⏳</span>
       <a href="https://huggingface.co/datasets/tvaeli/LaegnaSpi/resolve/main/neocities-spireason%2020%20oct.%20of%202025%20(whole%20website).zip"
          style="color: #000; font-weight: bold; text-decoration: none;">
-        <b>Download</b>
+        <strong>Download</strong>
       </a> the whole website:
       <a href="https://huggingface.co/datasets/tvaeli/LaegnaSpi/resolve/main/Spireason.zip"
          style="color: #666; font-size: 1.1em; text-decoration: none;">
@@ -6843,7 +6149,7 @@ Kybalion ↗
        "
        onmouseover="this.style.transform='scale(1.05)'"
        onmouseout="this.style.transform='scale(1)'">
-      🗄️ <b>17.05.2026 (Database)</b>
+      🗄️ <strong>17.05.2026 (Database)</strong>
     </a>
       <br>
       <span style="font-size: 1.2em;">🧬</span>
@@ -6961,10 +6267,10 @@ Kybalion ↗
 
 
 <!-- ─────────────────────────────────────────────── -->
-<!-- FIXED LEFT BUTTON (links to Genius & Love Atlas) -->
+<!-- FIXED LEFT BUTTON (links to Genius &amp; Love Atlas) -->
 <!-- ─────────────────────────────────────────────── -->
-<a id="atlas-left-button" href="Atlas/GeniusAndLove/index.html">
-  <svg viewBox="0 0 100 100">
+<a id="atlas-left-button" href="Atlas/GeniusAndLove/index.html" aria-label="Open Genius and Love Atlas">
+  <svg role="img" aria-hidden="true" viewBox="0 0 100 100">
     <path d="M50 10 L70 50 L50 90 L30 50 Z" />
     <circle cx="50" cy="50" r="10" />
   </svg>
@@ -6974,7 +6280,7 @@ Kybalion ↗
 <!-- BOTTOM-CENTER BANNER (appears on hover)         -->
 <!-- ─────────────────────────────────────────────── -->
 <div id="atlas-bottom-banner">
-  <div class="title">Genius & Love Atlas</div>
+  <div class="title">Genius &amp; Love Atlas</div>
   <div class="subtitle">Thermodynamic Art · Viking Sound · Collapse Logic</div>
 </div>
 
@@ -6995,9 +6301,9 @@ Kybalion ↗
 <div id="musicWidget">
 
   <div id="controlsRow">
-    <button id="prevBtn">◀</button>
-    <button id="playPauseBtn">▶</button>
-    <button id="nextBtn">▶▶</button>
+    <button type="button" id="prevBtn">◀</button>
+    <button type="button" id="playPauseBtn">▶</button>
+    <button type="button" id="nextBtn">▶▶</button>
     <div id="tvIcon">📺</div>
     <div id="dropdownToggle">▼</div>
   </div>
@@ -7021,95 +6327,7 @@ Kybalion ↗
 </div>
 
 <script src="https://www.youtube.com/iframe_api"></script>
-<script>
-  let player;
-  let ready = false;
-  let isPlaying = false;
-  let videoVisible = false;
-  let dropdownOpen = false;
-
-  const sequence = [
-    "qDC8NSTel7k",
-    "ppbw3Yhbiso",
-    "AoLxxGy8NCc",
-    "7o9eC3Aas_M"
-  ];
-
-  let currentIndex = 0;
-
-  function onYouTubeIframeAPIReady() {
-    player = new YT.Player('player', {
-      height: '240',
-      width: '360',
-      videoId: sequence[0],
-      events: {
-        'onReady': () => {
-          ready = true;
-          updateMeta();
-        },
-        'onStateChange': onStateChange
-      }
-    });
-  }
-
-  function onStateChange(e) {
-    updateMeta();
-    if (e.data === YT.PlayerState.ENDED) {
-      nextSong();
-    }
-  }
-
-  function playSong() {
-    if (!ready) return;
-    player.loadVideoById(sequence[currentIndex]);
-    player.playVideo();
-    isPlaying = true;
-    document.getElementById("playPauseBtn").textContent = "⏸";
-    updateMeta();
-  }
-
-  function nextSong() {
-    currentIndex = (currentIndex + 1) % sequence.length;
-    playSong();
-  }
-
-  function prevSong() {
-    currentIndex = (currentIndex - 1 + sequence.length) % sequence.length;
-    playSong();
-  }
-
-  function updateMeta() {
-    if (!ready) return;
-    const data = player.getVideoData();
-    document.getElementById("metaTitle").textContent = "🎵 " + (data.title || "");
-    document.getElementById("metaChannel").textContent = "👤 " + (data.author || "");
-  }
-
-  document.getElementById("playPauseBtn").onclick = () => {
-    if (!ready) return;
-    if (!isPlaying) {
-      playSong();
-    } else {
-      player.pauseVideo();
-      isPlaying = false;
-      document.getElementById("playPauseBtn").textContent = "▶";
-    }
-  };
-
-  document.getElementById("nextBtn").onclick = nextSong;
-  document.getElementById("prevBtn").onclick = prevSong;
-
-  document.getElementById("dropdownToggle").onclick = () => {
-    dropdownOpen = !dropdownOpen;
-    document.getElementById("playlistLinks").style.display = dropdownOpen ? "block" : "none";
-    document.getElementById("dropdownToggle").textContent = dropdownOpen ? "▲" : "▼";
-  };
-
-  document.getElementById("tvIcon").onclick = () => {
-    videoVisible = !videoVisible;
-    document.getElementById("videoWindow").style.display = videoVisible ? "block" : "none";
-  };
-</script>
+<script src="Assets/scripts/minimalist-script-26.js"></script>
 <!-- MUSIC WIDGET END -->
 
 
