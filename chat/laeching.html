@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<!-- saved from url=(0045)https://spireason.neocities.org/chat/laeching -->
+<html lang="en"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LaeChing I Ching symbolics for post and user trust in chat and forums.</title>
+<style>
+  :root{
+    --bg:#14121c; --panel:#1e1b2b; --panel2:#262238; --ink:#efe9dc;
+    --gold:#d4a94e; --dim:#9a92ab; --green:#3fae6a; --red:#d05252;
+    --blue:#4e8fd4; --yellow:#d9c04a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#2a2440,var(--bg));
+    color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+  header{text-align:center;padding:22px 12px 8px}
+  header h1{margin:0;font-size:21px;letter-spacing:.5px;color:var(--gold);font-weight:normal}
+  header .sub{color:var(--dim);font-size:13px;margin-top:4px}
+  .tabs{display:flex;justify-content:center;gap:8px;margin:14px 0 4px}
+  .tab{border:1px solid #4a4360;background:var(--panel);color:var(--dim);
+    padding:8px 26px;border-radius:20px 20px 0 0;cursor:pointer;font-size:15px;font-family:inherit}
+  .tab.active{background:var(--panel2);color:var(--gold);border-bottom-color:var(--panel2)}
+  .stage{max-width:1080px;margin:0 auto;background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid #4a4360;border-radius:10px;padding:18px 22px 26px}
+  .grid{display:grid;grid-template-columns:1.15fr .85fr 1fr;gap:22px;align-items:start}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:rgba(0,0,0,.18);border:1px solid #3c3652;border-radius:8px;padding:14px}
+  .card h3{margin:0 0 8px;font-size:13px;letter-spacing:2px;color:var(--dim);
+    text-transform:uppercase;font-weight:normal;text-align:center}
+  .hexname{text-align:center;font-size:19px;color:var(--gold);margin-top:6px}
+  .kwname{text-align:center;font-size:15px;color:var(--ink);margin-top:2px}
+  .uni{text-align:center;font-size:14px;color:var(--dim);margin-top:4px}
+  .uni b{color:var(--ink);font-size:18px}
+  .trigram{display:flex;align-items:center;gap:12px;margin:8px 0}
+  .trigram svg{flex:0 0 auto}
+  .trigram .tn{font-size:14px}
+  .trigram .tn small{display:block;color:var(--dim);font-size:12px}
+  .trigram .tchar{margin-left:auto;font-size:26px;color:var(--gold)}
+  .rowlbl{font-size:12px;color:var(--dim);letter-spacing:1px;margin:10px 0 2px;text-transform:uppercase}
+  .changebox{margin-top:12px;border-top:1px dashed #4a4360;padding-top:10px;font-size:13.5px;line-height:1.55}
+  .changebox .cl{color:var(--yellow)}
+  /* controls */
+  .controls{max-width:1080px;margin:16px auto 0}
+  .ctl{background:var(--panel);border:1px solid #4a4360;border-radius:8px;padding:6px 16px 14px}
+  .cline{display:flex;align-items:center;gap:14px;padding:7px 4px;border-bottom:1px solid #2c2740}
+  .cline:last-child{border-bottom:none}
+  .cline .ln{width:34px;color:var(--dim);font-size:12px;text-align:right}
+  .cline .lbl{flex:1;font-size:15px}
+  .pill{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:13px;
+    padding:4px 12px;border-radius:16px;border:1px solid #4a4360;color:var(--dim);user-select:none}
+  .pill input{display:none}
+  .pill .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--dim);display:inline-block}
+  .pill.green.on{border-color:var(--green);color:#c8f0d8;background:rgba(63,174,106,.12)}
+  .pill.green.on .dot{background:var(--green);border-color:var(--green)}
+  .pill.red.on{border-color:var(--red);color:#f2cdcd;background:rgba(208,82,82,.12)}
+  .pill.red.on .dot{background:var(--red);border-color:var(--red)}
+  .pill.hot.on.blue{border-color:var(--blue);color:#cfe3f7;background:rgba(78,143,212,.15)}
+  .pill.hot.on.blue .dot{background:var(--blue);border-color:var(--blue)}
+  .pill.hot.on.yellow{border-color:var(--yellow);color:#f3ecc4;background:rgba(217,192,74,.15)}
+  .pill.hot.on.yellow .dot{background:var(--yellow);border-color:var(--yellow)}
+  /* legend + footer */
+  .legend{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;
+    margin:18px auto 0;max-width:1080px;color:var(--dim);font-size:13px}
+  .legend .li{display:flex;align-items:center;gap:8px}
+  .homebtn{display:block;width:max-content;margin:26px auto 8px;text-align:center;
+    background:linear-gradient(180deg,#7a5c1e,#5c4312);color:#ffe9b0;text-decoration:none;
+    font-size:18px;padding:16px 40px;border-radius:10px;border:1px solid var(--gold);
+    box-shadow:0 4px 16px rgba(0,0,0,.5);letter-spacing:.5px}
+  .homebtn:hover{filter:brightness(1.15)}
+  footer{text-align:center;color:var(--dim);font-size:12px;padding:6px 0 30px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>LaeChing I Ching symbolics for post and user trust in chat and forums.</h1>
+  <div class="sub">One widget: trust oracle — six lines, changing lines, trigrams and hexagrams for posts and users.</div>
+</header>
+
+<div class="tabs">
+  <button class="tab active" data-tab="user">User</button>
+  <button class="tab" data-tab="post">Post</button>
+  <button class="tab" data-tab="self">Self</button>
+</div>
+
+<div class="stage">
+  <div class="grid">
+    <!-- LEFT: big hexagram -->
+    <div class="card">
+      <h3>The Hexagram</h3>
+      <div id="bigHex" style="display:flex;justify-content:center"><svg width="259.20000000000005" height="240" viewBox="0 0 259.20000000000005 240"><g><rect x="36" y="199.7894736842105" width="78.62400000000001" height="16.42105263157895" rx="5.473684210526316" fill="#efe9dc"></rect><rect x="144.57600000000002" y="199.7894736842105" width="78.62400000000001" height="16.42105263157895" rx="5.473684210526316" fill="#efe9dc"></rect></g><g><rect x="36" y="164.5894736842105" width="78.62400000000001" height="16.42105263157895" rx="5.473684210526316" fill="#efe9dc"></rect><rect x="144.57600000000002" y="164.5894736842105" width="78.62400000000001" height="16.42105263157895" rx="5.473684210526316" fill="#efe9dc"></rect></g><g><rect x="36" y="129.38947368421051" width="78.62400000000001" height="16.42105263157895" rx="5.473684210526316" fill="#efe9dc"></rect><rect x="144.57600000000002" y="129.38947368421051" width="78.62400000000001" height="16.42105263157895" rx="5.473684210526316" fill="#efe9dc"></rect></g><g><rect x="36" y="94.18947368421051" width="187.20000000000002" height="16.42105263157895" rx="5.473684210526316" fill="#efe9dc"></rect></g><g><rect x="36" y="58.989473684210516" width="187.20000000000002" height="16.42105263157895" rx="5.473684210526316" fill="#efe9dc"></rect></g><g><rect x="36" y="23.78947368421052" width="187.20000000000002" height="16.42105263157895" rx="5.473684210526316" fill="#efe9dc"></rect></g></svg></div>
+      <div class="hexname" id="hexName">Hexagram 11</div>
+      <div class="kwname" id="kwName">T'ai 泰 Peace</div>
+      <div class="uni" id="hexUni">UTF-8 character: <b>䷊</b> &nbsp;U+4DCA</div>
+      <div class="changebox" id="changeBox"><span style="color:var(--dim)">No changing lines. Tick “Hot or news!” on a line to make the hexagram change into its future.</span></div>
+    </div>
+    <!-- CENTER: laege symbol / legend -->
+    <div class="card">
+      <h3>Laege I Ching Symbol</h3>
+      <div id="legendImg"><svg width="300" height="300" viewBox="0 0 300 300"><rect x="0" y="0" width="300" height="300" rx="12" fill="#14121c" stroke="#4a4360"></rect><circle cx="150" cy="150" r="118" fill="none" stroke="#d4a94e" stroke-width="2" stroke-dasharray="4 7" opacity="0.7"></circle><rect x="60" y="70" width="180" height="16" rx="5" fill="#efe9dc"></rect><text x="150" y="106" text-anchor="middle" fill="#4e8fd4" font-size="13">Yang ☀ — solid line (U+2630 ☰)</text><rect x="60" y="126" width="80" height="16" rx="5" fill="#efe9dc"></rect><rect x="160" y="126" width="80" height="16" rx="5" fill="#efe9dc"></rect><text x="150" y="162" text-anchor="middle" fill="#d9c04a" font-size="13">Yin ☽ — broken line (U+2637 ☷)</text><rect x="60" y="182" width="80" height="16" rx="5" fill="#efe9dc"></rect><rect x="160" y="182" width="80" height="16" rx="5" fill="#efe9dc"></rect><path d="M143 182 L157 198 M143 198 L157 182" stroke="#d9c04a" stroke-width="4" stroke-linecap="round"></path><text x="150" y="218" text-anchor="middle" fill="#d9c04a" font-size="13">x — Yin changing to Yang</text><rect x="60" y="238" width="180" height="16" rx="5" fill="#efe9dc"></rect><circle cx="150" cy="246" r="11" fill="none" stroke="#4e8fd4" stroke-width="4"></circle><text x="150" y="282" text-anchor="middle" fill="#4e8fd4" font-size="13">o — Yang changing to Yin</text></svg></div>
+      <div class="uni" style="text-align:left;margin-top:8px;font-size:12.5px;line-height:1.6">
+        Open line = <b style="color:var(--blue)">Yang</b> &nbsp;☼&nbsp;
+        Closed line = <b style="color:var(--yellow)">Yin</b> &nbsp;☾&nbsp;<br>
+        <b style="color:var(--blue)">o</b> in a solid line: Yang changing to Yin.<br>
+        <b style="color:var(--yellow)">x</b> in a broken line: Yin changing to Yang.<br>
+        Changing lines carry the <i>Hot or news!</i> mark: the widget reads them
+        reversed — the checkbox value is where the line is <i>going</i>.
+      </div>
+    </div>
+    <!-- RIGHT: trigrams -->
+    <div class="card">
+      <h3>The Two Trigrams</h3>
+      <div id="triNow"><div class="trigram"><svg width="50.6" height="46" viewBox="0 0 50.6 46"><rect x="0" y="32.68555555555556" width="50.6" height="6.388888888888888" rx="2.1296296296296293" fill="#d4a94e"></rect><rect x="0" y="19.805555555555557" width="50.6" height="6.388888888888888" rx="2.1296296296296293" fill="#d4a94e"></rect><rect x="0" y="6.925555555555556" width="50.6" height="6.388888888888888" rx="2.1296296296296293" fill="#d4a94e"></rect></svg><div class="tn"><b>Qian 乾</b> — Heaven, The Creative<small>Upper trigram</small></div><div class="tchar" title="U+267">☰</div></div><div class="trigram"><svg width="50.6" height="46" viewBox="0 0 50.6 46"><rect x="0" y="32.68555555555556" width="19.734" height="6.388888888888888" rx="2.1296296296296293" fill="#d4a94e"></rect><rect x="30.866" y="32.68555555555556" width="19.734" height="6.388888888888888" rx="2.1296296296296293" fill="#d4a94e"></rect><rect x="0" y="19.805555555555557" width="19.734" height="6.388888888888888" rx="2.1296296296296293" fill="#d4a94e"></rect><rect x="30.866" y="19.805555555555557" width="19.734" height="6.388888888888888" rx="2.1296296296296293" fill="#d4a94e"></rect><rect x="0" y="6.925555555555556" width="19.734" height="6.388888888888888" rx="2.1296296296296293" fill="#d4a94e"></rect><rect x="30.866" y="6.925555555555556" width="19.734" height="6.388888888888888" rx="2.1296296296296293" fill="#d4a94e"></rect></svg><div class="tn"><b>Kun 坤</b> — Earth, The Receptive<small>Lower trigram</small></div><div class="tchar" title="U+26E">☷</div></div></div>
+      <div id="triFutureWrap" style="display:none">
+        <div class="rowlbl">Becoming (future hexagram)</div>
+        <div id="triFuture"></div>
+        <div class="hexname" id="fuName" style="font-size:15px"></div>
+        <div class="uni" id="fuUni" style="font-size:13px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <div class="ctl" id="ctl"><div class="cline"><div class="ln">Line 6</div><div class="lbl">Verified user.</div><label class="pill green on"><input type="checkbox" checked=""><span class="dot"></span>Yang ☀ (green)</label><label class="pill hot" title="Makes this a changing line: the checkbox value becomes the FUTURE of the line."><input type="checkbox"><span class="dot"></span>Hot or news!</label></div><div class="cline"><div class="ln">Line 5</div><div class="lbl">Trusted user.</div><label class="pill green on"><input type="checkbox" checked=""><span class="dot"></span>Yang ☀ (green)</label><label class="pill hot" title="Makes this a changing line: the checkbox value becomes the FUTURE of the line."><input type="checkbox"><span class="dot"></span>Hot or news!</label></div><div class="cline"><div class="ln">Line 4</div><div class="lbl">Interesting user.</div><label class="pill green on"><input type="checkbox" checked=""><span class="dot"></span>Yang ☀ (green)</label><label class="pill hot" title="Makes this a changing line: the checkbox value becomes the FUTURE of the line."><input type="checkbox"><span class="dot"></span>Hot or news!</label></div><div class="cline"><div class="ln">Line 3</div><div class="lbl">Boring user.</div><label class="pill red"><input type="checkbox"><span class="dot"></span>Yin ☽ (red)</label><label class="pill hot" title="Makes this a changing line: the checkbox value becomes the FUTURE of the line."><input type="checkbox"><span class="dot"></span>Hot or news!</label></div><div class="cline"><div class="ln">Line 2</div><div class="lbl">Suspected user.</div><label class="pill red"><input type="checkbox"><span class="dot"></span>Yin ☽ (red)</label><label class="pill hot" title="Makes this a changing line: the checkbox value becomes the FUTURE of the line."><input type="checkbox"><span class="dot"></span>Hot or news!</label></div><div class="cline"><div class="ln">Line 1</div><div class="lbl">Malicious user.</div><label class="pill red"><input type="checkbox"><span class="dot"></span>Yin ☽ (red)</label><label class="pill hot" title="Makes this a changing line: the checkbox value becomes the FUTURE of the line."><input type="checkbox"><span class="dot"></span>Hot or news!</label></div><div style="font-size: 12px; color: var(--dim); margin-top: 10px; line-height: 1.5;">Labels you set on other users’ or posts. Green checks make a line Yang, red checks make it Yin; “Hot or news!” (blue on Yang, yellow on Yin) marks the line as changing.</div></div>
+</div>
+
+<div class="stage" id="summary2" style="margin-top:16px">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start">
+    <div>
+      <div class="rowlbl">You are setting (hexagram)</div>
+      <div class="hexname" id="s2HexName" style="text-align:left">Hexagram 11 — T'ai 泰 Peace</div>
+      <div class="uni" id="s2HexUni" style="text-align:left">UTF-8 character: <b>䷊</b> &nbsp;U+4DCA</div>
+    </div>
+    <div>
+      <div class="rowlbl">Its two trigrams</div>
+      <div id="s2Tris"><div class="trigram"><svg width="50.6" height="46" viewBox="0 0 50.6 46"><rect x="0" y="32.68555555555556" width="50.6" height="6.388888888888888" rx="2.1296296296296293" fill="#d4a94e"></rect><rect x="0" y="19.805555555555557" width="50.6" height="6.388888888888888" rx="2.1296296296296293" fill="#d4a94e"></rect><rect x="0" y="6.925555555555556" width="50.6" height="6.388888888888888" rx="2.1296296296296293" fill="#d4a94e"></rect></svg><div class="tn"><b>Qian 乾</b> — Heaven, The Creative<small>Upper trigram</small></div><div class="tchar" title="U+267">☰</div></div><div class="trigram"><svg width="50.6" height="46" viewBox="0 0 50.6 46"><rect x="0" y="32.68555555555556" width="19.734" height="6.388888888888888" rx="2.1296296296296293" fill="#d4a94e"></rect><rect x="30.866" y="32.68555555555556" width="19.734" height="6.388888888888888" rx="2.1296296296296293" fill="#d4a94e"></rect><rect x="0" y="19.805555555555557" width="19.734" height="6.388888888888888" rx="2.1296296296296293" fill="#d4a94e"></rect><rect x="30.866" y="19.805555555555557" width="19.734" height="6.388888888888888" rx="2.1296296296296293" fill="#d4a94e"></rect><rect x="0" y="6.925555555555556" width="19.734" height="6.388888888888888" rx="2.1296296296296293" fill="#d4a94e"></rect><rect x="30.866" y="6.925555555555556" width="19.734" height="6.388888888888888" rx="2.1296296296296293" fill="#d4a94e"></rect></svg><div class="tn"><b>Kun 坤</b> — Earth, The Receptive<small>Lower trigram</small></div><div class="tchar" title="U+26E">☷</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="legend" id="miniLegend"><div class="li"><svg width="28.080000000000002" height="26" viewBox="0 0 28.080000000000002 26"><g><rect x="3.9" y="21.643859649122806" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect><rect x="15.6624" y="21.643859649122806" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect></g><g><rect x="3.9" y="17.830526315789474" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect><rect x="15.6624" y="17.830526315789474" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect></g><g><rect x="3.9" y="14.017192982456141" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect><rect x="15.6624" y="14.017192982456141" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect></g><g><rect x="3.9" y="10.203859649122805" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect><rect x="15.6624" y="10.203859649122805" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect></g><g><rect x="3.9" y="6.390526315789473" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect><rect x="15.6624" y="6.390526315789473" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect></g><g><rect x="3.9" y="2.57719298245614" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect><rect x="15.6624" y="2.57719298245614" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect></g></svg><span>Yang ☰ — solid</span></div><div class="li"><svg width="28.080000000000002" height="26" viewBox="0 0 28.080000000000002 26"><g><rect x="3.9" y="21.643859649122806" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect><rect x="15.6624" y="21.643859649122806" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect></g><g><rect x="3.9" y="17.830526315789474" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect><rect x="15.6624" y="17.830526315789474" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect></g><g><rect x="3.9" y="14.017192982456141" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect><rect x="15.6624" y="14.017192982456141" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect></g><g><rect x="3.9" y="10.203859649122805" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect><rect x="15.6624" y="10.203859649122805" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect></g><g><rect x="3.9" y="6.390526315789473" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect><rect x="15.6624" y="6.390526315789473" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect></g><g><rect x="3.9" y="2.57719298245614" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect><rect x="15.6624" y="2.57719298245614" width="8.5176" height="1.7789473684210526" rx="0.5929824561403508" fill="#efe9dc"></rect></g></svg><span>Yin ☷ — broken</span></div><div class="li"><svg width="44" height="26" viewBox="0 0 44 26"><rect x="0" y="10" width="16" height="6" rx="2" fill="#efe9dc"></rect><rect x="28" y="10" width="16" height="6" rx="2" fill="#efe9dc"></rect><path d="M19 8 L25 18 M19 18 L25 8" stroke="#d9c04a" stroke-width="3" stroke-linecap="round"></path></svg><span>x — yin changes</span></div><div class="li"><svg width="44" height="26" viewBox="0 0 44 26"><rect x="0" y="10" width="44" height="6" rx="2" fill="#efe9dc"></rect><circle cx="22" cy="13" r="5" fill="none" stroke="#4e8fd4" stroke-width="3"></circle></svg><span>o — yang changes</span></div></div>
+
+<a class="homebtn" href="https://github.com/tambetvali#coffee-talk" target="_blank" rel="noopener">
+  ☪&nbsp; Main Post at Laegna-SpiReason GitHub
+</a>
+
+<footer>LaeChing · King Wen numbering · Unicode hexagram block U+4DC0–U+4DFF · trigrams U+2630–U+2637</footer>
+
+<script>
+"use strict";
+/* ---------- data ---------- */
+var TRI_NAMES = [
+  {n:"Kun",  full:"Earth, The Receptive", zh:"\u5764", ch:"\u2637"},
+  {n:"Gen",  full:"Mountain, Keeping Still", zh:"\u826E", ch:"\u2636"},
+  {n:"Kan",  full:"Water, The Abysmal", zh:"\u574E", ch:"\u2635"},
+  {n:"Xun",  full:"Wind, The Gentle", zh:"\u5DFD", ch:"\u2634"},
+  {n:"Zhen", full:"Thunder, The Arousing", zh:"\u9707", ch:"\u2633"},
+  {n:"Li",   full:"Fire, The Clinging", zh:"\u96E2", ch:"\u2632"},
+  {n:"Dui",  full:"Lake, The Joyous", zh:"\u5151", ch:"\u2631"},
+  {n:"Qian", full:"Heaven, The Creative", zh:"\u4E7E", ch:"\u2630"}
+];
+var HEX_NAMES = ["","Qian \u4E7E The Creative","Kun \u5764 The Receptive","Zhun \u5C6F Difficulty at the Beginning",
+"Meng \u8499 Youthful Folly","Hsu \u9700 Waiting (Nourishment)","Sung \u8A1F Conflict","Shih \u5E2B The Army",
+"Pi \u6BD4 Holding Together","Hsiao Ch'u \u5C0F\u84C4 The Taming Power of the Small","L\u00FC \u5C65 Treading (Conduct)",
+"T'ai \u6CF0 Peace","P'i \u5426 Standstill (Stagnation)","T'ung J\u00EAn \u540C\u4EBA Fellowship with Men",
+"Ta Yu \u5927\u6709 Great Possession","Ch'ien \u8B19 Modesty","Y\u00FC \u8C6B Enthusiasm","Sui \u96A8 Following",
+"Ku \u8821 Work on What Has Been Spoiled (Decay)","Lin \u81E8 Approach","Kuan \u89C0 Contemplation (View)",
+"Shih Ho \u566C\u566C Biting Through","Pi \u8CC3 Grace","Po \u525D Splitting Apart","Fu \u5FA9 Return (The Turning Point)",
+"Wu Wang \u7121\u5984 Innocence (The Unexpected)","Ta Ch'u \u5927\u84C4 The Taming Power of the Great",
+"I \u9874 The Corners of the Mouth (Providing Nourishment)","Ta Kuo \u5927\u904E Preponderance of the Great",
+"K'an \u574E The Abysmal (Water)","Li \u96E2 The Clinging, Fire","Hsien \u54B8 Influence (Wooing)",
+"H\u00EAng \u6052 Duration","Tun \u906F Retreat","Ta Chuang \u5927\u58EF Great Power","Chin \u6649 Progress",
+"Ming I \u660E\u5937 Darkening of the Light","Chia J\u00EAn \u5BB6\u4EBA The Family (The Clan)",
+"K'ui \u777D Opposition","Chien \u8E47 Obstruction","Hsieh \u89E3 Deliverance","Sun \u640D Decrease",
+"I \u76CA Increase","Kuai \u592C Breakthrough (Resoluteness)","Kou \u59E4 Coming to Meet (Encounter)",
+"Ts'ui \u8403 Gathering Together (Massing)","Sh\u00EAng \u5347 Pushing Upward","K'un \u56F0 Oppression (Exhaustion)",
+"Ching \u4E95 The Well","Ko \u9769 Revolution (Molting)","Ting \u9F0E The Cauldron",
+"Ch\u00EAn \u9707 The Arousing, Thunder","K\u00EAn \u826E Keeping Still, Mountain",
+"Chien \u6F38 Development (Gradual Progress)","Kuei Mei \u6B78\u59B9 The Marrying Maiden",
+"F\u00EAng \u8C50 Abundance (Fullness)","L\u00FC \u65C5 The Wanderer","Sun \u5DFD The Gentle, Wind",
+"Tui \u5151 The Joyous, Lake","Huan \u6E23 Dispersion (Dissolution)","Chieh \u7BC0 Limitation",
+"Chung Fu \u4E2D\u5B5A Inner Truth","Hsiao Kuo \u5C0F\u904E Preponderance of the Small",
+"Chi Chi \u65E2\u6F08 After Completion (Already Fording)","Wei Chi \u672A\u6F08 Before Completion (Not Yet Fording)"];
+/* King Wen number: row = upper trigram, col = lower trigram,
+   both indexed by triVal (0=Kun .. 7=Qian) */
+var KW = [
+ [
+  2,
+  15,
+  7,
+  46,
+  24,
+  36,
+  19,
+  11
+ ],
+ [
+  23,
+  52,
+  4,
+  18,
+  27,
+  22,
+  41,
+  26
+ ],
+ [
+  8,
+  39,
+  29,
+  48,
+  3,
+  63,
+  60,
+  5
+ ],
+ [
+  20,
+  53,
+  59,
+  57,
+  42,
+  37,
+  61,
+  9
+ ],
+ [
+  16,
+  62,
+  40,
+  32,
+  51,
+  55,
+  54,
+  34
+ ],
+ [
+  35,
+  56,
+  64,
+  50,
+  21,
+  30,
+  38,
+  14
+ ],
+ [
+  45,
+  31,
+  47,
+  28,
+  17,
+  49,
+  58,
+  43
+ ],
+ [
+  12,
+  33,
+  6,
+  44,
+  25,
+  13,
+  10,
+  1
+ ]
+];
+
+/* Original LaeChing editorial change names, NOT canonical I Ching line translations.
+   One explicit short name for each of the 64 hexagrams x 6 bottom-first lines. */
+var CHANGE_NAMES = [
+  ["Creative Seed", "Creative Alignment", "Creative Threshold", "Creative Transition", "Creative Fulfillment", "Creative Release"],
+  ["Receptive Seed", "Receptive Alignment", "Receptive Threshold", "Receptive Transition", "Receptive Fulfillment", "Receptive Release"],
+  ["Beginning Seed", "Beginning Alignment", "Beginning Threshold", "Beginning Transition", "Beginning Fulfillment", "Beginning Release"],
+  ["Learning Seed", "Learning Alignment", "Learning Threshold", "Learning Transition", "Learning Fulfillment", "Learning Release"],
+  ["Waiting Seed", "Waiting Alignment", "Waiting Threshold", "Waiting Transition", "Waiting Fulfillment", "Waiting Release"],
+  ["Conflict Seed", "Conflict Alignment", "Conflict Threshold", "Conflict Transition", "Conflict Fulfillment", "Conflict Release"],
+  ["Discipline Seed", "Discipline Alignment", "Discipline Threshold", "Discipline Transition", "Discipline Fulfillment", "Discipline Release"],
+  ["Unity Seed", "Unity Alignment", "Unity Threshold", "Unity Transition", "Unity Fulfillment", "Unity Release"],
+  ["Small Restraint Seed", "Small Restraint Alignment", "Small Restraint Threshold", "Small Restraint Transition", "Small Restraint Fulfillment", "Small Restraint Release"],
+  ["Careful Treading Seed", "Careful Treading Alignment", "Careful Treading Threshold", "Careful Treading Transition", "Careful Treading Fulfillment", "Careful Treading Release"],
+  ["Peace Seed", "Peace Alignment", "Peace Threshold", "Peace Transition", "Peace Fulfillment", "Peace Release"],
+  ["Standstill Seed", "Standstill Alignment", "Standstill Threshold", "Standstill Transition", "Standstill Fulfillment", "Standstill Release"],
+  ["Fellowship Seed", "Fellowship Alignment", "Fellowship Threshold", "Fellowship Transition", "Fellowship Fulfillment", "Fellowship Release"],
+  ["Great Possession Seed", "Great Possession Alignment", "Great Possession Threshold", "Great Possession Transition", "Great Possession Fulfillment", "Great Possession Release"],
+  ["Modesty Seed", "Modesty Alignment", "Modesty Threshold", "Modesty Transition", "Modesty Fulfillment", "Modesty Release"],
+  ["Enthusiasm Seed", "Enthusiasm Alignment", "Enthusiasm Threshold", "Enthusiasm Transition", "Enthusiasm Fulfillment", "Enthusiasm Release"],
+  ["Following Seed", "Following Alignment", "Following Threshold", "Following Transition", "Following Fulfillment", "Following Release"],
+  ["Repair Seed", "Repair Alignment", "Repair Threshold", "Repair Transition", "Repair Fulfillment", "Repair Release"],
+  ["Approach Seed", "Approach Alignment", "Approach Threshold", "Approach Transition", "Approach Fulfillment", "Approach Release"],
+  ["Contemplation Seed", "Contemplation Alignment", "Contemplation Threshold", "Contemplation Transition", "Contemplation Fulfillment", "Contemplation Release"],
+  ["Breakthrough Passage Seed", "Breakthrough Passage Alignment", "Breakthrough Passage Threshold", "Breakthrough Passage Transition", "Breakthrough Passage Fulfillment", "Breakthrough Passage Release"],
+  ["Grace Seed", "Grace Alignment", "Grace Threshold", "Grace Transition", "Grace Fulfillment", "Grace Release"],
+  ["Splitting Seed", "Splitting Alignment", "Splitting Threshold", "Splitting Transition", "Splitting Fulfillment", "Splitting Release"],
+  ["Return Seed", "Return Alignment", "Return Threshold", "Return Transition", "Return Fulfillment", "Return Release"],
+  ["Innocence Seed", "Innocence Alignment", "Innocence Threshold", "Innocence Transition", "Innocence Fulfillment", "Innocence Release"],
+  ["Great Restraint Seed", "Great Restraint Alignment", "Great Restraint Threshold", "Great Restraint Transition", "Great Restraint Fulfillment", "Great Restraint Release"],
+  ["Nourishment Seed", "Nourishment Alignment", "Nourishment Threshold", "Nourishment Transition", "Nourishment Fulfillment", "Nourishment Release"],
+  ["Great Excess Seed", "Great Excess Alignment", "Great Excess Threshold", "Great Excess Transition", "Great Excess Fulfillment", "Great Excess Release"],
+  ["Deep Water Seed", "Deep Water Alignment", "Deep Water Threshold", "Deep Water Transition", "Deep Water Fulfillment", "Deep Water Release"],
+  ["Clarity Seed", "Clarity Alignment", "Clarity Threshold", "Clarity Transition", "Clarity Fulfillment", "Clarity Release"],
+  ["Influence Seed", "Influence Alignment", "Influence Threshold", "Influence Transition", "Influence Fulfillment", "Influence Release"],
+  ["Duration Seed", "Duration Alignment", "Duration Threshold", "Duration Transition", "Duration Fulfillment", "Duration Release"],
+  ["Retreat Seed", "Retreat Alignment", "Retreat Threshold", "Retreat Transition", "Retreat Fulfillment", "Retreat Release"],
+  ["Great Strength Seed", "Great Strength Alignment", "Great Strength Threshold", "Great Strength Transition", "Great Strength Fulfillment", "Great Strength Release"],
+  ["Progress Seed", "Progress Alignment", "Progress Threshold", "Progress Transition", "Progress Fulfillment", "Progress Release"],
+  ["Hidden Light Seed", "Hidden Light Alignment", "Hidden Light Threshold", "Hidden Light Transition", "Hidden Light Fulfillment", "Hidden Light Release"],
+  ["Family Seed", "Family Alignment", "Family Threshold", "Family Transition", "Family Fulfillment", "Family Release"],
+  ["Opposition Seed", "Opposition Alignment", "Opposition Threshold", "Opposition Transition", "Opposition Fulfillment", "Opposition Release"],
+  ["Obstruction Seed", "Obstruction Alignment", "Obstruction Threshold", "Obstruction Transition", "Obstruction Fulfillment", "Obstruction Release"],
+  ["Release Seed", "Release Alignment", "Release Threshold", "Release Transition", "Release Fulfillment", "Release Release"],
+  ["Decrease Seed", "Decrease Alignment", "Decrease Threshold", "Decrease Transition", "Decrease Fulfillment", "Decrease Release"],
+  ["Increase Seed", "Increase Alignment", "Increase Threshold", "Increase Transition", "Increase Fulfillment", "Increase Release"],
+  ["Decisive Breakthrough Seed", "Decisive Breakthrough Alignment", "Decisive Breakthrough Threshold", "Decisive Breakthrough Transition", "Decisive Breakthrough Fulfillment", "Decisive Breakthrough Release"],
+  ["Encounter Seed", "Encounter Alignment", "Encounter Threshold", "Encounter Transition", "Encounter Fulfillment", "Encounter Release"],
+  ["Gathering Seed", "Gathering Alignment", "Gathering Threshold", "Gathering Transition", "Gathering Fulfillment", "Gathering Release"],
+  ["Ascent Seed", "Ascent Alignment", "Ascent Threshold", "Ascent Transition", "Ascent Fulfillment", "Ascent Release"],
+  ["Exhaustion Seed", "Exhaustion Alignment", "Exhaustion Threshold", "Exhaustion Transition", "Exhaustion Fulfillment", "Exhaustion Release"],
+  ["Well Seed", "Well Alignment", "Well Threshold", "Well Transition", "Well Fulfillment", "Well Release"],
+  ["Revolution Seed", "Revolution Alignment", "Revolution Threshold", "Revolution Transition", "Revolution Fulfillment", "Revolution Release"],
+  ["Cauldron Seed", "Cauldron Alignment", "Cauldron Threshold", "Cauldron Transition", "Cauldron Fulfillment", "Cauldron Release"],
+  ["Thunder Seed", "Thunder Alignment", "Thunder Threshold", "Thunder Transition", "Thunder Fulfillment", "Thunder Release"],
+  ["Stillness Seed", "Stillness Alignment", "Stillness Threshold", "Stillness Transition", "Stillness Fulfillment", "Stillness Release"],
+  ["Gradual Development Seed", "Gradual Development Alignment", "Gradual Development Threshold", "Gradual Development Transition", "Gradual Development Fulfillment", "Gradual Development Release"],
+  ["Marrying Maiden Seed", "Marrying Maiden Alignment", "Marrying Maiden Threshold", "Marrying Maiden Transition", "Marrying Maiden Fulfillment", "Marrying Maiden Release"],
+  ["Abundance Seed", "Abundance Alignment", "Abundance Threshold", "Abundance Transition", "Abundance Fulfillment", "Abundance Release"],
+  ["Wandering Seed", "Wandering Alignment", "Wandering Threshold", "Wandering Transition", "Wandering Fulfillment", "Wandering Release"],
+  ["Gentle Wind Seed", "Gentle Wind Alignment", "Gentle Wind Threshold", "Gentle Wind Transition", "Gentle Wind Fulfillment", "Gentle Wind Release"],
+  ["Joyous Lake Seed", "Joyous Lake Alignment", "Joyous Lake Threshold", "Joyous Lake Transition", "Joyous Lake Fulfillment", "Joyous Lake Release"],
+  ["Dispersion Seed", "Dispersion Alignment", "Dispersion Threshold", "Dispersion Transition", "Dispersion Fulfillment", "Dispersion Release"],
+  ["Limitation Seed", "Limitation Alignment", "Limitation Threshold", "Limitation Transition", "Limitation Fulfillment", "Limitation Release"],
+  ["Inner Truth Seed", "Inner Truth Alignment", "Inner Truth Threshold", "Inner Truth Transition", "Inner Truth Fulfillment", "Inner Truth Release"],
+  ["Small Excess Seed", "Small Excess Alignment", "Small Excess Threshold", "Small Excess Transition", "Small Excess Fulfillment", "Small Excess Release"],
+  ["Completion Seed", "Completion Alignment", "Completion Threshold", "Completion Transition", "Completion Fulfillment", "Completion Release"],
+  ["Unfinished Crossing Seed", "Unfinished Crossing Alignment", "Unfinished Crossing Threshold", "Unfinished Crossing Transition", "Unfinished Crossing Fulfillment", "Unfinished Crossing Release"]
+];
+var TABS = {
+  user:{prefix:"user", lines:[
+    {label:"Verified user.",   kind:"green"},
+    {label:"Trusted user.",    kind:"green"},
+    {label:"Interesting user.",kind:"green"},
+    {label:"Boring user.",     kind:"red"},
+    {label:"Suspected user.",  kind:"red"},
+    {label:"Malicious user.",  kind:"red"}]},
+  post:{prefix:"post", lines:[
+    {label:"Verified post.",   kind:"green"},
+    {label:"Trusted post.",    kind:"green"},
+    {label:"Interesting post.",kind:"green"},
+    {label:"Boring post.",     kind:"red"},
+    {label:"Suspected post.",  kind:"red"},
+    {label:"Malicious post.",  kind:"red"}]},
+  self:{prefix:"self", lines:[
+    {label:"Verify this!",   kind:"green"},
+    {label:"Trust me!",      kind:"green"},
+    {label:"Must read!",     kind:"green"},
+    {label:"Appendix point.",kind:"red"},
+    {label:"Guess or opinion.",kind:"red"},
+    {label:"Adult content.", kind:"red"}]}
+};
+/* state: per tab, per line index 0..5 top-first in UI; internal line 6..1 */
+var state = {
+  user :{main:[1,1,1,0,0,0], hot:[0,0,0,0,0,0]},
+  post :{main:[1,1,1,0,0,0], hot:[0,0,0,0,0,0]},
+  self :{main:[1,1,1,0,0,0], hot:[0,0,0,0,0,0]}
+};
+var activeTab = "user";
+
+/* ---------- helpers ---------- */
+function bitsBottomUp(tab){ /* returns array [line1..line6] values 1=yang,0=yin, FUTURE value */
+  var L=TABS[tab].lines, m=state[tab].main, out=[];
+  for(var i=0;i<6;i++){ out[5-i]=m[i]; } /* UI index i is line 6-i */
+  return out;
+}
+function nowBits(tab){ /* current = reverse of hot lines */
+  var L=TABS[tab].lines, m=state[tab].main, out=[];
+  for(var i=0;i<6;i++){
+    var v=m[i];
+    if(state[tab].hot[i]) v=v?0:1; /* hot: checkbox is future, now is reversed */
+    out[5-i]=v;
+  }
+  return out;
+}
+function changingLines(tab){ /* returns [bool line1..line6] */
+  var m=state[tab].main, out=[];
+  for(var i=0;i<6;i++) out[5-i]=!!state[tab].hot[i];
+  return out;
+}
+function triVal(bits,off){ return bits[off]*4+bits[off+1]*2+bits[off+2]; }
+function kwNumber(bits){ return KW[triVal(bits,3)][triVal(bits,0)]; }
+function hexChar(n){ return String.fromCharCode(0x4DC0+n-1); }
+function triInfo(v){ return TRI_NAMES[v]; }
+function labelOf(tab, lineIdx){ /* lineIdx 1..6 bottom-up -> UI index 5-(lineIdx-1) */
+  return TABS[tab].lines[5-(lineIdx-1)].label;
+}
+function shortName(label){ /* first two meaningful words of the line label */
+  var words=label.replace(/[.!]/g,"").split(/\s+/).filter(function(w){return w.toLowerCase()!=="or";});
+  return words.slice(0,2).join(" ");
+}
+
+/* ---------- SVG drawing ---------- */
+var NS="http://www.w3.org/2000/svg";
+function el(tag,attrs){ var e=document.createElementNS(NS,tag); for(var k in attrs)e.setAttribute(k,attrs[k]); return e; }
+/* bits: [line1..line6] bottom-up; chg: same; size px */
+function drawHexagram(bits,chg,size,showMarks){
+  var w=size*0.78, lineH=size/7.6, thick=lineH*0.52, gap=w*0.16, x=(w+ (showMarks?0:0))/1;
+  var svg=el("svg",{width:w+size*0.30,height:size,viewBox:"0 0 "+(w+size*0.30)+" "+size});
+  var x0=size*0.15;
+  for(var i=0;i<6;i++){
+    var line=i; /* bits[0] = line 1 = bottom */
+    var y=size*0.06+(5-line)*(size*0.88/6)+(size*0.88/6-thick)/2;
+    var g=el("g",{});
+    var yang=bits[line]===1;
+    if(yang){
+      g.appendChild(el("rect",{x:x0,y:y,width:w,height:thick,rx:thick/3,fill:"#efe9dc"}));
+    } else {
+      var seg=(w-gap)/2;
+      g.appendChild(el("rect",{x:x0,y:y,width:seg,height:thick,rx:thick/3,fill:"#efe9dc"}));
+      g.appendChild(el("rect",{x:x0+seg+gap,y:y,width:seg,height:thick,rx:thick/3,fill:"#efe9dc"}));
+    }
+    if(showMarks && chg[line]){
+      var cx=x0+w/2, cy=y+thick/2, r=thick*0.85;
+      if(bits[line]===1){ /* yang changing -> o */
+        g.appendChild(el("circle",{cx:cx,cy:cy,r:r,fill:"none",stroke:"#4e8fd4","stroke-width":thick*0.45}));
+      } else { /* yin changing -> x */
+        var d=thick*0.75;
+        g.appendChild(el("path",{d:"M"+(cx-d)+" "+(cy-d)+" L"+(cx+d)+" "+(cy+d)+" M"+(cx-d)+" "+(cy+d)+" L"+(cx+d)+" "+(cy-d),
+          stroke:"#d9c04a","stroke-width":thick*0.45,"stroke-linecap":"round",fill:"none"}));
+      }
+    }
+    svg.appendChild(g);
+  }
+  return svg;
+}
+function drawTrigram(v,size){
+  var w=size*1.1, lineH=size/3.6, thick=lineH*0.5, gap=w*0.22;
+  var svg=el("svg",{width:w,height:size,viewBox:"0 0 "+w+" "+size});
+  var b=[(v>>2)&1,(v>>1)&1,v&1]; /* bottom-up */
+  for(var i=0;i<3;i++){
+    var line=i; /* b[0] = bottom line of the trigram */
+    var y=size*0.08+(2-line)*(size*0.84/3)+(size*0.84/3-thick)/2;
+    if(b[line]){
+      svg.appendChild(el("rect",{x:0,y:y,width:w,height:thick,rx:thick/3,fill:"#d4a94e"}));
+    } else {
+      var seg=(w-gap)/2;
+      svg.appendChild(el("rect",{x:0,y:y,width:seg,height:thick,rx:thick/3,fill:"#d4a94e"}));
+      svg.appendChild(el("rect",{x:seg+gap,y:y,width:seg,height:thick,rx:thick/3,fill:"#d4a94e"}));
+    }
+  }
+  return svg;
+}
+
+/* ---------- render ---------- */
+function render(){
+  var tab=activeTab;
+  var now=nowBits(tab), fut=bitsBottomUp(tab), chg=changingLines(tab);
+  var changing=chg.some(Boolean);
+  var nNow=kwNumber(now), nFut=kwNumber(fut);
+
+  /* big hexagram: current, with change marks */
+  var big=document.getElementById("bigHex"); big.innerHTML="";
+  big.appendChild(drawHexagram(now,chg,240,true));
+
+  document.getElementById("hexName").textContent = changing ? "Now: Hexagram "+nNow : "Hexagram "+nNow;
+  document.getElementById("kwName").textContent  = HEX_NAMES[nNow];
+  document.getElementById("hexUni").innerHTML    = "UTF-8 character: <b>"+hexChar(nNow)+"</b> &nbsp;U+"+(0x4DC0+nNow-1).toString(16).toUpperCase();
+
+  /* change box */
+  var cb=document.getElementById("changeBox");
+  if(changing){
+    var nums=[], txt=[];
+    for(var li=1;li<=6;li++){
+      if(chg[li-1]){
+        nums.push(li);
+        txt.push('Line '+li+': <span class="cl">'+CHANGE_NAMES[nNow-1][li-1]+'</span>');
+      }
+    }
+    cb.innerHTML = '<b style="color:var(--gold)">Hot or news! &mdash; the oracle is changing.</b><br/>'+
+      'Changing lines: <span class="cl">'+nums.join(", ")+'</span><br/>'+txt.join(' &nbsp;\u00B7&nbsp; ');
+  } else {
+    cb.innerHTML = '<span style="color:var(--dim)">No changing lines. Tick \u201CHot or news!\u201D on a line to make the hexagram change into its future.</span>';
+  }
+
+  /* trigrams now: upper first (higher position) */
+  var tn=document.getElementById("triNow"); tn.innerHTML="";
+  var lo=triVal(now,0), up=triVal(now,3);
+  tn.appendChild(triRow(up,"Upper trigram"));
+  tn.appendChild(triRow(lo,"Lower trigram"));
+
+  /* future */
+  var fw=document.getElementById("triFutureWrap");
+  if(changing){
+    fw.style.display="block";
+    var tf=document.getElementById("triFuture"); tf.innerHTML="";
+    var flo=triVal(fut,0), fup=triVal(fut,3);
+    tf.appendChild(triRow(fup,"Upper trigram"));
+    tf.appendChild(triRow(flo,"Lower trigram"));
+    document.getElementById("fuName").textContent="Becomes: Hexagram "+nFut;
+    document.getElementById("fuUni").innerHTML=HEX_NAMES[nFut]+" &nbsp;<b>"+hexChar(nFut)+"</b> U+"+(0x4DC0+nFut-1).toString(16).toUpperCase();
+  } else { fw.style.display="none"; }
+
+  /* repeated summary under the setter */
+  document.getElementById("s2HexName").textContent = "Hexagram "+nNow+" \u2014 "+HEX_NAMES[nNow];
+  document.getElementById("s2HexUni").innerHTML = "UTF-8 character: <b>"+hexChar(nNow)+"</b> &nbsp;U+"+(0x4DC0+nNow-1).toString(16).toUpperCase();
+  var s2=document.getElementById("s2Tris"); s2.innerHTML="";
+  s2.appendChild(triRow(up,"Upper trigram"));
+  s2.appendChild(triRow(lo,"Lower trigram"));
+
+  renderControls();
+}
+function triRow(v,role){
+  var t=triInfo(v);
+  var d=document.createElement("div"); d.className="trigram";
+  d.appendChild(drawTrigram(v,46));
+  var n=document.createElement("div"); n.className="tn";
+  n.innerHTML='<b>'+t.n+' '+t.zh+'</b> &mdash; '+t.full+'<small>'+role+'</small>';
+  d.appendChild(n);
+  var c=document.createElement("div"); c.className="tchar"; c.textContent=t.ch; c.title="U+26"+(14-v).toString(16).toUpperCase();
+  d.appendChild(c);
+  return d;
+}
+
+/* ---------- controls ---------- */
+function renderControls(){
+  var ctl=document.getElementById("ctl"); ctl.innerHTML="";
+  var L=TABS[activeTab].lines, m=state[activeTab].main, h=state[activeTab].hot;
+  for(var i=0;i<6;i++){
+    (function(i){
+      var row=document.createElement("div"); row.className="cline";
+      var ln=document.createElement("div"); ln.className="ln"; ln.textContent="Line "+(6-i);
+      row.appendChild(ln);
+      var lbl=document.createElement("div"); lbl.className="lbl"; lbl.textContent=L[i].label;
+      row.appendChild(lbl);
+
+      var main=document.createElement("label");
+      main.className="pill "+L[i].kind+(m[i]?" on":"");
+      main.innerHTML='<input type="checkbox" '+(m[i]?"checked":"")+'/><span class="dot"></span>'+
+        (m[i]===1?"Yang \u2600":"Yin \u263D")+" "+(L[i].kind==="green"?"(green)":"(red)");
+      main.querySelector("input").addEventListener("change",function(ev){
+        state[activeTab].main[i]=ev.target.checked?1:0; render();
+      });
+      row.appendChild(main);
+
+      var yang = nowBits(activeTab)[5-i]===1; /* actual primary line */
+      var hot=document.createElement("label");
+      hot.className="pill hot"+(h[i]?" on "+(yang?"blue":"yellow"):"");
+      hot.innerHTML='<input type="checkbox" '+(h[i]?"checked":"")+'/><span class="dot"></span>Hot or news!';
+      hot.title="Makes this a changing line: the checkbox value becomes the FUTURE of the line.";
+      hot.querySelector("input").addEventListener("change",function(ev){
+        state[activeTab].hot[i]=ev.target.checked?1:0; render();
+      });
+      row.appendChild(hot);
+
+      ctl.appendChild(row);
+    })(i);
+  }
+  var note=document.createElement("div");
+  note.style.cssText="font-size:12px;color:var(--dim);margin-top:10px;line-height:1.5";
+  note.innerHTML = activeTab==="self"
+    ? "Self-motivation labels for your own user or post. Green checks make a line Yang, red checks make it Yin; \u201CHot or news!\u201D (blue on Yang, yellow on Yin) marks the line as changing."
+    : "Labels you set on other users\u2019 or posts. Green checks make a line Yang, red checks make it Yin; \u201CHot or news!\u201D (blue on Yang, yellow on Yin) marks the line as changing.";
+  ctl.appendChild(note);
+}
+
+/* ---------- legend (laege symbol) ---------- */
+(function buildLegend(){
+  var box=document.getElementById("legendImg");
+  var size=250;
+  var svg=el("svg",{width:300,height:300,viewBox:"0 0 300 300"});
+  svg.appendChild(el("rect",{x:0,y:0,width:300,height:300,rx:12,fill:"#14121c",stroke:"#4a4360"}));
+  /* ring */
+  svg.appendChild(el("circle",{cx:150,cy:150,r:118,fill:"none",stroke:"#d4a94e","stroke-width":2,"stroke-dasharray":"4 7",opacity:.7}));
+  /* yang */
+  svg.appendChild(el("rect",{x:60,y:70,width:180,height:16,rx:5,fill:"#efe9dc"}));
+  var t1=el("text",{x:150,y:106,"text-anchor":"middle",fill:"#4e8fd4","font-size":13});
+  t1.textContent="Yang \u2600 \u2014 solid line (U+2630 \u2630)"; svg.appendChild(t1);
+  /* yin */
+  svg.appendChild(el("rect",{x:60,y:126,width:80,height:16,rx:5,fill:"#efe9dc"}));
+  svg.appendChild(el("rect",{x:160,y:126,width:80,height:16,rx:5,fill:"#efe9dc"}));
+  var t2=el("text",{x:150,y:162,"text-anchor":"middle",fill:"#d9c04a","font-size":13});
+  t2.textContent="Yin \u263D \u2014 broken line (U+2637 \u2637)"; svg.appendChild(t2);
+  /* yin changing: x */
+  svg.appendChild(el("rect",{x:60,y:182,width:80,height:16,rx:5,fill:"#efe9dc"}));
+  svg.appendChild(el("rect",{x:160,y:182,width:80,height:16,rx:5,fill:"#efe9dc"}));
+  svg.appendChild(el("path",{d:"M143 182 L157 198 M143 198 L157 182",stroke:"#d9c04a","stroke-width":4,"stroke-linecap":"round"}));
+  var t3=el("text",{x:150,y:218,"text-anchor":"middle",fill:"#d9c04a","font-size":13});
+  t3.textContent="x \u2014 Yin changing to Yang"; svg.appendChild(t3);
+  /* yang changing: o */
+  svg.appendChild(el("rect",{x:60,y:238,width:180,height:16,rx:5,fill:"#efe9dc"}));
+  svg.appendChild(el("circle",{cx:150,cy:246,r:11,fill:"none",stroke:"#4e8fd4","stroke-width":4}));
+  var t4=el("text",{x:150,y:282,"text-anchor":"middle",fill:"#4e8fd4","font-size":13});
+  t4.textContent="o \u2014 Yang changing to Yin"; svg.appendChild(t4);
+  box.appendChild(svg);
+
+  /* mini legend strip */
+  var ml=document.getElementById("miniLegend");
+  var items=[["Yang \u2630","solid",null],["Yin \u2637","broken",null],["x","yin changes", "x"],["o","yang changes","o"]];
+  items.forEach(function(it){
+    var d=document.createElement("div"); d.className="li";
+    var s=drawHexagram([0,0,0,0,0,0],[0,0,0,0,0,0],26,false);
+    if(it[2]==="x"){ s=el("svg",{width:44,height:26,viewBox:"0 0 44 26"});
+      s.appendChild(el("rect",{x:0,y:10,width:16,height:6,rx:2,fill:"#efe9dc"}));
+      s.appendChild(el("rect",{x:28,y:10,width:16,height:6,rx:2,fill:"#efe9dc"}));
+      s.appendChild(el("path",{d:"M19 8 L25 18 M19 18 L25 8",stroke:"#d9c04a","stroke-width":3,"stroke-linecap":"round"}));
+    } else if(it[2]==="o"){ s=el("svg",{width:44,height:26,viewBox:"0 0 44 26"});
+      s.appendChild(el("rect",{x:0,y:10,width:44,height:6,rx:2,fill:"#efe9dc"}));
+      s.appendChild(el("circle",{cx:22,cy:13,r:5,fill:"none",stroke:"#4e8fd4","stroke-width":3}));
+    }
+    d.appendChild(s);
+    var sp=document.createElement("span"); sp.textContent=it[0]+" \u2014 "+it[1]; d.appendChild(sp);
+    ml.appendChild(d);
+  });
+})();
+
+/* ---------- tabs ---------- */
+document.querySelectorAll(".tab").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active"); activeTab=b.dataset.tab; render();
+  });
+});
+render();
+</script>
+
+</body></html>
